@@ -12,22 +12,26 @@ namespace EasyTangHdf
 {
     public class MainForm : Form
     {
-        public const string Version = "1.3 BETA";
+        public const string Version = "1.4 BETA";
         static readonly Color Grey = Color.FromArgb(217, 217, 217), Red = Color.FromArgb(163, 32, 26), Gold = Color.FromArgb(212, 160, 23),
             Blue = Color.FromArgb(68, 105, 145), Dim = Color.FromArgb(105, 105, 105), Green = Color.FromArgb(24, 130, 60);
 
         readonly RadioButton rOs = new RadioButton(), rEmpty = new RadioButton();
         readonly TextBox tAdf = new TextBox(), tExtra = new TextBox(), tTarget = new TextBox(), tTools = new TextBox(), tKick = new TextBox();
-        readonly Button bAdf = new Button(), bExtra = new Button(), bExtraX = new Button(), bTarget = new Button(), bGo = new Button(), bList = new Button(), bReload = new Button(), bTools = new Button(), bKick = new Button();
-        readonly Label lDisks = new Label(), lParts = new Label(), lHint = new Label(), lOpus = new Label(), lKick = new Label(), lPack = new Label(), lLha = new Label();
+        readonly Button bAdf = new Button(), bExtra = new Button(), bExtraX = new Button(), bTarget = new Button(), bGo = new Button(), bList = new Button(), bReload = new Button(), bTools = new Button(), bToolsX = new Button(), bKick = new Button();
+        readonly Label lDisks = new Label(), lParts = new Label(), lHint = new Label(), lKick = new Label(), lPack = new Label();
         readonly CheckBox cGlow = new CheckBox(), cOne = new CheckBox(), cOpus = new CheckBox(), cWhd = new CheckBox(), cLha = new CheckBox();
         readonly NumericUpDown nSize = new NumericUpDown(), nSys = new NumericUpDown();
+        readonly ComboBox cProf = new ComboBox();
+        readonly Button bProfSave = new Button(), bProfDel = new Button(), bUrls = new Button();
         readonly ProgressBar bar = new ProgressBar();
         readonly TextBox log = new TextBox();
         readonly List<Button> sizes = new List<Button>();
         readonly List<Control> inputs = new List<Control>();
         List<DiskInfo> disks;
-        GroupBox gx;
+        readonly Dictionary<string, CheckBox> adds = new Dictionary<string, CheckBox>();
+        readonly Label lAdds = new Label();
+        GroupBox gx, gp;
         int scanNo;
         CancellationTokenSource running;
         static string Settings { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "EasyTangHDF", "einstellungen.txt"); } }
@@ -50,6 +54,11 @@ namespace EasyTangHdf
             Controls.Add(h);
             Controls.Add(new Label { Text = "by FrankyByte", Font = new Font("Segoe UI", 11f, FontStyle.Bold), ForeColor = Gold, AutoSize = true, Location = new Point(196, 15) });
             Controls.Add(new Label { Text = "Festplatten-Image für den NanoMig", ForeColor = Dim, AutoSize = true, Location = new Point(318, 18) });
+            Controls.Add(new Label { Text = "Profil:", AutoSize = true, Location = new Point(636, 16) });
+            cProf.DropDownStyle = ComboBoxStyle.DropDown; cProf.MaxLength = 40; Place(this, cProf, 684, 13, 190, 23);
+            Btn(this, bProfSave, "Speichern", 880, 11, 82, 28); Btn(this, bProfDel, "Löschen", 966, 11, 74, 28);
+            tip.SetToolTip(cProf, "Profil auswählen oder einen neuen Namen eintippen und auf Speichern klicken.");
+            tip.SetToolTip(bProfSave, "Speichert alle Ordner, Größen und Haken unter diesem Namen in Profile.ini.");
             var help = Btn(this, new Button(), "Hilfe", 1052, 11, 72, 28); help.Click += (s, e) => ShowHelp();
 
             // 1 Inhalt
@@ -63,16 +72,36 @@ namespace EasyTangHdf
             Lab(g1, "Ordner für Work:", 14, 179); Place(g1, tExtra, 134, 176, 316, 23); Btn(g1, bExtraX, "x", 456, 174, 28, 27); Btn(g1, bExtra, "Ordner ...", 492, 174, 94, 27);
             Lab(g1, "Der Inhalt landet am Amiga in der Schublade \"FrankyByte\". Kann leer bleiben.", 134, 202); g1.Controls[g1.Controls.Count - 1].ForeColor = Dim;
 
-            // Zusätze
-            gx = Box("Zusätze für die Workbench", 624, 50, 500, 226);
-            Lab(gx, "Tools-Ordner:", 14, 27); Place(gx, tTools, 134, 24, 250, 23); Btn(gx, bTools, "Ordner ...", 392, 22, 94, 27);
-            Lab(gx, "Hier liegen die LHA- und LZX-Dateien, gepackt lassen.", 134, 51); gx.Controls[gx.Controls.Count - 1].ForeColor = Dim;
-            cOpus.Text = "Directory Opus"; Place(gx, cOpus, 14, 75, 118, 22); Place(gx, lOpus, 134, 78, 354, 20);
-            cWhd.Text = "WHDLoad"; Place(gx, cWhd, 14, 99, 118, 22); Place(gx, lPack, 134, 102, 354, 20);
-            cLha.Text = "LHA-Entpacker"; Place(gx, cLha, 14, 123, 118, 22); Place(gx, lLha, 134, 126, 354, 20);
-            Lab(gx, "Kickstarts:", 14, 159); Place(gx, tKick, 134, 156, 250, 23); Btn(gx, bKick, "Ordner ...", 392, 154, 94, 27);
-            Place(gx, lKick, 134, 184, 354, 36); lKick.ForeColor = Dim;
-            tip.SetToolTip(tKick, "Nur für WHDLoad. Gibt es im Tools-Ordner einen Ordner Kickstarts, trägt das Tool ihn hier ein.");
+            // Programme zum Anhaken
+            gp = Box("Programme", 624, 50, 500, 128);
+            cOpus.Text = "Directory Opus"; tip.SetToolTip(cOpus, "Dateimanager, kommt nach Tools. Braucht einen 68020, mit dem Amiga-500-Kern startet er nicht.");
+            cWhd.Text = "WHDLoad"; tip.SetToolTip(cWhd, "Startet Spiele von der Festplatte. Braucht deine Kickstarts, vor allem 1.3 und 3.1.");
+            cLha.Text = "LHA-Entpacker"; tip.SetToolTip(cLha, "Aufruf in der Shell: lha x archiv.lha");
+            var ai = 0;
+            foreach (var c in new[] { cOpus, cWhd, cLha }) { Place(gp, c, 14 + ai % 3 * 160, 24, 150, 22); ai++; }
+            foreach (var a in Addon.All.OrderBy(q => Array.IndexOf(new[] { "igame", "mui", "sysinfo", "toolsdaemon", "copyicon", "govd" }, q.Key)))
+            {
+                var c = new CheckBox { Text = a.Name }; adds[a.Key] = c;
+                Place(gp, c, 14 + ai % 3 * 160, 24 + ai / 3 * 24, 150, 22); tip.SetToolTip(c, a.Tip); ai++;
+                c.CheckedChanged += (s, e) =>
+                {
+                    if (c.Checked) foreach (var k in a.Needs) adds[k].Checked = true;
+                    else foreach (var o in Addon.All.Where(q => q.Needs.Contains(a.Key))) adds[o.Key].Checked = false;
+                    if (c.Checked && a.Key == "igame") cWhd.Checked = true;
+                    var _ = ScanTools();
+                };
+            }
+            Place(gp, lAdds, 14, 100, 370, 20); Btn(gp, bUrls, "Adressen ...", 392, 95, 94, 27);
+            tip.SetToolTip(bUrls, "Öffnet Downloads.ini. Dort stehen die Adressen, von denen das Tool lädt.");
+
+            // Eigenes
+            gx = Box("Deine Dateien", 624, 186, 500, 156);
+            Lab(gx, "Kickstarts:", 14, 27); Place(gx, tKick, 134, 24, 250, 23); Btn(gx, bKick, "Ordner ...", 392, 22, 94, 27);
+            Place(gx, lKick, 134, 52, 354, 34); lKick.ForeColor = Dim;
+            Lab(gx, "Tools-Ordner:", 14, 93); Place(gx, tTools, 134, 90, 216, 23); Btn(gx, bToolsX, "x", 356, 88, 28, 27); Btn(gx, bTools, "Ordner ...", 392, 88, 94, 27);
+            Place(gx, lPack, 134, 118, 354, 34); lPack.ForeColor = Dim;
+            tip.SetToolTip(tKick, "Nur für WHDLoad. Liegt im Tools-Ordner ein Ordner Kickstarts, trägt das Tool ihn hier ein.");
+            tip.SetToolTip(tTools, "Nur für eigene Programme, die nicht oben in der Liste stehen: LHA, LZX oder fertige Programmordner. Sie landen am Amiga in Programs. Kann leer bleiben.");
 
             // 2 Größe
             var g2 = Box("2  Wie groß?", 12, 284, 600, 148);
@@ -98,24 +127,33 @@ namespace EasyTangHdf
             Controls.Add(new Label { Text = "Version " + Version + "  ·  nutzt Hst.Amiga (H. N. Stengaard) und pfs3aio (M. Pelt, T. Wilen)", ForeColor = Dim, AutoSize = true, Location = new Point(12, 612) });
 
             log.Multiline = true; log.ReadOnly = true; log.ScrollBars = ScrollBars.Vertical; log.BackColor = Color.FromArgb(17, 17, 17); log.ForeColor = Color.FromArgb(220, 220, 220);
-            log.Font = new Font("Consolas", 9f); log.BorderStyle = BorderStyle.FixedSingle; log.SetBounds(624, 286, 500, 342); Controls.Add(log);
+            log.Font = new Font("Consolas", 9f); log.BorderStyle = BorderStyle.FixedSingle; log.SetBounds(624, 352, 500, 276); Controls.Add(log);
 
-            inputs.AddRange(new Control[] { g1, g2, g3, gx });
+            inputs.AddRange(new Control[] { g1, g2, g3, gx, gp, cProf, bProfSave, bProfDel });
 
             bAdf.Click += (s, e) => { var d = PickFolder("Ordner mit den AmigaOS-3.2- und 3.2.3-Disketten (ADF). Unterordner werden mit durchsucht.", tAdf.Text); if (d != null) { tAdf.Text = d; rOs.Checked = true; } };
             bExtra.Click += (s, e) => { var d = PickFolder("Ordner, dessen Inhalt mit auf die Festplatte soll", tExtra.Text); if (d != null) tExtra.Text = d; };
             bExtraX.Click += (s, e) => tExtra.Text = "";
-            bReload.Click += async (s, e) => { Say("Lese die Ordner neu ein."); await ScanDisks(); if (disks != null) Say(lDisks.Text.Replace("\r\n", " ")); await ScanTools(); await ScanKick(); };
+            cProf.SelectionChangeCommitted += (s, e) => { if (cProf.SelectedItem != null) UseProfile((string)cProf.SelectedItem); };
+            bProfSave.Click += (s, e) => SaveProfile();
+            bProfDel.Click += (s, e) => DeleteProfile();
+            bUrls.Click += (s, e) =>
+            {
+                Downloads.Load(); var f = Downloads.FilePath;
+                if (!File.Exists(f)) { Warn("Downloads.ini lässt sich nicht anlegen:\n" + f); return; }
+                try { Process.Start("notepad.exe", "\"" + f + "\""); Say("Downloads.ini geöffnet. Nach dem Speichern auf \"Neu laden\" klicken."); }
+                catch (System.ComponentModel.Win32Exception) { Warn("Der Editor startet nicht. Die Datei liegt hier:\n" + f); }
+            };
+            bReload.Click += async (s, e) => { Say("Lese die Ordner neu ein."); Downloads.Load(); ListProfiles(); await ScanDisks(); if (disks != null) Say(lDisks.Text.Replace("\r\n", " ")); await ScanTools(); await ScanKick(); };
             bTools.Click += (s, e) =>
             {
-                var d = PickFolder("Ordner mit DOpus416JRbin.lha, Whdload_usr.lha, skick346.lha und LHA. Die Dateien bleiben gepackt.", tTools.Text);
+                var d = PickFolder("Ordner mit deinen eigenen Amiga-Programmen (LHA, LZX oder Programmordner). Sie landen am Amiga in Programs.", tTools.Text);
                 if (d == null) return;
                 tTools.Text = d;
                 var k = Path.Combine(d, "Kickstarts");
                 if (Directory.Exists(k)) tKick.Text = k;
-                if (Opus.Find(d) != null) cOpus.Checked = true;
-                if (Package.Whd.FindLocal(new[] { d }) != null) cWhd.Checked = true;
             };
+            bToolsX.Click += (s, e) => tTools.Text = "";
             tTools.TextChanged += async (s, e) => await ScanTools();
             foreach (var c in new[] { cOpus, cWhd, cLha }) c.CheckedChanged += (s, e) => Enabled_();
             bKick.Click += (s, e) => { var d = PickFolder("Ordner mit deinen Kickstart-ROMs. WHDLoad braucht vor allem 1.3 (A500) und 3.1 (A1200).", tKick.Text); if (d != null) { tKick.Text = d; cWhd.Checked = true; } };
@@ -146,7 +184,8 @@ namespace EasyTangHdf
             PerformLayout();
 
             tTarget.Text = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "dh0.hdf");
-            cLha.Checked = true;
+            cOpus.Checked = cWhd.Checked = cLha.Checked = true;
+            Downloads.Load(); ListProfiles();
             LoadSettings();
             if (tKick.Text == "") { var _k = ScanKick(); }
             Enabled_(); Parts();
@@ -174,7 +213,7 @@ namespace EasyTangHdf
         }
         void DiskText(string s, Color c) { lDisks.Text = s; lDisks.ForeColor = c; }
 
-        void Enabled_() { foreach (Control c in new Control[] { tAdf, bAdf, cGlow, bList, bReload }) c.Enabled = rOs.Checked; if (gx != null && running == null) gx.Enabled = rOs.Checked; tKick.Enabled = bKick.Enabled = lKick.Enabled = cWhd.Checked; var _ = ScanTools(); }
+        void Enabled_() { foreach (Control c in new Control[] { tAdf, bAdf, cGlow, bList, bReload }) c.Enabled = rOs.Checked; if (gx != null && running == null) gx.Enabled = gp.Enabled = rOs.Checked; tKick.Enabled = bKick.Enabled = lKick.Enabled = cWhd.Checked; var _ = ScanTools(); }
 
         void SuggestSystem()
         {
@@ -253,24 +292,33 @@ namespace EasyTangHdf
             lKick.ForeColor = ok ? Green : Red;
         }
 
-        /// <summary>Zeigt zu jedem Zusatz, ob alles im Tools-Ordner liegt.</summary>
+        /// <summary>Zeigt, was noch geladen wird und welche eigenen Programme im Tools-Ordner liegen.</summary>
         int toolsNo;
         async Task ScanTools()
         {
             var no = ++toolsNo; var dir = tTools.Text.Trim();
             await Task.Delay(200);
             if (no != toolsNo) return;
-            var bad = dir != "" && !Directory.Exists(dir);
-            var o = Opus.Find(dir);
-            Stat(lOpus, cOpus, o != null, o != null ? "Version " + o.Version + ", kommt nach Tools, braucht einen 68020" : bad ? "Den Tools-Ordner gibt es nicht." : "Im Tools-Ordner fehlt DOpus416JRbin.lha.");
-            var pl = Package.Places(dir);
-            Func<Package[], string> miss = p => string.Join(" und ", p.Where(x => x.FindLocal(pl) == null).Select(x => x.Files[0]));
-            var w = miss(new[] { Package.Whd, Package.Rtb }); var l = miss(new[] { Package.Lha });
-            Stat(lPack, cWhd, w == "", w == "" ? "alles da" : "lädt " + w + " aus dem Netz");
-            Stat(lLha, cLha, l == "", l == "" ? "alles da, Aufruf in der Shell: lha x archiv.lha" : "lädt " + l + " aus dem Netz");
+            var want = Addon.Resolve(AddKeys()).SelectMany(x => x.Packages).ToList();
+            if (cOpus.Checked) { want.Add(Package.Opus); }
+            if (cWhd.Checked) { want.Add(Package.Whd); want.Add(Package.Rtb); }
+            if (cLha.Checked) want.Add(Package.Lha);
+            var pl = Package.Places(dir); var get = want.Count(x => x.FindLocal(pl) == null);
+            lAdds.Text = want.Count == 0 ? "Haken setzen, das Tool lädt alles Nötige aus dem Netz." : get == 0 ? "Alles schon geladen." : "Lädt beim Erstellen " + (get == 1 ? "ein Archiv" : get + " Archive") + " aus dem Netz.";
+            lAdds.ForeColor = want.Count > 0 && get == 0 ? Green : Dim;
+
+            if (dir == "") { lPack.Text = "Nur für eigene Programme, die oben nicht stehen. Kann leer bleiben."; lPack.ForeColor = Dim; }
+            else if (!Directory.Exists(dir)) { lPack.Text = "Den Ordner gibt es nicht."; lPack.ForeColor = Red; }
+            else
+            {
+                var own = await Task.Run(() => OwnTools.Find(dir));
+                if (no != toolsNo) return;
+                lPack.Text = own.Count == 0 ? "Keine eigenen Programme drin." : "Kommt nach Programs: " + string.Join(", ", own.Take(4).Select(x => Path.GetFileName(x))) + (own.Count > 4 ? " und " + (own.Count - 4) + " weitere" : "");
+                lPack.ForeColor = own.Count == 0 ? Dim : Green;
+            }
         }
 
-        void Stat(Label l, CheckBox c, bool ok, string text) { l.Text = c.Checked ? text : "wird nicht installiert"; l.ForeColor = !c.Checked ? Dim : ok ? Green : Red; }
+        List<string> AddKeys() { return adds.Where(x => x.Value.Checked).Select(x => x.Key).ToList(); }
 
         void ShowDisks()
         {
@@ -288,9 +336,8 @@ namespace EasyTangHdf
                 Target = tTarget.Text.Trim(), SizeMb = (long)nSize.Value, SystemMb = cOne.Checked ? 0 : (long)nSys.Value,
                 InstallOs = rOs.Checked, AdfFolder = tAdf.Text.Trim(), GlowIcons = cGlow.Checked, ExtraFolder = tExtra.Text.Trim(),
                 ToolsFolder = tTools.Text.Trim(), Opus = cOpus.Checked,
-                Lha = cLha.Checked, Whdload = cWhd.Checked, KickFolder = tKick.Text.Trim()
+                Lha = cLha.Checked, Whdload = cWhd.Checked, KickFolder = tKick.Text.Trim(), Addons = AddKeys()
             };
-            if (rOs.Checked && cOpus.Checked && tTools.Text.Trim() == "") { Warn("Bitte den Tools-Ordner wählen oder den Haken bei Directory Opus entfernen."); return; }
             try
             {
                 if (j.Target != "" && Directory.Exists(j.Target)) j.Target = Path.Combine(j.Target, "dh0.hdf");
@@ -303,7 +350,7 @@ namespace EasyTangHdf
             catch (Exception e) when (e is ArgumentException || e is IOException || e is NotSupportedException || e is UnauthorizedAccessException) { Warn("Der Zielpfad stimmt nicht: " + e.Message); return; }
 
             tTarget.Text = j.Target;
-            Save();
+            Save(); Downloads.Load();
             running = new CancellationTokenSource();
             foreach (var c in inputs) c.Enabled = false;
             bGo.Text = "Abbrechen"; log.Clear(); bar.Value = 0;
@@ -346,12 +393,56 @@ namespace EasyTangHdf
         }
 
         // ---------- Einstellungen merken ----------
+        /// <summary>Alles, was im Fenster eingestellt ist. Gilt für die gemerkten Einstellungen und für Profile.</summary>
+        List<KeyValuePair<string, string>> Values()
+        {
+            var l = new List<KeyValuePair<string, string>>();
+            Action<string, object> add = (k, v) => l.Add(new KeyValuePair<string, string>(k, v is bool ? ((bool)v ? "ja" : "nein") : Convert.ToString(v, System.Globalization.CultureInfo.InvariantCulture)));
+            add("amigaos_installieren", rOs.Checked); add("adf_ordner", tAdf.Text); add("glowicons", cGlow.Checked); add("work_ordner", tExtra.Text);
+            add("groesse_mb", (long)nSize.Value); add("workbench_mb", (long)nSys.Value); add("eine_partition", cOne.Checked); add("ziel", tTarget.Text);
+            add("directory_opus", cOpus.Checked); add("whdload", cWhd.Checked); add("lha", cLha.Checked); add("programme", string.Join(",", AddKeys()));
+            add("kickstarts", tKick.Text); add("tools_ordner", tTools.Text);
+            return l;
+        }
+
+        void Apply(IEnumerable<KeyValuePair<string, string>> values)
+        {
+            foreach (var z in values)
+            {
+                string k = z.Key.ToLowerInvariant(), v = z.Value; long n; long.TryParse(v, out n);
+                var on = v.Equals("ja", StringComparison.OrdinalIgnoreCase) || v.Equals("true", StringComparison.OrdinalIgnoreCase) || v == "1";
+                switch (k) // zweiter Name: bis Version 1.3
+                {
+                    case "adf_ordner": case "adf": tAdf.Text = v; break;
+                    case "work_ordner": case "eigene": tExtra.Text = v; break;
+                    case "ziel": tTarget.Text = v; break;
+                    case "groesse_mb": case "mb": if (n >= nSize.Minimum && n <= nSize.Maximum) nSize.Value = n; break;
+                    case "workbench_mb": case "dh0": if (n >= nSys.Minimum && n <= nSys.Maximum) nSys.Value = n; break;
+                    case "eine_partition": case "eine": cOne.Checked = on; break;
+                    case "glowicons": case "glow": cGlow.Checked = on; break;
+                    case "tools_ordner": case "tools": tTools.Text = v; break;
+                    case "directory_opus": case "opusan": cOpus.Checked = on; break;
+                    case "kickstarts": case "kick": tKick.Text = v; break;
+                    case "whdload": case "whd": cWhd.Checked = on; break;
+                    case "lha": cLha.Checked = on; break;
+                    case "programme":
+                        var want = v.Split(',').Select(x => x.Trim()).ToList();
+                        foreach (var a in adds) a.Value.Checked = false;
+                        foreach (var a in adds) if (want.Contains(a.Key, StringComparer.OrdinalIgnoreCase)) a.Value.Checked = true;
+                        break;
+                    case "amigaos_installieren": if (on) rOs.Checked = true; else rEmpty.Checked = true; break;
+                    case "leer": if (on) rEmpty.Checked = true; else rOs.Checked = true; break;
+                    case "profil": cProf.Text = v; break;
+                }
+            }
+        }
+
         void Save()
         {
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(Settings));
-                File.WriteAllLines(Settings, new[] { "adf=" + tAdf.Text, "eigene=" + tExtra.Text, "ziel=" + tTarget.Text, "mb=" + nSize.Value, "dh0=" + nSys.Value, "eine=" + cOne.Checked, "glow=" + cGlow.Checked, "leer=" + rEmpty.Checked, "tools=" + tTools.Text, "opusan=" + cOpus.Checked, "kick=" + tKick.Text, "whd=" + cWhd.Checked, "lha=" + cLha.Checked });
+                File.WriteAllLines(Settings, Values().Select(x => x.Key + "=" + x.Value).Concat(new[] { "profil=" + (cProf.Items.Contains(cProf.Text) ? cProf.Text : "") }));
             }
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }
@@ -363,24 +454,63 @@ namespace EasyTangHdf
             try { if (!File.Exists(Settings)) return; l = File.ReadAllLines(Settings); }
             catch (IOException) { return; }
             catch (UnauthorizedAccessException) { return; }
-            foreach (var z in l)
-            {
-                var i = z.IndexOf('='); if (i < 0) continue;
-                string k = z.Substring(0, i), v = z.Substring(i + 1); long n; long.TryParse(v, out n);
-                if (k == "adf") tAdf.Text = v;
-                else if (k == "eigene") tExtra.Text = v;
-                else if (k == "ziel") tTarget.Text = v;
-                else if (k == "mb" && n >= nSize.Minimum && n <= nSize.Maximum) nSize.Value = n;
-                else if (k == "dh0" && n >= nSys.Minimum && n <= nSys.Maximum) nSys.Value = n;
-                else if (k == "eine") cOne.Checked = v == "True";
-                else if (k == "glow") cGlow.Checked = v == "True";
-                else if (k == "tools") tTools.Text = v;
-                else if (k == "opusan") cOpus.Checked = v == "True";
-                else if (k == "kick") tKick.Text = v;
-                else if (k == "whd") cWhd.Checked = v == "True";
-                else if (k == "lha") cLha.Checked = v == "True";
-                else if (k == "leer") rEmpty.Checked = v == "True";
-            }
+            Apply(l.Where(z => z.IndexOf('=') > 0).Select(z => new KeyValuePair<string, string>(z.Substring(0, z.IndexOf('=')), z.Substring(z.IndexOf('=') + 1))));
+        }
+
+        // ---------- Profile ----------
+        static string ProfileFile { get { return Ini.Locate("Profile.ini"); } }
+        const string ProfileHead = "EasyTang HDF by FrankyByte: deine Profile\nJeder Abschnitt in eckigen Klammern ist ein Profil. Du kannst die Werte auch hier ändern.\nSchalter stehen auf ja oder nein. Danach im Tool auf \"Neu laden\" klicken und das Profil auswählen.";
+
+        Ini Profiles()
+        {
+            try { return Ini.Read(ProfileFile); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Warn("Profile.ini lässt sich nicht lesen:\n" + e.Message); return null; }
+        }
+
+        void ListProfiles()
+        {
+            var i = Profiles(); if (i == null) return;
+            var t = cProf.Text; cProf.Items.Clear();
+            foreach (var s in i.Sections) cProf.Items.Add(s.Key);
+            cProf.Text = t;
+        }
+
+        void UseProfile(string name)
+        {
+            var i = Profiles(); if (i == null) return;
+            var p = i[name];
+            if (p == null) { Warn("Das Profil \"" + name + "\" gibt es nicht mehr."); ListProfiles(); return; }
+            Apply(p); Enabled_(); Parts();
+            Say("Profil \"" + name + "\" geladen.");
+        }
+
+        void SaveProfile()
+        {
+            var name = cProf.Text.Replace("[", "").Replace("]", "").Trim().TrimStart(';', '#').Trim();
+            if (name == "") { Warn("Bitte oben bei Profil einen Namen eintippen."); cProf.Focus(); return; }
+            var i = Profiles(); if (i == null) return;
+            if (i[name] != null && MessageBox.Show(this, "Das Profil \"" + name + "\" gibt es schon. Überschreiben?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            i.Set(name, Values());
+            if (!WriteProfiles(i)) return;
+            cProf.Text = name; ListProfiles();
+            Say("Profil \"" + name + "\" gespeichert in " + ProfileFile);
+        }
+
+        void DeleteProfile()
+        {
+            var name = cProf.Text.Trim(); var i = Profiles(); if (i == null) return;
+            if (i[name] == null) { Warn("Bitte erst ein gespeichertes Profil auswählen."); return; }
+            if (MessageBox.Show(this, "Profil \"" + name + "\" löschen?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+            i.Remove(name);
+            if (!WriteProfiles(i)) return;
+            cProf.Text = ""; ListProfiles();
+            Say("Profil \"" + name + "\" gelöscht.");
+        }
+
+        bool WriteProfiles(Ini i)
+        {
+            try { i.Write(ProfileFile, ProfileHead); return true; }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Warn("Profile.ini lässt sich nicht speichern:\n" + e.Message); return false; }
         }
     }
 

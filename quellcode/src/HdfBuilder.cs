@@ -26,9 +26,10 @@ namespace EasyTangHdf
         public bool InstallOs;
         public string AdfFolder;
         public bool GlowIcons;
-        public string ToolsFolder;     // LHA-/LZX-Archive für die Zusätze
+        public string ToolsFolder;     // eigene Programme, kann leer sein
         public bool Opus;
         public bool Lha, Whdload;
+        public List<string> Addons = new List<string>();   // Schlüssel aus Addon.All
         public string KickFolder;      // Kickstart-ROMs für WHDLoad
         public string ExtraFolder;     // optional, landet in der Schublade FrankyByte auf Work
     }
@@ -42,7 +43,21 @@ namespace EasyTangHdf
         public const long MinOsMb = 100;
 
         /// <summary>Auf ganze Zylinder abgerundete Dateigröße.</summary>
-        public static long ImageBytes(long mb) { return mb * 1048576 / CylBytes * CylBytes; }
+        public static long ImageBytes(long mb)
+        {
+            var c = mb * 1048576 / CylBytes;
+            // Der NanoMig liest Köpfe und Sektoren aus dem RDB. WinUAE und FS-UAE teilen Platten bis 512 MB selbst ein
+            // und schneiden den Rest ab, dann findet PFS3 mit Kickstart 3.1 den letzten Block nicht. Also eine Größe ohne Rest nehmen.
+            while (c > 64 && c <= 1040 && UaeRest(c * Heads * Sectors) != 0) c--;
+            return c * CylBytes;
+        }
+
+        private static long UaeRest(long blocks)
+        {
+            foreach (var spt in new[] { 17, 63, 127 })
+                for (var h = 4; h <= 16; h++) if (blocks / (h * spt) <= 1023) return blocks % (h * spt);
+            return 0;
+        }
 
         public Action<string> Log = s => { };
         public Action<int> Progress = p => { };
@@ -59,8 +74,7 @@ namespace EasyTangHdf
             if (j.InstallOs && (j.SystemMb == 0 ? j.SizeMb : j.SystemMb) < MinOsMb) throw new UserException("Für AmigaOS 3.2.3 muss die Systempartition mindestens " + MinOsMb + " MB haben.");
             if (j.InstallOs && !Directory.Exists(j.AdfFolder ?? "")) throw new UserException("Bitte den Ordner mit den AmigaOS-Disketten (ADF) wählen.");
             if (!string.IsNullOrEmpty(j.ExtraFolder) && !Directory.Exists(j.ExtraFolder)) throw new UserException("Den Ordner mit den eigenen Dateien gibt es nicht: " + j.ExtraFolder);
-            if (j.InstallOs && (j.Opus || j.Whdload || j.Lha) && !string.IsNullOrEmpty(j.ToolsFolder) && !Directory.Exists(j.ToolsFolder)) throw new UserException("Den Tools-Ordner gibt es nicht: " + j.ToolsFolder);
-            if (j.InstallOs && j.Opus && EasyTangHdf.Opus.Find(j.ToolsFolder) == null) throw new UserException("Im Tools-Ordner fehlt DOpus416JRbin.lha.\n\nLege die Datei dazu oder nimm den Haken bei Directory Opus weg.");
+            if (j.InstallOs && !string.IsNullOrEmpty(j.ToolsFolder) && !Directory.Exists(j.ToolsFolder)) throw new UserException("Den Tools-Ordner gibt es nicht: " + j.ToolsFolder);
             if (j.InstallOs && j.Whdload && !string.IsNullOrEmpty(j.KickFolder) && !Directory.Exists(j.KickFolder)) throw new UserException("Den Kickstart-Ordner gibt es nicht: " + j.KickFolder);
             var full = Path.GetFullPath(j.Target);
             if (!Directory.Exists(Path.GetDirectoryName(full))) throw new UserException("Den Zielordner gibt es nicht.");
@@ -86,16 +100,15 @@ namespace EasyTangHdf
                 Log("Suche Disketten in " + j.AdfFolder);
                 var disks = Workbench.Scan(j.AdfFolder);
                 os = await Workbench.Build(disks, j.GlowIcons, Log, p => { Progress(1 + p * 24 / 100); Cancel.ThrowIfCancellationRequested(); });
-                if (j.Opus)
-                {
-                    var o = EasyTangHdf.Opus.Find(j.ToolsFolder);
-                    Log("Installiere Directory Opus " + o.Version + " nach Tools");
-                    await o.Install(os);
-                }
                 var places = Package.Places(j.ToolsFolder);
+                if (j.Opus) await EasyTangHdf.Opus.Install(os, places, Log);
+                Cancel.ThrowIfCancellationRequested();
                 if (j.Lha) await Extras.InstallLha(os, places, Log);
                 Cancel.ThrowIfCancellationRequested();
                 if (j.Whdload) await Extras.InstallWhdload(os, j.KickFolder, places, Log);
+                if (j.Addons.Count > 0) await Addon.InstallAll(os, Addon.Resolve(j.Addons), places, j.SystemMb > 0 ? "Work:" : "SYS:FrankyByte", Log, Cancel);
+                var own = OwnTools.Find(j.ToolsFolder);
+                if (own.Count > 0) await OwnTools.Install(os, own, Log, Cancel);
                 Cancel.ThrowIfCancellationRequested();
             }
             if (!string.IsNullOrEmpty(j.ExtraFolder))

@@ -26,22 +26,36 @@ Neu laden
 
 Liest alle gewählten Ordner neu ein, wenn du Dateien dazukopiert oder gelöscht hast.
 
+Programme
+
+Haken setzen, den Rest macht das Tool: Es lädt die Archive beim Erstellen aus dem Netz (aminet.net, whdload.de, github.com, d0.se, dopus.free.fr) und merkt sie sich fürs nächste Mal. Was ein Programm noch braucht, kommt automatisch mit. Du brauchst dafür nur beim ersten Mal Internet.
+
+Profile
+
+Oben einen Namen eintippen und auf "Speichern" klicken. Das Profil merkt sich alle Ordner, die Größen und die Haken. Zum Laden einfach auswählen. Die Profile stehen in der Datei Profile.ini neben der EXE. Du kannst sie auch mit dem Editor ändern oder auf einen anderen PC mitnehmen.
+
+Adressen
+
+Zieht ein Programm im Netz um, änderst du seine Adresse über "Adressen ...". Das öffnet die Datei Downloads.ini. Die Adresse muss direkt auf das Archiv zeigen. Danach speichern und auf "Neu laden" klicken. Löschst du die Datei, legt das Tool sie mit den ursprünglichen Adressen neu an.
+
 Tools-Ordner
 
-Für die Zusätze legst du dir einen Ordner an, egal wo. Die Dateien bleiben gepackt:
-
-DOpus416JRbin.lha (Directory Opus)
-DOpus417pre21.lzx (neuere Programmdateien für Opus, muss nicht sein)
-Whdload_usr.lha (WHDLoad)
-skick346.lha (RTB-Dateien für WHDLoad)
-lha_68k.lha oder lha_40.lha (LHA-Entpacker)
-Kickstarts (Ordner mit deinen ROM-Dateien)
-
-Fehlen WHDLoad, skick346 oder LHA, lädt das Tool sie von whdload.de und aminet.net. Directory Opus musst du selbst dazulegen, es gibt ihn im Aminet unter util/dopus.
+Nur für deine eigenen Programme, die nicht in der Liste stehen. Leg LHA- oder LZX-Archive oder fertige Programmordner hinein. Das Tool entpackt sie und legt sie auf der Workbench in die Schublade Programs. Braucht ein Programm mehr als das, zum Beispiel Dateien in Libs, musst du sein Installationsprogramm am Amiga selbst starten. Spiele gehören nicht hierhin, dafür ist der Ordner für Work da. Der Tools-Ordner kann leer bleiben.
 
 Directory Opus
 
-Kommt nach Tools, mit deutschen Texten. Braucht einen 68020, mit dem Amiga-500-Kern (68000) startet er nicht.
+Kommt nach Tools, mit deutschen Texten. Das Tool nimmt Version 4.17pre21. Ist die nicht erreichbar, nimmt es 4.16. Braucht einen 68020, mit dem Amiga-500-Kern (68000) startet er nicht.
+
+Die übrigen Programme
+
+iGame: startet WHDLoad-Spiele aus einer Liste. Die Spiele liegen ausgepackt auf Work, zum Beispiel in Work:Spiele. Beim ersten Mal in iGame die rechte Amiga-Taste und R drücken, dann liest es Work ein. Im deutschen Menü "Sammlungen" heißt der Punkt "Spiel". Braucht einen 68020.
+MUI 3.8: Oberfläche, die viele Programme brauchen. Es ist die freie Version, einige Einstellungen lassen sich nicht speichern.
+SysInfo: zeigt Prozessor, Speicher und Tempo.
+ToolsDaemon: zwei neue Menüs in der Workbench, "Starten" und "Einstellungen". Ändern kannst du sie mit Prefs/ToolsPrefs.
+CopyIcon 44: Befehl für die Shell, kopiert das Bild eines Icons auf andere.
+GoVD: vier virtuelle Workbench-Oberflächen zum Umschalten, unten in der Mitte. Einstellungen in Prefs/GoVD-conf.
+
+iGame, SysInfo und MUI liegen in der Schublade Programs auf der Workbench.
 
 LHA-Entpacker
 

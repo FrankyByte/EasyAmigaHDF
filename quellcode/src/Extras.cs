@@ -15,19 +15,51 @@ namespace EasyTangHdf
     /// <summary>Archive aus dem Netz: WHDLoad, RTB-Dateien, LHA. Erst auf dem PC suchen, sonst laden.</summary>
     public class Package
     {
-        public string Name, Url, Must;      // Must: Datei, die im Archiv sein muss
+        public string Key;                  // Name in Downloads.ini
+        public string DefaultUrl, Custom;   // Custom: abweichende Adresse aus Downloads.ini
+        public string Url { get { return Custom ?? DefaultUrl; } }
+
+        public string Name, Must;      // Must: Datei, die im Archiv sein muss
+        public Func<Node, bool> Ok;         // oder eine eigene Prüfung
         public string[] Files;              // mögliche Dateinamen auf dem PC
 
-        public static readonly Package Whd = new Package { Name = "WHDLoad", Files = new[] { "WHDLoad_usr.lha", "Whdload_usr.lha" }, Url = "http://whdload.de/whdload/WHDLoad_usr.lha", Must = "WHDLoad/C/WHDLoad" };
-        public static readonly Package Rtb = new Package { Name = "RTB-Dateien", Files = new[] { "skick346.lha" }, Url = "https://aminet.net/util/boot/skick346.lha", Must = "Kickstarts/kick34005.A500.RTB" };
-        public static readonly Package Lha = new Package { Name = "LHA", Files = new[] { "lha_68k.lha", "lha_40.lha" }, Url = "https://aminet.net/util/arc/lha_68k.lha", Must = null };
+        public static readonly Package Whd = new Package { Key = "WHDLoad", Name = "WHDLoad", Files = new[] { "WHDLoad_usr.lha", "Whdload_usr.lha" }, DefaultUrl = "http://whdload.de/whdload/WHDLoad_usr.lha", Must = "WHDLoad/C/WHDLoad" };
+        public static readonly Package Rtb = new Package { Key = "Kickstart_RTB", Name = "RTB-Dateien", Files = new[] { "skick346.lha" }, DefaultUrl = "https://aminet.net/util/boot/skick346.lha", Must = "Kickstarts/kick34005.A500.RTB" };
+        public static readonly Package Lha = new Package { Key = "LHA", Name = "LHA", Files = new[] { "lha_68k.lha", "lha_40.lha" }, DefaultUrl = "https://aminet.net/util/arc/lha_68k.lha", Must = null };
+
+        // Directory Opus: 4.16 aus dem Aminet ist die Grundlage, 4.17 liefert neuere Programmdateien und darf fehlen
+        public static readonly Package Opus = new Package { Key = "DirectoryOpus", Name = "Directory Opus", Files = new[] { "DOpus416JRbin.lha" }, DefaultUrl = "https://aminet.net/util/dopus/DOpus416JRbin.lha", Ok = n => EasyTangHdf.Opus.IsBase(n) };
+        public static readonly Package OpusNew = new Package { Key = "DirectoryOpus417", Name = "Directory Opus 4.17", Files = new[] { "DOpus417pre21.lzx" }, DefaultUrl = "http://dopus.free.fr/betas/DOpus417pre21.lzx", Ok = n => EasyTangHdf.Opus.IsUpdate(n), Optional = true };
+        public bool Optional;               // ohne geht es auch, dann nur kurz versuchen
+
+        /// <summary>Archive, die das Tool selbst kennt. Alles andere im Tools-Ordner sind eigene Extras.</summary>
+        public static bool IsKnown(string file)
+        {
+            return All.Any(p => p.Names.Contains(file, StringComparer.OrdinalIgnoreCase)) || Regex.IsMatch(file, @"^(DOpus41\d|WHDLoad_|skick\d|lha_|mui38usr|MCC_|igame|SysInfo|ToolsDaemon2|Reqtools|CopyIcon44|GoVD|WBRun_fix|additem).*\.(lha|lzx)$", RegexOptions.IgnoreCase);
+        }
+
+        public static IEnumerable<Package> All { get { return new[] { Opus, OpusNew, Whd, Rtb, Lha }.Concat(Addon.All.SelectMany(a => a.Packages)).Distinct(); } }
+
+        /// <summary>Dateinamen, unter denen das Archiv auf dem PC liegen kann. Bei eigener Adresse zählt nur deren Name, sonst käme die alte Version wieder.</summary>
+        public string[] Names
+        {
+            get
+            {
+                if (Custom == null) return Files;
+                Uri u; var n = "";
+                if (Uri.TryCreate(Custom, UriKind.Absolute, out u)) n = Path.GetFileName(Uri.UnescapeDataString(u.AbsolutePath));
+                if (Regex.IsMatch(n, @"^[^\\/:*?""<>|]+\.(lha|lzx)$", RegexOptions.IgnoreCase)) return new[] { n };
+                uint h = 2166136261; foreach (var c in Custom) h = unchecked((h ^ c) * 16777619);
+                return new[] { Key + "-" + h.ToString("x8") + Path.GetExtension(Files[0]) };
+            }
+        }
 
         public static string Cache { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "EasyTangHDF", "Pakete"); } }
 
         public string FindLocal(IEnumerable<string> folders)
         {
             foreach (var d in folders)
-                foreach (var f in Files)
+                foreach (var f in Names)
                 {
                     try { var p = Path.Combine(d, f); if (File.Exists(p)) return p; }
                     catch (ArgumentException) { }
@@ -53,31 +85,53 @@ namespace EasyTangHdf
                 catch (Exception e) when (e is IOException || e is InvalidDataException || e is UserException) { log(Name + ": " + f + " ist beschädigt, lade neu."); }
             }
             log(Name + ": lade " + Url);
-            var to = Path.Combine(Cache, Files[0]);
-            try
+            Uri uri;
+            if (!Uri.TryCreate(Url, UriKind.Absolute, out uri) || !(uri.Scheme == "http" || uri.Scheme == "https" || uri.Scheme == "ftp"))
+                throw new UserException("Die Adresse für " + Name + " stimmt nicht:\n" + Url + "\n\nSie muss mit http:// oder https:// anfangen. Ändern kannst du sie in:\n" + Downloads.FilePath);
+            var to = Path.Combine(Cache, Names[0]);
+            for (var go = 1; ; go++)
             {
-                Directory.CreateDirectory(Cache);
-                ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
-                using (var w = new WebClient())
+                var whole = false; // Datei kam vollständig an, dann hilft ein neuer Versuch nicht
+                try
                 {
-                    w.Headers.Add("User-Agent", "EasyTangHDF");
-                    await w.DownloadFileTaskAsync(new Uri(Url), to + ".neu");
+                    Directory.CreateDirectory(Cache);
+                    ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+                    using (var w = new WebClient())
+                    {
+                        w.Headers.Add("User-Agent", "EasyTangHDF");
+                        var load = w.DownloadFileTaskAsync(uri, to + ".neu");
+                        if (await Task.WhenAny(load, Task.Delay(Optional ? 25000 : 180000)) != load)
+                        {
+                            w.CancelAsync();
+                            try { await load; } catch (WebException) { }
+                            throw new IOException("keine Antwort");
+                        }
+                        await load;
+                        long want = -1; var got = new FileInfo(to + ".neu").Length;
+                        if (w.ResponseHeaders == null || !long.TryParse(w.ResponseHeaders["Content-Length"], out want)) want = -1;
+                        if (want >= 0 && want != got) throw new IOException("nur " + got / 1024 + " von " + want / 1024 + " KB angekommen");
+                        whole = want >= 0;
+                    }
+                    var n = await Read(to + ".neu");
+                    if (File.Exists(to)) File.Delete(to);
+                    File.Move(to + ".neu", to);
+                    return n;
                 }
-                var n = await Read(to + ".neu");
-                if (File.Exists(to)) File.Delete(to);
-                File.Move(to + ".neu", to);
-                return n;
-            }
-            catch (Exception e) when (e is WebException || e is IOException || e is UserException || e is InvalidDataException || e is UnauthorizedAccessException)
-            {
-                try { File.Delete(to + ".neu"); } catch (IOException) { } catch (UnauthorizedAccessException) { }
-                throw new UserException(Name + " ließ sich nicht laden (" + e.Message + ").\n\nLade die Datei selbst herunter und lege sie in den Tools-Ordner:\n" + Url);
+                catch (Exception e) when (e is WebException || e is IOException || e is UserException || e is InvalidDataException || e is UnauthorizedAccessException)
+                {
+                    try { File.Delete(to + ".neu"); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+                    if (Optional) { log("  nicht erreichbar, geht auch ohne"); return null; }
+                    var web = e as WebException; var gone = web != null && web.Response is HttpWebResponse && (int)((HttpWebResponse)web.Response).StatusCode / 100 == 4;
+                    if (go < 4 && !whole && !gone && !(e is UnauthorizedAccessException)) { log("  Verbindung gestört (" + e.Message + "), Versuch " + (go + 1)); await Task.Delay(1000 * go); continue; }
+                    throw new UserException(Name + " ließ sich nicht laden (" + e.Message + ").\n\nAdresse: " + Url + "\n\nHat sich die Adresse geändert, trage unter \"Adressen ...\" die neue ein (" + Key + "). Du kannst die Datei auch selbst laden und als " + Names[0] + " in den Tools-Ordner legen.");
+                }
             }
         }
 
         private async Task<Node> Read(string file)
         {
-            var root = await LhaFile.Read(File.ReadAllBytes(file));
+            var root = file.EndsWith(".lzx", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".lzx.neu", StringComparison.OrdinalIgnoreCase) ? await EasyTangHdf.Opus.ReadLzx(File.ReadAllBytes(file)) : await LhaFile.Read(File.ReadAllBytes(file));
+            if (Ok != null) { if (!Ok(root)) throw new UserException("Im Archiv fehlen Dateien"); return root; }
             if (Must != null && root.Find(Must) == null) throw new UserException("Im Archiv fehlt " + Must);
             if (Must == null && LhaBinary(root) == null) throw new UserException("Im Archiv ist kein LhA-Programm");
             return root;
@@ -94,12 +148,14 @@ namespace EasyTangHdf
             using (var a = new LhaArchive(new MemoryStream(data, false)))
                 foreach (var e in (await a.EntriesAsync()).ToList())
                 {
-                    var p = e.Name.Replace('\\', '/').Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries);
+                    // LhA am Amiga hängt den Dateikommentar hinter einem Nullzeichen an den Namen
+                    var z = e.Name.IndexOf('\0'); var name = z < 0 ? e.Name : e.Name.Substring(0, z); var note = z < 0 ? "" : e.Name.Substring(z + 1).Trim('\0');
+                    var p = name.Replace('\\', '/').Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries);
                     if (p.Length == 0 || p.Any(x => x == ".." || x.Contains(":"))) continue;
-                    if (e.Method == LhaMethod.Lhd || e.Name.EndsWith("\\")) { root.MakeDir(string.Join("/", p)); continue; }
+                    if (e.Method == LhaMethod.Lhd || name.EndsWith("\\")) { root.MakeDir(string.Join("/", p)); continue; }
                     var m = new MemoryStream();
                     await a.ExtractAsync(e, m);
-                    root.MakeDir(string.Join("/", p.Take(p.Length - 1))).Put(new Node { Name = p[p.Length - 1], Data = m.ToArray(), Date = e.Date.Year < 1978 ? DateTime.Now : e.Date });
+                    root.MakeDir(string.Join("/", p.Take(p.Length - 1))).Put(new Node { Name = p[p.Length - 1], Data = m.ToArray(), Date = e.Date.Year < 1978 ? DateTime.Now : e.Date, Comment = note.Length > 79 ? note.Substring(0, 79) : note });
                 }
             return root;
         }
