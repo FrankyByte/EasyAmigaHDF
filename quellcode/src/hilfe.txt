@@ -1,0 +1,65 @@
+EasyTang HDF by FrankyByte
+mit Hilfe außerirdischer Intelligenz programmiert
+
+Das Tool erstellt eine Amiga-Festplatte als HDF-Datei für den NanoMig auf dem Tang Nano 20K.
+
+So geht's
+
+1. Ordner mit deinen AmigaOS-Disketten wählen. Du brauchst die ADFs von AmigaOS 3.2 und vom Update 3.2.3. Sie dürfen in Unterordnern liegen, die Dateinamen sind egal. Über "Liste ..." siehst du, was gefunden wurde und was fehlt.
+2. Größe wählen. DH0 bekommt die Workbench, der Rest wird DH1 mit dem Namen Work.
+3. Speicherort wählen und auf "HDF erstellen" klicken.
+4. Die Datei dh0.hdf ins Hauptverzeichnis der SD-Karte kopieren. Heißt sie so, nimmt der NanoMig sie von selbst. Sonst im Menü (F12) bei "Harddisk DH0" auswählen.
+
+SD-Karte
+
+Nimm exFAT. Bei FAT32 ist eine Datei höchstens 4 GB groß.
+
+Kickstart
+
+Am besten läuft die Installation mit Kickstart 3.2.3. Mit 3.1 und 3.2 geht es auch, wenn die Modul-Disketten im ADF-Ordner liegen. Der Amiga lädt dann beim ersten Start die neuen Teile nach und startet einmal neu. Mit Kickstart 1.3 geht es nicht.
+
+Was installiert wird
+
+AmigaOS 3.2 und das Update 3.2.3, so wie es die Original-Installer machen. Sprache, Land und Tastatur stehen auf Deutsch, der PAL-Monitor ist aktiv. Drucker und weitere Tastaturen liegen in Storage.
+
+Neu laden
+
+Liest alle gewählten Ordner neu ein, wenn du Dateien dazukopiert oder gelöscht hast.
+
+Tools-Ordner
+
+Für die Zusätze legst du dir einen Ordner an, egal wo. Die Dateien bleiben gepackt:
+
+DOpus416JRbin.lha (Directory Opus)
+DOpus417pre21.lzx (neuere Programmdateien für Opus, muss nicht sein)
+Whdload_usr.lha (WHDLoad)
+skick346.lha (RTB-Dateien für WHDLoad)
+lha_68k.lha oder lha_40.lha (LHA-Entpacker)
+Kickstarts (Ordner mit deinen ROM-Dateien)
+
+Fehlen WHDLoad, skick346 oder LHA, lädt das Tool sie von whdload.de und aminet.net. Directory Opus musst du selbst dazulegen, es gibt ihn im Aminet unter util/dopus.
+
+Directory Opus
+
+Kommt nach Tools, mit deutschen Texten. Braucht einen 68020, mit dem Amiga-500-Kern (68000) startet er nicht.
+
+LHA-Entpacker
+
+LhA kommt nach C: und ist damit in jeder Shell da. "lha x Work:FrankyByte/spiel.lha Work:Spiele/" entpackt ein Archiv in die Schublade Spiele. Die Schublade musst du vorher anlegen.
+
+WHDLoad und Kickstarts
+
+Das Tool erkennt deine ROM-Dateien am Inhalt und legt sie unter dem richtigen Namen nach DEVS:Kickstarts. Am wichtigsten sind Kickstart 1.3 vom A500 und 3.1 vom A1200. Verschlüsselte ROMs von Amiga Forever gehen, wenn die Datei rom.key dabei liegt. Kickstart 3.2 kann WHDLoad dafür nicht verwenden. Spiele sind nicht dabei.
+
+Ordner für Work
+
+Der Inhalt des gewählten Ordners landet auf Work in der Schublade FrankyByte, die auch ein eigenes Icon hat. Gibt es nur eine Partition, liegt die Schublade auf der Workbench-Partition. LHA-Archive werden mitkopiert, aber nicht entpackt. Dateien mit Zeichen, die der Amiga nicht kennt, werden übersprungen.
+
+AmigaOS und Kickstart sind nicht enthalten. Du brauchst deine eigenen Disketten.
+
+Verwendete Software
+
+Hst.Amiga und Hst.Core, Copyright (c) Henrik Nørfjand Stengaard, MIT-Lizenz
+pfs3aio 19.2, Copyright (c) Michiel Pelt, bearbeitet von Toni Wilen
+Reihenfolge und Prüfsummen der Disketten: Amiga Imager (Thomas Luebker, Apache 2.0) und Emu68 Hatcher (rootrootde, MIT)
+Die Lizenztexte liegen in der Datei LIZENZEN.txt.
