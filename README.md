@@ -1,43 +1,80 @@
 # EasyTang HDF by FrankyByte
 
-**Version 1.3 BETA** · Windows-Programm für den NanoMig auf dem Tang Nano 20K · [Download im Release](https://github.com/FrankyByte/EasyTangHDF/releases) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
+**Version 1.4 BETA** · Windows-Programm für den NanoMig auf dem Tang Nano 20K · [Download im Release](https://github.com/FrankyByte/EasyTangHDF/releases) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
 
-*English summary below.*
+*[English version](README_EN.md)*
 
-EasyTang HDF erstellt eine Amiga-Festplatte als HDF-Datei für den NanoMig. Du gibst deine Disketten-Images von AmigaOS 3.2 und 3.2.3 an, wählst die Größe und bekommst eine `dh0.hdf`, von der der Amiga direkt bootet. Die Workbench ist dann schon installiert, auf Deutsch und mit deutscher Tastatur. Disketten wechseln und Installer durchklicken entfällt.
+EasyTang HDF erstellt eine Amiga-Festplatte als HDF-Datei für den NanoMig. Du gibst deine ADFs von AmigaOS 3.2 und 3.2.3 an, hakst die Programme an, die du haben willst, und bekommst eine `dh0.hdf`, von der der Amiga direkt bootet. Die Workbench ist dann fertig installiert, auf Deutsch und mit deutscher Tastatur. Directory Opus, WHDLoad, iGame und die anderen Programme lädt das Tool selbst aus dem Netz und richtet sie mit ein.
 
 ![Das Fenster von EasyTang HDF](bilder/ethdf_01_fenster.png)
 
-*Links die Workbench, die Größe und der Speicherort, rechts die Zusätze.*
+*Links Disketten, Größe und Speicherort, rechts die Programme und deine eigenen Dateien.*
 
-> BETA: Auf meinem Tang bootet die HDF, Directory Opus läuft und ein WHDLoad-Spiel auch. Wenn dir etwas auffällt, schreib es mir in die Kommentare auf meinem Kanal FrankyByte oder hier als Issue. Benutzung auf eigene Gefahr.
+> BETA: Auf meinem Tang bootet die HDF, iGame startet ein WHDLoad-Spiel, Directory Opus, ToolsDaemon und GoVD laufen. Wenn dir etwas auffällt, schreib es mir in die Kommentare auf meinem Kanal FrankyByte oder hier als Issue. Benutzung auf eigene Gefahr.
 
-## Was das Tool kann
+**Inhalt:** [Was ist neu](#was-ist-neu-in-14) · [Voraussetzungen](#was-du-brauchst) · [Windows warnt beim Start](#windows-warnt-beim-ersten-start) · [Anleitung](#so-gehts) · [Programme](#die-programme) · [Eigene Dateien](#eigene-dateien) · [Profile](#profile) · [Download-Adressen](#download-adressen-ändern) · [Probleme](#wenn-etwas-nicht-klappt)
 
-- AmigaOS 3.2 mit Update 3.2.3 installieren, so wie es die Original-Installer machen. Sprache, Land, Zeitzone und Tastatur stehen danach auf Deutsch.
-- Oder eine leere HDF anlegen, eingeteilt und formatiert.
-- Größe frei wählen, von 64 MB bis etwa 32 GB, mit einer oder zwei Partitionen (Workbench und Work). Das Dateisystem ist PFS3.
-- Directory Opus 4, WHDLoad mit deinen Kickstarts und den LHA-Entpacker gleich mit installieren.
-- Einen Ordner vom PC auf die Amiga-Festplatte kopieren. Er liegt dort auf Work in der Schublade FrankyByte.
-- Auf Wunsch die bunten GlowIcons mit 16 Farben.
+## Was ist neu in 1.4
+
+- Alle Programme kommen automatisch aus dem Netz, auch Directory Opus, WHDLoad und LHA. Vorher musste man die Archive selbst zusammensuchen.
+- Neu dabei: iGame, MUI 3.8, SysInfo, ToolsDaemon, CopyIcon 44 und GoVD.
+- Profile: Alle Ordner, Größen und Haken lassen sich unter einem Namen speichern.
+- Die Download-Adressen stehen in einer INI-Datei und lassen sich ändern.
+- Der Tools-Ordner ist jetzt für eigene Programme da, die nicht in der Liste stehen.
+- HDFs bis 512 MB laufen jetzt auch in WinUAE und FS-UAE mit Kickstart 3.1.
+
+<details>
+<summary>Ältere Versionen</summary>
+
+- 1.3: ein Tools-Ordner für alle Zusätze, alle Ordner frei wählbar, mehr Kickstarts werden erkannt
+- 1.2: WHDLoad mit Kickstarts, LHA-Entpacker
+- 1.1: Directory Opus, Ordner vom PC landet auf Work, Knopf "Neu laden"
+- 1.0: AmigaOS 3.2.3 fertig auf Deutsch installiert oder leere HDF
+
+</details>
 
 ## Was du brauchst
 
-- einen PC mit Windows 10 oder 11. Installieren muss man nichts.
+- einen PC mit Windows 10 oder 11, beim ersten Erstellen mit Internet. Installieren muss man das Tool nicht.
 - den Tang Nano 20K mit NanoMig und einer SD-Karte
 - die ADF-Dateien von AmigaOS 3.2 und vom Update 3.2.3. AmigaOS ist nicht dabei, du brauchst deine eigenen Disketten.
 - ein Kickstart im Tang: am besten 3.2.3, es gehen auch 3.1 und 3.2. Mit Kickstart 1.3 geht es nicht.
+- für WHDLoad deine Kickstart-ROMs als Dateien, vor allem 1.3 vom Amiga 500 und 3.1 vom Amiga 1200
 
 Kickstarts flashst du zum Beispiel mit [EasyTang Flash](https://github.com/FrankyByte/EasyTangFlash) auf den Tang.
 
+## Windows warnt beim ersten Start
+
+Beim ersten Start melden sich Windows Defender und SmartScreen. Das sieht nach einem Virenfund aus, ist aber keiner. So kommst du durch:
+
+| 1 | 2 | 3 |
+|:---:|:---:|:---:|
+| ![Sicherheitsüberprüfung erforderlich](bilder/warnung_1_pruefung.jpg) | ![Weitere Informationen](bilder/warnung_2_weitere_informationen.jpg) | ![Trotzdem ausführen](bilder/warnung_3_trotzdem_ausfuehren.jpg) |
+| Windows prüft die Datei. Ein paar Sekunden warten. | Auf "Weitere Informationen" klicken. | Auf "Trotzdem ausführen" klicken. |
+
+Nicht jeder sieht alle drei Meldungen, das hängt von den Einstellungen in Windows ab.
+
+### Warum kommt die Meldung?
+
+**Die Prüfung (Bild 1)** kommt vom Virenschutz. Defender kennt die Datei noch nicht und fragt deshalb bei Microsoft in der Cloud nach, bevor sie starten darf. Mit "Ihr Administrator" ist nur gemeint, dass diese Prüfung in Windows eingeschaltet ist.
+
+**Das blaue Fenster (Bild 2 und 3)** ist SmartScreen. Es schaut auf zwei Dinge: Ist die EXE von einem bekannten Herausgeber signiert? Und haben schon viele Leute genau diese Datei geladen, ohne dass etwas war? Beides trifft hier nicht zu:
+
+- Die EXE ist nicht signiert. Ein Zertifikat dafür kostet laufend Geld, und das Tool ist ein kostenloses Hobbyprojekt. Deshalb steht dort "Unbekannter Herausgeber".
+- Die Datei ist neu und wurde noch selten geladen. Ohne Signatur fängt das bei jeder neuen Version wieder von vorn an, die Warnung kommt also auch bei der nächsten Version.
+
+SmartScreen sagt damit "kenne ich nicht" und nicht "ist gefährlich". Mehr dazu steht bei Microsoft: [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) und [Cloud-Prüfung](https://support.microsoft.com/en-us/security/what-is-a-cloud-security-scan).
+
+Lade das Tool nur hier aus dem [Release](https://github.com/FrankyByte/EasyTangHDF/releases). Dort steht auch die SHA-256-Prüfsumme der ZIP-Datei, damit kannst du sehen, ob dein Download unverändert ist. Wer der EXE nicht traut, lädt sie vorher bei [VirusTotal](https://www.virustotal.com) hoch oder baut sie aus dem [Quellcode](quellcode) selbst. Meldet dein Virenschutz dagegen einen konkreten Virus mit Namen, starte die Datei nicht und schreib mir.
+
 ## So geht's
 
-1. Im [Release](https://github.com/FrankyByte/EasyTangHDF/releases) die `EasyTangHDF_1.3_BETA.zip` herunterladen und entpacken.
-2. `EasyTangHDF.exe` starten. Windows kann beim ersten Mal warnen, weil die EXE nicht signiert ist. Dann auf "Weitere Informationen" und "Trotzdem ausführen" klicken.
-3. Bei "ADF-Disketten" den Ordner mit deinen Disketten wählen. Unterordner werden mit durchsucht, und die Dateinamen sind egal, denn das Tool erkennt die Disketten am Inhalt. Fehlt eine, steht es rot darunter. "Liste ..." zeigt alle im Einzelnen.
-4. Wenn du willst, rechts den Tools-Ordner für die Zusätze wählen (siehe unten).
-5. Größe wählen. DH0 bekommt die Workbench, der Rest wird DH1 mit dem Namen Work.
-6. Speicherort wählen und auf "HDF erstellen" klicken.
+1. Im [Release](https://github.com/FrankyByte/EasyTangHDF/releases) die `EasyTangHDF_1.4_BETA.zip` herunterladen und in einen eigenen Ordner entpacken. Das Tool legt dort seine beiden INI-Dateien an.
+2. `EasyTangHDF.exe` starten und die Windows-Meldungen [wie oben](#windows-warnt-beim-ersten-start) bestätigen.
+3. Bei "ADF-Disketten" den Ordner mit deinen Disketten wählen. Unterordner werden mit durchsucht. Die Dateinamen sind egal, das Tool erkennt die Disketten am Inhalt. Fehlt eine, steht es rot darunter, und "Liste ..." zeigt alle im Einzelnen.
+4. Rechts die Programme anhaken. Für WHDLoad den Ordner mit deinen Kickstarts wählen.
+5. Größe wählen. DH0 bekommt die Workbench, der Rest wird DH1 mit dem Namen Work. Mit "alles in einer Partition" gibt es nur DH0.
+6. Speicherort wählen und auf "HDF erstellen" klicken. Beim ersten Mal dauert es länger, weil das Tool die Programme lädt.
 7. Die `dh0.hdf` ins Hauptverzeichnis der SD-Karte kopieren. Mit diesem Namen nimmt der NanoMig sie von selbst. Heißt sie anders, wählst du sie im Menü (F12) bei "Harddisk DH0" aus.
 
 ![Fertige HDF](bilder/ethdf_02_fertig.png)
@@ -59,67 +96,112 @@ Nicht nötig, aber gut: Backdrops3.2, GlowIcons3.2 (für die bunten Symbole) und
 
 </details>
 
-## Zusätze: der Tools-Ordner
+### Die HDF
 
-Lege dir einen Ordner an, egal wo, und kopiere diese Dateien hinein. Bitte gepackt lassen.
+- Größe von 64 MB bis etwa 32 GB, mit einer oder zwei Partitionen
+- Dateisystem PFS3 (pfs3aio 19.2 im RDB)
+- 16 Köpfe und 63 Sektoren, so wie der NanoMig sie aus dem RDB liest
+- Auf Wunsch auch leer, nur eingeteilt und formatiert
 
-| Datei | Wofür | Woher |
+## Die Programme
+
+Haken setzen, den Rest macht das Tool. Was ein Programm noch braucht, kommt automatisch mit. Die Archive merkt sich das Tool, beim nächsten Mal geht es ohne Internet.
+
+| Programm | Was es macht | Liegt am Amiga in |
 |---|---|---|
-| `DOpus416JRbin.lha` | Directory Opus 4 | [Aminet](https://aminet.net/package/util/dopus/DOpus416JRbin) |
-| `DOpus417pre21.lzx` | neuere Programmdateien für Opus, muss nicht sein | [dopus.free.fr](http://dopus.free.fr/betas/DOpus417pre21.lzx) |
-| `WHDLoad_usr.lha` | WHDLoad | [whdload.de](http://whdload.de/whdload/WHDLoad_usr.lha) |
-| `skick346.lha` | RTB-Dateien, braucht WHDLoad zu den Kickstarts | [Aminet](https://aminet.net/package/util/boot/skick346) |
-| `lha_68k.lha` oder `lha_40.lha` | LHA-Entpacker | [Aminet](https://aminet.net/package/util/arc/lha_68k) |
-| Ordner `Kickstarts` | deine ROM-Dateien für WHDLoad | eigene ROMs |
+| Directory Opus 4 | Dateimanager mit deutschen Texten, braucht einen 68020 | `Tools/DOpus` |
+| WHDLoad | startet Spiele von der Festplatte | `C:` und `S:` |
+| LHA-Entpacker | entpackt LHA-Archive in der Shell | `C:` |
+| iGame 3.0 | zeigt deine WHDLoad-Spiele als Liste und startet sie, braucht einen 68020 | `Programs/iGame` |
+| MUI 3.8 | Oberfläche, die viele Programme brauchen. Freie Version, einige Einstellungen lassen sich nicht speichern. | `Programs/MUI` |
+| SysInfo 4.4 | zeigt Prozessor, Speicher und Tempo | `Programs/SysInfo` |
+| ToolsDaemon 2.2 | eigene Menüs in der Workbench | `WBStartup`, `Prefs/ToolsPrefs` |
+| CopyIcon 44 | kopiert in der Shell das Bild eines Icons auf andere Icons | `C:` |
+| GoVD | vier virtuelle Workbench-Oberflächen zum Umschalten | `WBStartup`, `Prefs/GoVD-conf` |
 
-Danach im Tool bei "Tools-Ordner" diesen Ordner wählen. Neben jedem Zusatz steht, ob alles da ist. Fehlen WHDLoad, skick346 oder LHA, lädt das Tool sie beim Erstellen selbst aus dem Netz. Directory Opus musst du dazulegen.
+Einen 68020 hast du mit dem Amiga-1200-Kern. Mit dem Amiga-500-Kern (68000) starten Directory Opus und iGame nicht.
 
-### Directory Opus
+![Workbench mit dem Menü Starten](bilder/ethdf_03_workbench.png)
 
-Er liegt am Amiga in `Tools/DOpus` und hat deutsche Texte. Opus 4.16 und 4.17 brauchen einen 68020. Mit dem Amiga-1200-Kern läuft er, mit dem Amiga-500-Kern (68000) startet er nicht.
+*ToolsDaemon legt die Menüs "Starten" und "Einstellungen" an. Unten sitzt GoVD mit seinen vier Oberflächen.*
 
-![Directory Opus auf der Workbench](bilder/ethdf_05_directory_opus.png)
+![Workbench mit GlowIcons](bilder/ethdf_04_glowicons.png)
 
-### WHDLoad und Kickstarts
+*Dasselbe mit GlowIcons und 16 Farben. Sieht schöner aus, ist aber langsamer.*
 
-Viele WHDLoad-Spiele brauchen ein altes Kickstart als Datei. Am wichtigsten sind 1.3 vom Amiga 500 und 3.1 vom Amiga 1200. Das Tool erkennt deine ROMs am Inhalt, benennt sie richtig (zum Beispiel `kick34005.A500`) und legt sie mit den RTB-Dateien nach `DEVS:Kickstarts`. Verschlüsselte ROMs von Amiga Forever gehen auch, wenn die Datei `rom.key` dabei liegt. Kickstart 3.2 kann WHDLoad dafür nicht verwenden.
+### iGame und WHDLoad
+
+Viele WHDLoad-Spiele brauchen ein altes Kickstart als Datei. Das Tool erkennt deine ROMs am Inhalt, benennt sie richtig (zum Beispiel `kick34005.A500`) und legt sie mit den passenden RTB-Dateien nach `DEVS:Kickstarts`. Erkannt werden 1.2, 1.3, 2.04, 3.0 und 3.1. Verschlüsselte ROMs von Amiga Forever gehen auch, wenn die Datei `rom.key` dabei liegt. Kickstart 3.2 kann WHDLoad dafür nicht verwenden.
+
+Deine Spiele legst du ausgepackt auf Work, zum Beispiel nach `Work:Spiele`. In iGame ist schon eine Liste angelegt, die auf Work schaut. Beim ersten Mal drückst du in iGame die rechte Amiga-Taste und R, dann liest es die Spiele ein. Im deutschen Menü "Sammlungen" heißt dieser Punkt nur "Spiel".
+
+![iGame](bilder/ethdf_07_igame.png)
+
+*iGame nach dem Einlesen. Das Testspiel ist nur eine leere Datei für das Bild.*
 
 Spiele sind nicht dabei.
 
 ### LHA
 
-LhA liegt in `C:` und geht in jeder Shell. Erst eine Schublade anlegen, dann entpacken:
+LhA geht in jeder Shell. Erst eine Schublade anlegen, dann entpacken:
 
 ```
 makedir Work:Spiele
 lha x Work:FrankyByte/spiel.lha Work:Spiele/
 ```
 
-## Eigene Dateien mitnehmen
+### Directory Opus
 
-Bei "Ordner für Work" wählst du einen Ordner auf dem PC. Sein Inhalt landet am Amiga in `Work:FrankyByte`. Die Schublade hat ein eigenes Icon und zeigt auch Dateien ohne Icon an. Bei nur einer Partition liegt sie direkt auf der Workbench-Partition. LHA-Archive kopiert das Tool mit, entpackt sie aber nicht.
+Das Tool nimmt Version 4.17pre21 von dopus.free.fr. Ist die Seite nicht erreichbar, bleibt es bei 4.16 aus dem Aminet. Welche es geworden ist, steht im Textfenster.
 
-![Workbench mit der Schublade FrankyByte](bilder/ethdf_03_workbench.png)
+![Directory Opus auf der Workbench](bilder/ethdf_05_directory_opus.png)
 
-*Die normale Workbench mit vier Farben, hier mit Tools und der Schublade FrankyByte.*
+## Eigene Dateien
 
-![Workbench mit GlowIcons](bilder/ethdf_04_glowicons.png)
+**Ordner für Work:** Der Inhalt dieses Ordners landet am Amiga in `Work:FrankyByte`. Die Schublade hat ein eigenes Icon und zeigt auch Dateien ohne Icon an. Bei nur einer Partition liegt sie direkt auf der Workbench-Partition. LHA-Archive kopiert das Tool mit, entpackt sie aber nicht.
 
-*Dasselbe mit GlowIcons und 16 Farben. Sieht schöner aus, ist aber langsamer.*
+**Tools-Ordner:** Hier legst du eigene Programme hinein, die nicht in der Liste stehen, als LHA, LZX oder fertigen Programmordner. Das Tool entpackt sie und legt sie in die Schublade `Programs` auf der Workbench. Unter dem Feld steht, was es gefunden hat. Braucht ein Programm mehr als seine Schublade, zum Beispiel Dateien in `Libs`, startest du am Amiga noch sein Installationsprogramm. Der Ordner kann leer bleiben.
+
+## Profile
+
+Tipp oben bei "Profil" einen Namen ein und klick auf "Speichern". Das Profil merkt sich alle Ordner, die Größen, den Speicherort und die Haken. Zum Laden wählst du es in der Liste aus.
+
+Die Profile stehen in `Profile.ini` neben der EXE. Du kannst die Datei mit dem Editor ändern oder auf einen anderen PC mitnehmen:
+
+```ini
+[Spiele 4 GB]
+amigaos_installieren=ja
+adf_ordner=E:\Amiga\ADF
+groesse_mb=4096
+workbench_mb=1024
+programme=igame,mui,sysinfo,toolsdaemon
+```
+
+## Download-Adressen ändern
+
+Zieht ein Programm im Netz um, musst du nicht auf eine neue Version vom Tool warten. "Adressen ..." öffnet die Datei `Downloads.ini`. Dort trägst du die neue Adresse ein, speicherst und klickst im Tool auf "Neu laden". Die Adresse muss direkt auf das Archiv zeigen (`.lha` oder `.lzx`), nicht auf eine Webseite. Löschst du die Datei, legt das Tool sie mit den ursprünglichen Adressen neu an.
+
+Bei einem Update nimmst du `Profile.ini` und `Downloads.ini` einfach mit in den neuen Ordner. Liegt die EXE dort, wo Windows das Schreiben verbietet (zum Beispiel unter `C:\Programme`), findest du beide in `%APPDATA%\EasyTangHDF`.
+
+## Sprache und Tastatur
 
 ![Landes-Voreinsteller auf Deutsch](bilder/ethdf_06_deutsch.png)
 
-*Sprache, Land und Zeitzone sind schon eingestellt. Einzelne Meldungen in der Shell bleiben englisch, die stecken so in den Befehlen von AmigaOS.*
+*Sprache, Land und Zeitzone sind schon eingestellt.*
+
+Einzelne Meldungen in der Shell bleiben englisch, die stecken so in den Befehlen von AmigaOS.
 
 Die Bilder vom Amiga sind aus einem Emulator.
 
 ## Wenn etwas nicht klappt
 
 - "Es fehlen Disketten": Über "Liste ..." nachsehen, welche. Nach dem Dazukopieren auf "Neu laden" klicken.
+- Ein Programm "ließ sich nicht laden": In der Meldung stehen die Adresse und der Name des Eintrags in `Downloads.ini`. Entweder die Adresse ändern oder den Haken wegnehmen. Du kannst das Archiv auch von Hand laden und in den Tools-Ordner legen.
 - "Dort passt keine Datei mit 4 GB oder mehr": Die SD-Karte ist mit FAT32 formatiert. Auf exFAT umformatieren oder eine kleinere HDF nehmen.
 - Der Amiga meldet "Required V47+ ROM modules not found": Im Tang steckt ein älteres Kickstart, und die Modul-Disketten fehlten beim Erstellen. Disketten dazulegen und die HDF neu erstellen.
 - Directory Opus meldet "Need a 68020 or higher CPU": Es läuft der Amiga-500-Kern. Den Amiga-1200-Kern nehmen.
 - WHDLoad findet ein Kickstart nicht: Im Tool prüfen, ob es bei "Kickstarts" unter "Gefunden" steht.
+- iGame zeigt keine Spiele: Rechte Amiga-Taste und R drücken. Die Spiele müssen ausgepackt auf Work liegen.
 
 Über 8 GB habe ich am Tang noch nicht getestet. Im Emulator lief auch eine HDF mit 30 GB.
 
@@ -127,24 +209,10 @@ Eine vorhandene HDF kann das Tool nicht ändern, es erstellt immer eine neue. Vo
 
 ## Quellcode
 
-Der Quellcode liegt im Ordner [quellcode](quellcode) und steht unter der [MIT-Lizenz](LICENSE). Die Lizenzen der verwendeten Bibliotheken stehen in [LIZENZEN.txt](LIZENZEN.txt).
+Der Quellcode liegt im Ordner [quellcode](quellcode) und steht unter der [MIT-Lizenz](LICENSE). Die Lizenzen der verwendeten Bibliotheken stehen in [LIZENZEN.txt](LIZENZEN.txt). Die Amiga-Programme sind nicht im Download enthalten, das Tool holt sie von ihren eigenen Seiten. Für sie gelten die Bedingungen ihrer Autoren.
 
 ## Danke
 
-An Henrik Nørfjand Stengaard für die Hst-Bibliotheken, ohne die es das Tool nicht gäbe. An Michiel Pelt und Toni Wilen für PFS3, an Till Harbaum für den NanoMig. Die Idee kam vom Amiga Imager für den Mac von Thomas Luebker. Von dort und vom Emu68 Hatcher von rootrootde stammen auch die Prüfsummen und die Reihenfolge der Disketten. Programmiert mit Hilfe außerirdischer Intelligenz.
+An Henrik Nørfjand Stengaard für die Hst-Bibliotheken, ohne die es das Tool nicht gäbe. An Michiel Pelt und Toni Wilen für PFS3, an Till Harbaum für den NanoMig und an die Autoren der Amiga-Programme. Die Idee kam vom Amiga Imager für den Mac von Thomas Luebker. Von dort und vom Emu68 Hatcher von rootrootde stammen auch die Prüfsummen, die Reihenfolge der Disketten und ein Teil der Paketliste. Programmiert mit Hilfe außerirdischer Intelligenz.
 
 AmigaOS ist Software von Hyperion Entertainment. Dieses Projekt hat mit Hyperion nichts zu tun.
-
----
-
-## English summary
-
-EasyTang HDF is a Windows tool that creates a bootable Amiga hard disk image (HDF) for the **NanoMig** core on the Tang Nano 20K. Point it to your own AmigaOS 3.2 and 3.2.3 ADF files, choose a size and you get a `dh0.hdf` with **AmigaOS 3.2.3 already installed**. The program and the installed system are in German; you can switch the Workbench to English in Prefs/Locale and pick another keymap from Storage/Keymaps.
-
-- Sizes from 64 MB to about 32 GB, one or two partitions, PFS3. It can also create an empty, formatted image.
-- Optional extras from a "tools folder": Directory Opus 4 (needs a 68020), WHDLoad with your Kickstart ROMs and LhA. Leave the archives packed. See the table above for file names and links.
-- A folder from your PC can be copied to `Work:FrankyByte`.
-- Works with Kickstart 3.1, 3.2 or 3.2.3 in the Tang. For 3.1 and 3.2 add the 3.2.3 module disks (A500, A600, A1200) to the ADF folder.
-- Copy `dh0.hdf` to the root of the SD card. Use exFAT, FAT32 cannot hold files of 4 GB or more.
-
-Download the ZIP from [Releases](https://github.com/FrankyByte/EasyTangHDF/releases), unpack it and run `EasyTangHDF.exe`. AmigaOS, Kickstart ROMs and games are not included. Beta, use at your own risk. Source code is in [quellcode](quellcode), MIT license.
