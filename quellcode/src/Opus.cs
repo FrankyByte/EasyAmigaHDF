@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Hst.Compression.Lzx;
 
-namespace EasyTangHdf
+namespace EasyAmigaHdf
 {
     /// <summary>Directory Opus 4 nach SYS:Tools/DOpus. Grundlage ist DOpus416JRbin, die Programmdateien aus DOpus417pre21 ersetzen die älteren.</summary>
     public static class Opus

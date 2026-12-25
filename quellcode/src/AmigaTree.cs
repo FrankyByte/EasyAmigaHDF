@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Hst.Amiga.FileSystems;
 using Hst.Amiga.FileSystems.FastFileSystem;
 
-namespace EasyTangHdf
+namespace EasyAmigaHdf
 {
     /// <summary>Datei oder Schublade mit Amiga-Eigenschaften, komplett im Speicher.</summary>
     public class Node

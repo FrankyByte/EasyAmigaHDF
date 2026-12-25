@@ -13,7 +13,7 @@ using Hst.Amiga.FileSystems.Pfs3;
 using Hst.Amiga.FileSystems.Pfs3.Doctor;
 using Hst.Amiga.RigidDiskBlocks;
 
-namespace EasyTangHdf
+namespace EasyAmigaHdf
 {
     using Directory = System.IO.Directory;
     using File = System.IO.File;
@@ -26,6 +26,7 @@ namespace EasyTangHdf
         public bool InstallOs;
         public string AdfFolder;
         public bool GlowIcons;
+        public string ClassicWb;       // null, "LITE" oder "68K"
         public string ToolsFolder;     // eigene Programme, kann leer sein
         public bool Opus;
         public bool Lha, Whdload;
@@ -40,7 +41,7 @@ namespace EasyTangHdf
         public const int Heads = 16, Sectors = 63;
         public const long CylBytes = Heads * Sectors * 512L;
         public const long MinMb = 64, MaxMb = 65535L * CylBytes / 1048576;
-        public const long MinOsMb = 100;
+        public const long MinOsMb = 100, MinCwbMb = 150;
 
         /// <summary>Auf ganze Zylinder abgerundete Dateigröße.</summary>
         public static long ImageBytes(long mb)
@@ -73,6 +74,7 @@ namespace EasyTangHdf
             if (j.SystemMb != 0 && (j.SystemMb < 32 || j.SystemMb > j.SizeMb - 32)) throw new UserException("Die Systempartition passt nicht zur Gesamtgröße.");
             if (j.InstallOs && (j.SystemMb == 0 ? j.SizeMb : j.SystemMb) < MinOsMb) throw new UserException("Für AmigaOS 3.2.3 muss die Systempartition mindestens " + MinOsMb + " MB haben.");
             if (j.InstallOs && !Directory.Exists(j.AdfFolder ?? "")) throw new UserException("Bitte den Ordner mit den AmigaOS-Disketten (ADF) wählen.");
+            if (j.InstallOs && j.ClassicWb != null && (j.SystemMb == 0 ? j.SizeMb : j.SystemMb) < MinCwbMb) throw new UserException("Für ClassicWB muss die Systempartition mindestens " + MinCwbMb + " MB haben.");
             if (!string.IsNullOrEmpty(j.ExtraFolder) && !Directory.Exists(j.ExtraFolder)) throw new UserException("Den Ordner mit den eigenen Dateien gibt es nicht: " + j.ExtraFolder);
             if (j.InstallOs && !string.IsNullOrEmpty(j.ToolsFolder) && !Directory.Exists(j.ToolsFolder)) throw new UserException("Den Tools-Ordner gibt es nicht: " + j.ToolsFolder);
             if (j.InstallOs && j.Whdload && !string.IsNullOrEmpty(j.KickFolder) && !Directory.Exists(j.KickFolder)) throw new UserException("Den Kickstart-Ordner gibt es nicht: " + j.KickFolder);
@@ -99,14 +101,19 @@ namespace EasyTangHdf
             {
                 Log("Suche Disketten in " + j.AdfFolder);
                 var disks = Workbench.Scan(j.AdfFolder);
-                os = await Workbench.Build(disks, j.GlowIcons, Log, p => { Progress(1 + p * 24 / 100); Cancel.ThrowIfCancellationRequested(); });
+                os = await Workbench.Build(disks, j.GlowIcons && j.ClassicWb == null, Log, p => { Progress(1 + p * 24 / 100); Cancel.ThrowIfCancellationRequested(); });
                 var places = Package.Places(j.ToolsFolder);
-                if (j.Opus) await EasyTangHdf.Opus.Install(os, places, Log);
+                // Was ClassicWB schon hat oder nicht verträgt, wird nie zusätzlich installiert
+                var no = EasyAmigaHdf.ClassicWb.Blocked(j.ClassicWb);
+                if (j.ClassicWb != null) await EasyAmigaHdf.ClassicWb.Install(os, j.ClassicWb, places, Log);
                 Cancel.ThrowIfCancellationRequested();
-                if (j.Lha) await Extras.InstallLha(os, places, Log);
+                if (j.Opus && !no.ContainsKey("opus")) await EasyAmigaHdf.Opus.Install(os, places, Log);
+                Cancel.ThrowIfCancellationRequested();
+                if (j.Lha && !no.ContainsKey("lha")) await Extras.InstallLha(os, places, Log);
                 Cancel.ThrowIfCancellationRequested();
                 if (j.Whdload) await Extras.InstallWhdload(os, j.KickFolder, places, Log);
-                if (j.Addons.Count > 0) await Addon.InstallAll(os, Addon.Resolve(j.Addons), places, j.SystemMb > 0 ? "Work:" : "SYS:FrankyByte", Log, Cancel);
+                var addons = Addon.Resolve(j.Addons.Where(a => !no.ContainsKey(a))).Where(a => !no.ContainsKey(a.Key)).ToList();
+                if (addons.Count > 0) await Addon.InstallAll(os, addons, places, j.SystemMb > 0 ? "Work:" : "SYS:FrankyByte", j.ClassicWb, Log, Cancel);
                 var own = OwnTools.Find(j.ToolsFolder);
                 if (own.Count > 0) await OwnTools.Install(os, own, Log, Cancel);
                 Cancel.ThrowIfCancellationRequested();

@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace EasyTangHdf
+namespace EasyAmigaHdf
 {
     /// <summary>Einfache INI-Datei: [Abschnitt], name=wert, Kommentare mit ; oder #. Reihenfolge bleibt erhalten.</summary>
     public class Ini
@@ -70,12 +70,39 @@ namespace EasyTangHdf
             catch (ArgumentException) { return Encoding.Default.GetString(d); } // als ANSI gespeichert
         }
 
+        static string userDir;
+        /// <summary>Benutzerordner. Bis Version 1.4 hieß das Tool EasyTangHDF, dessen Dateien werden einmal übernommen.</summary>
+        public static string UserDir
+        {
+            get
+            {
+                if (userDir != null) return userDir;
+                var a = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+                var d = Path.Combine(a, "EasyAmigaHDF"); var old = Path.Combine(a, "EasyTangHDF");
+                try
+                {
+                    if (!Directory.Exists(d) && Directory.Exists(old))
+                    {
+                        Directory.CreateDirectory(d);
+                        foreach (var f in Directory.GetFiles(old, "*", SearchOption.AllDirectories))
+                        {
+                            var t = Path.Combine(d, f.Substring(old.Length).TrimStart(Path.DirectorySeparatorChar));
+                            Directory.CreateDirectory(Path.GetDirectoryName(t)); File.Copy(f, t, true);
+                        }
+                    }
+                }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+                return userDir = d;
+            }
+        }
+
         /// <summary>INI neben der EXE. Darf dort nicht geschrieben werden (zum Beispiel unter C:\Programme), liegt sie im Benutzerordner.</summary>
         public static string Locate(string name)
         {
             var here = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, name);
             if (File.Exists(here) || CanWrite(Path.GetDirectoryName(here))) return here;
-            var d = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "EasyTangHDF");
+            var d = UserDir;
             try { Directory.CreateDirectory(d); } catch (IOException) { } catch (UnauthorizedAccessException) { }
             return Path.Combine(d, name);
         }
@@ -98,7 +125,14 @@ namespace EasyTangHdf
             var v = new List<KeyValuePair<string, string>>(); var f = FilePath;
             try
             {
-                if (File.Exists(f)) v = Ini.Read(f)["Downloads"] ?? v;
+                if (File.Exists(f))
+                {
+                    v = Ini.Read(f)["Downloads"] ?? v;
+                    // Neue Programme in eine ältere Datei nachtragen. Vorhandene Zeilen bleiben, wie sie sind.
+                    var raw = File.ReadAllBytes(f); var miss = Package.All.Where(p => v.All(x => !x.Key.Equals(p.Key, StringComparison.OrdinalIgnoreCase))).ToList();
+                    if (v.Count > 0 && miss.Count > 0 && raw.Length > 2 && raw[0] != 0xFF)
+                        File.AppendAllText(f, (raw[raw.Length - 1] == 10 ? "" : "\r\n") + string.Concat(miss.Select(p => p.Key + "=" + p.DefaultUrl + "\r\n")), new UTF8Encoding(false));
+                }
                 else Create(f);
             }
             catch (IOException) { }
@@ -110,11 +144,11 @@ namespace EasyTangHdf
         {
             var i = new Ini();
             i.Set("Downloads", Package.All.Select(p => new KeyValuePair<string, string>(p.Key, p.DefaultUrl)).ToList());
-            i.Write(f, "EasyTang HDF by FrankyByte: Adressen der Amiga-Programme\n" +
+            i.Write(f, "EasyAmigaHDF by FrankyByte: Adressen der Amiga-Programme\n" +
                 "\n" +
                 "Stimmt eine Adresse nicht mehr, trage hier die neue ein und speichere die Datei.\n" +
                 "Im Tool danach auf \"Neu laden\" klicken oder es neu starten.\n" +
-                "Die Adresse muss direkt auf das Archiv zeigen (.lha oder .lzx), nicht auf eine Webseite.\n" +
+                "Die Adresse muss direkt auf das Archiv zeigen (.lha, .lzx oder .zip), nicht auf eine Webseite.\n" +
                 "Ist ein Eintrag leer, nimmt das Tool seine eingebaute Adresse.\n" +
                 "Alles wieder wie am Anfang: diese Datei löschen, das Tool legt sie neu an.");
         }

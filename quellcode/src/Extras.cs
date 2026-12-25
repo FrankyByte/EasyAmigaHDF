@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using Hst.Amiga.FileSystems;
 using Hst.Compression.Lha;
 
-namespace EasyTangHdf
+namespace EasyAmigaHdf
 {
     /// <summary>Archive aus dem Netz: WHDLoad, RTB-Dateien, LHA. Erst auf dem PC suchen, sonst laden.</summary>
     public class Package
@@ -28,8 +28,8 @@ namespace EasyTangHdf
         public static readonly Package Lha = new Package { Key = "LHA", Name = "LHA", Files = new[] { "lha_68k.lha", "lha_40.lha" }, DefaultUrl = "https://aminet.net/util/arc/lha_68k.lha", Must = null };
 
         // Directory Opus: 4.16 aus dem Aminet ist die Grundlage, 4.17 liefert neuere Programmdateien und darf fehlen
-        public static readonly Package Opus = new Package { Key = "DirectoryOpus", Name = "Directory Opus", Files = new[] { "DOpus416JRbin.lha" }, DefaultUrl = "https://aminet.net/util/dopus/DOpus416JRbin.lha", Ok = n => EasyTangHdf.Opus.IsBase(n) };
-        public static readonly Package OpusNew = new Package { Key = "DirectoryOpus417", Name = "Directory Opus 4.17", Files = new[] { "DOpus417pre21.lzx" }, DefaultUrl = "http://dopus.free.fr/betas/DOpus417pre21.lzx", Ok = n => EasyTangHdf.Opus.IsUpdate(n), Optional = true };
+        public static readonly Package Opus = new Package { Key = "DirectoryOpus", Name = "Directory Opus", Files = new[] { "DOpus416JRbin.lha" }, DefaultUrl = "https://aminet.net/util/dopus/DOpus416JRbin.lha", Ok = n => EasyAmigaHdf.Opus.IsBase(n) };
+        public static readonly Package OpusNew = new Package { Key = "DirectoryOpus417", Name = "Directory Opus 4.17", Files = new[] { "DOpus417pre21.lzx" }, DefaultUrl = "http://dopus.free.fr/betas/DOpus417pre21.lzx", Ok = n => EasyAmigaHdf.Opus.IsUpdate(n), Optional = true };
         public bool Optional;               // ohne geht es auch, dann nur kurz versuchen
 
         /// <summary>Archive, die das Tool selbst kennt. Alles andere im Tools-Ordner sind eigene Extras.</summary>
@@ -38,7 +38,7 @@ namespace EasyTangHdf
             return All.Any(p => p.Names.Contains(file, StringComparer.OrdinalIgnoreCase)) || Regex.IsMatch(file, @"^(DOpus41\d|WHDLoad_|skick\d|lha_|mui38usr|MCC_|igame|SysInfo|ToolsDaemon2|Reqtools|CopyIcon44|GoVD|WBRun_fix|additem).*\.(lha|lzx)$", RegexOptions.IgnoreCase);
         }
 
-        public static IEnumerable<Package> All { get { return new[] { Opus, OpusNew, Whd, Rtb, Lha }.Concat(Addon.All.SelectMany(a => a.Packages)).Distinct(); } }
+        public static IEnumerable<Package> All { get { return new[] { ClassicWb.Lite, ClassicWb.K68, Opus, OpusNew, Whd, Rtb, Lha }.Concat(Addon.All.SelectMany(a => a.Packages)).Distinct(); } }
 
         /// <summary>Dateinamen, unter denen das Archiv auf dem PC liegen kann. Bei eigener Adresse zählt nur deren Name, sonst käme die alte Version wieder.</summary>
         public string[] Names
@@ -48,13 +48,13 @@ namespace EasyTangHdf
                 if (Custom == null) return Files;
                 Uri u; var n = "";
                 if (Uri.TryCreate(Custom, UriKind.Absolute, out u)) n = Path.GetFileName(Uri.UnescapeDataString(u.AbsolutePath));
-                if (Regex.IsMatch(n, @"^[^\\/:*?""<>|]+\.(lha|lzx)$", RegexOptions.IgnoreCase)) return new[] { n };
+                if (Regex.IsMatch(n, @"^[^\\/:*?""<>|]+\.(lha|lzx|zip)$", RegexOptions.IgnoreCase) && Path.GetExtension(n).Equals(".zip", StringComparison.OrdinalIgnoreCase) == Files[0].EndsWith(".zip")) return new[] { n };
                 uint h = 2166136261; foreach (var c in Custom) h = unchecked((h ^ c) * 16777619);
                 return new[] { Key + "-" + h.ToString("x8") + Path.GetExtension(Files[0]) };
             }
         }
 
-        public static string Cache { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "EasyTangHDF", "Pakete"); } }
+        public static string Cache { get { return Path.Combine(Ini.UserDir, "Pakete"); } }
 
         public string FindLocal(IEnumerable<string> folders)
         {
@@ -98,9 +98,11 @@ namespace EasyTangHdf
                     ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
                     using (var w = new WebClient())
                     {
-                        w.Headers.Add("User-Agent", "EasyTangHDF");
+                        w.Headers.Add("User-Agent", "EasyAmigaHDF");
+                        long told = 5; // bei großen Dateien ab und zu melden, wie weit es ist
+                        w.DownloadProgressChanged += (o, e) => { var mb = e.BytesReceived / 1048576; if (mb >= told) { told = mb + 5; log("  " + mb + " MB"); } };
                         var load = w.DownloadFileTaskAsync(uri, to + ".neu");
-                        if (await Task.WhenAny(load, Task.Delay(Optional ? 25000 : 180000)) != load)
+                        if (await Task.WhenAny(load, Task.Delay(Optional ? 25000 : Files[0].EndsWith(".zip") ? 1200000 : 180000)) != load)
                         {
                             w.CancelAsync();
                             try { await load; } catch (WebException) { }
@@ -130,7 +132,7 @@ namespace EasyTangHdf
 
         private async Task<Node> Read(string file)
         {
-            var root = file.EndsWith(".lzx", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".lzx.neu", StringComparison.OrdinalIgnoreCase) ? await EasyTangHdf.Opus.ReadLzx(File.ReadAllBytes(file)) : await LhaFile.Read(File.ReadAllBytes(file));
+            var root = Files[0].EndsWith(".zip") ? ClassicWb.ReadRepo(File.ReadAllBytes(file)) : file.EndsWith(".lzx", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".lzx.neu", StringComparison.OrdinalIgnoreCase) ? await EasyAmigaHdf.Opus.ReadLzx(File.ReadAllBytes(file)) : await LhaFile.Read(File.ReadAllBytes(file));
             if (Ok != null) { if (!Ok(root)) throw new UserException("Im Archiv fehlen Dateien"); return root; }
             if (Must != null && root.Find(Must) == null) throw new UserException("Im Archiv fehlt " + Must);
             if (Must == null && LhaBinary(root) == null) throw new UserException("Im Archiv ist kein LhA-Programm");

@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace EasyTangHdf
+namespace EasyAmigaHdf
 {
     /// <summary>Programm zum Anhaken: woher es kommt, was es noch braucht und wohin es installiert wird.</summary>
     public class Addon
@@ -25,7 +25,7 @@ namespace EasyTangHdf
         static readonly Package IGame = Pack("iGame", "iGame", "util/misc/igame.lha", n => IGameDir(n) != null);
         static readonly Package Sys = new Package { Key = "SysInfo", Name = "SysInfo", Files = new[] { "SysInfo.lha" }, DefaultUrl = "http://download.d0.se/pub/SysInfo.lha", Ok = n => Has(n, "SysInfo/SysInfo") };
         static readonly Package Td21 = Pack("ToolsDaemon21", "ToolsDaemon", "util/boot/ToolsDaemon21a.lha", n => Has(n, "ToolsDaemon/ToolsDaemon"));
-        static readonly Package Td22 = Pack("ToolsDaemon22", "ToolsDaemon 2.2", "util/boot/ToolsDaemon22.lha", n => Has(n, "ToolsDaemon.pch"));
+        internal static readonly Package Td22 = Pack("ToolsDaemon22", "ToolsDaemon 2.2", "util/boot/ToolsDaemon22.lha", n => Has(n, "ToolsDaemon.pch"));
         static readonly Package Req = Pack("ReqTools", "ReqTools", "util/libs/Reqtools-Wide.lha", n => Has(n, "reqtools.library"));
         static readonly Package Copy = Pack("CopyIcon", "CopyIcon 44", "util/wb/CopyIcon44.lha", n => Has(n, "CopyIcon44/CopyIcon"));
         static readonly Package Govd = Pack("GoVD", "GoVD", "util/wb/GoVD.lha", n => Has(n, "GoVD/GoVD") && Has(n, "GoVD/GoVD-conf"));
@@ -52,9 +52,9 @@ namespace EasyTangHdf
             return All.Where(a => want.Contains(a.Key)).ToList();
         }
 
-        public static async Task InstallAll(Node sys, List<Addon> addons, List<string> places, string gamesPath, Action<string> log, CancellationToken cancel)
+        public static async Task InstallAll(Node sys, List<Addon> addons, List<string> places, string gamesPath, string classicWb, Action<string> log, CancellationToken cancel)
         {
-            var c = new AddonContext { Sys = sys, GamesPath = gamesPath, Addons = addons };
+            var c = new AddonContext { Sys = sys, GamesPath = gamesPath, Addons = addons, ClassicWb = classicWb };
             // Erst alles laden, damit ein fehlendes Archiv nichts halb Installiertes hinterlässt
             foreach (var p in addons.SelectMany(a => a.Packages)) { cancel.ThrowIfCancellationRequested(); c.Opened[p] = await p.Open(places, log); }
             foreach (var a in addons) { a.Install(c); log("  " + a.Name + " installiert"); }
@@ -84,7 +84,9 @@ namespace EasyTangHdf
             to.PutText("igame.prefs", "default_collection=Spiele\n");
             var cat = c.Sys.MakeDir("Locale/Catalogs/deutsch");
             if (g.Find("catalogs/german") != null) cat.Merge(g.Find("catalogs/german"));
-            var mcc = c.Programs().MakeDir("MUI/Libs/mui");
+            // ClassicWB LITE hat MUI schon in System
+            var mcc = c.ClassicWb != null ? c.Sys.MakeDir("System/MUI/Libs/mui") : c.Programs().MakeDir("MUI/Libs/mui");
+            if (c.ClassicWb != null) EasyAmigaHdf.ClassicWb.AddMenu(c.Sys, "[7] iGame", "Programs/iGame/iGame");
             foreach (var p in new[] { NList, TextEd })
             {
                 var r = c.Open(p).Children.Values.First(x => x.IsDir);
@@ -135,7 +137,7 @@ namespace EasyTangHdf
 
     public class AddonContext
     {
-        public Node Sys; public string GamesPath; public List<Addon> Addons;
+        public Node Sys; public string GamesPath, ClassicWb; public List<Addon> Addons;
         public readonly Dictionary<Package, Node> Opened = new Dictionary<Package, Node>();
         public Node Open(Package p) { return Opened[p]; }
 
@@ -173,9 +175,10 @@ namespace EasyTangHdf
             i.Data = d;
         }
 
-        public void Startup(string name, string lines)
+        public void Startup(string name, string lines) { Startup(Sys, name, lines); }
+        public static void Startup(Node sys, string name, string lines)
         {
-            var s = Sys.MakeDir("S"); var old = s.Find("User-Startup");
+            var s = sys.MakeDir("S"); var old = s.Find("User-Startup");
             var t = old == null ? "" : Encoding.GetEncoding(28591).GetString(old.Data);
             if (t != "" && !t.EndsWith("\n")) t += "\n";
             s.PutText("User-Startup", t + ";BEGIN " + name + "\n" + lines + ";END " + name + "\n");

@@ -8,11 +8,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace EasyTangHdf
+namespace EasyAmigaHdf
 {
     public class MainForm : Form
     {
-        public const string Version = "1.4 BETA";
+        public const string Version = "1.5 BETA";
         static readonly Color Grey = Color.FromArgb(217, 217, 217), Red = Color.FromArgb(163, 32, 26), Gold = Color.FromArgb(212, 160, 23),
             Blue = Color.FromArgb(68, 105, 145), Dim = Color.FromArgb(105, 105, 105), Green = Color.FromArgb(24, 130, 60);
 
@@ -20,7 +20,9 @@ namespace EasyTangHdf
         readonly TextBox tAdf = new TextBox(), tExtra = new TextBox(), tTarget = new TextBox(), tTools = new TextBox(), tKick = new TextBox();
         readonly Button bAdf = new Button(), bExtra = new Button(), bExtraX = new Button(), bTarget = new Button(), bGo = new Button(), bList = new Button(), bReload = new Button(), bTools = new Button(), bToolsX = new Button(), bKick = new Button();
         readonly Label lDisks = new Label(), lParts = new Label(), lHint = new Label(), lKick = new Label(), lPack = new Label();
-        readonly CheckBox cGlow = new CheckBox(), cOne = new CheckBox(), cOpus = new CheckBox(), cWhd = new CheckBox(), cLha = new CheckBox();
+        readonly ComboBox cDesk = new ComboBox();
+        static readonly string[] Desks = { "normal", "glowicons", "classicwb-lite", "classicwb-68k" };   // Namen in Profile.ini
+        readonly CheckBox cOne = new CheckBox(), cOpus = new CheckBox(), cWhd = new CheckBox(), cLha = new CheckBox();
         readonly NumericUpDown nSize = new NumericUpDown(), nSys = new NumericUpDown();
         readonly ComboBox cProf = new ComboBox();
         readonly Button bProfSave = new Button(), bProfDel = new Button(), bUrls = new Button();
@@ -31,10 +33,14 @@ namespace EasyTangHdf
         List<DiskInfo> disks;
         readonly Dictionary<string, CheckBox> adds = new Dictionary<string, CheckBox>();
         readonly Label lAdds = new Label();
+        readonly Dictionary<string, CheckBox> boxes = new Dictionary<string, CheckBox>(); // alle Programme, auch Opus, WHDLoad und LHA
+        readonly Dictionary<string, bool> before = new Dictionary<string, bool>();        // Haken von gesperrten Programmen
+        readonly HashSet<string> locked = new HashSet<string>();   // Enabled taugt dafür nicht, das ist auch bei gesperrter Gruppe false
+        bool locking;
         GroupBox gx, gp;
         int scanNo;
         CancellationTokenSource running;
-        static string Settings { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "EasyTangHDF", "einstellungen.txt"); } }
+        static string Settings { get { return Path.Combine(Ini.UserDir, "einstellungen.txt"); } }
 
         public MainForm()
         {
@@ -42,7 +48,7 @@ namespace EasyTangHdf
             AutoScaleDimensions = new SizeF(96, 96);
             AutoScaleMode = AutoScaleMode.Dpi;
             Font = new Font("Segoe UI", 9f);
-            Text = "EasyTang HDF " + Version + " by FrankyByte";
+            Text = "EasyAmigaHDF v" + Version + " by FrankyByte";
             BackColor = Grey;
             ClientSize = new Size(1136, 640);
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -50,10 +56,10 @@ namespace EasyTangHdf
             StartPosition = FormStartPosition.CenterScreen;
             AllowDrop = true;
 
-            var h = new Label { Text = "EasyTang HDF", Font = new Font("Segoe UI", 17f, FontStyle.Bold), AutoSize = true, Location = new Point(12, 6) };
+            var h = new Label { Text = "EasyAmigaHDF", Font = new Font("Segoe UI", 17f, FontStyle.Bold), AutoSize = true, Location = new Point(12, 6) };
             Controls.Add(h);
             Controls.Add(new Label { Text = "by FrankyByte", Font = new Font("Segoe UI", 11f, FontStyle.Bold), ForeColor = Gold, AutoSize = true, Location = new Point(196, 15) });
-            Controls.Add(new Label { Text = "Festplatten-Image für den NanoMig", ForeColor = Dim, AutoSize = true, Location = new Point(318, 18) });
+            Controls.Add(new Label { Text = "Für original Amiga und NanoMig (Tang Nano 20K)", ForeColor = Dim, AutoSize = true, Location = new Point(318, 18) });
             Controls.Add(new Label { Text = "Profil:", AutoSize = true, Location = new Point(636, 16) });
             cProf.DropDownStyle = ComboBoxStyle.DropDown; cProf.MaxLength = 40; Place(this, cProf, 684, 13, 190, 23);
             Btn(this, bProfSave, "Speichern", 880, 11, 82, 28); Btn(this, bProfDel, "Löschen", 966, 11, 74, 28);
@@ -67,7 +73,9 @@ namespace EasyTangHdf
             Lab(g1, "ADF-Disketten:", 32, 55); Place(g1, tAdf, 152, 52, 332, 23); Btn(g1, bAdf, "Ordner ...", 492, 50, 94, 27);
             Place(g1, lDisks, 152, 80, 332, 34); lDisks.ForeColor = Dim; Btn(g1, bReload, "Neu laden", 492, 80, 94, 27); Btn(g1, bList, "Liste ...", 492, 110, 94, 27);
             tip.SetToolTip(bReload, "Liest alle gewählten Ordner neu ein, zum Beispiel wenn du Dateien dazukopiert hast.");
-            cGlow.Text = "bunte Symbole (GlowIcons), 16 Farben, langsamer"; Place(g1, cGlow, 152, 115, 334, 22);
+            Lab(g1, "Workbench:", 32, 117); cDesk.DropDownStyle = ComboBoxStyle.DropDownList; Place(g1, cDesk, 152, 113, 332, 23);
+            cDesk.Items.AddRange(new object[] { "normal", "mit GlowIcons, 16 Farben, langsamer", "ClassicWB LITE, 16 Farben, ab 68020 (Amiga 1200)", "ClassicWB 68K, 8 Farben, auch 68000 (Amiga 500)" }); cDesk.SelectedIndex = 0;
+            tip.SetToolTip(cDesk, "ClassicWB ist eine fertig eingerichtete Workbench von Bloodwych mit vielen Programmen.\nDas Tool lädt sie aus dem Netz, etwa 20 MB. Ihre Programme sind auf Englisch.");
             rEmpty.Text = "Leere Festplatte, nur eingeteilt und formatiert"; Place(g1, rEmpty, 14, 144, 380, 22); rEmpty.Font = new Font(Font, FontStyle.Bold);
             Lab(g1, "Ordner für Work:", 14, 179); Place(g1, tExtra, 134, 176, 316, 23); Btn(g1, bExtraX, "x", 456, 174, 28, 27); Btn(g1, bExtra, "Ordner ...", 492, 174, 94, 27);
             Lab(g1, "Der Inhalt landet am Amiga in der Schublade \"FrankyByte\". Kann leer bleiben.", 134, 202); g1.Controls[g1.Controls.Count - 1].ForeColor = Dim;
@@ -77,15 +85,17 @@ namespace EasyTangHdf
             cOpus.Text = "Directory Opus"; tip.SetToolTip(cOpus, "Dateimanager, kommt nach Tools. Braucht einen 68020, mit dem Amiga-500-Kern startet er nicht.");
             cWhd.Text = "WHDLoad"; tip.SetToolTip(cWhd, "Startet Spiele von der Festplatte. Braucht deine Kickstarts, vor allem 1.3 und 3.1.");
             cLha.Text = "LHA-Entpacker"; tip.SetToolTip(cLha, "Aufruf in der Shell: lha x archiv.lha");
+            boxes["opus"] = cOpus; boxes["whdload"] = cWhd; boxes["lha"] = cLha;
             var ai = 0;
             foreach (var c in new[] { cOpus, cWhd, cLha }) { Place(gp, c, 14 + ai % 3 * 160, 24, 150, 22); ai++; }
             foreach (var a in Addon.All.OrderBy(q => Array.IndexOf(new[] { "igame", "mui", "sysinfo", "toolsdaemon", "copyicon", "govd" }, q.Key)))
             {
-                var c = new CheckBox { Text = a.Name }; adds[a.Key] = c;
+                var c = new CheckBox { Text = a.Name }; adds[a.Key] = boxes[a.Key] = c;
                 Place(gp, c, 14 + ai % 3 * 160, 24 + ai / 3 * 24, 150, 22); tip.SetToolTip(c, a.Tip); ai++;
                 c.CheckedChanged += (s, e) =>
                 {
-                    if (c.Checked) foreach (var k in a.Needs) adds[k].Checked = true;
+                    if (locking) return;
+                    if (c.Checked) foreach (var k in a.Needs.Where(q => !locked.Contains(q))) adds[k].Checked = true;
                     else foreach (var o in Addon.All.Where(q => q.Needs.Contains(a.Key))) adds[o.Key].Checked = false;
                     if (c.Checked && a.Key == "igame") cWhd.Checked = true;
                     var _ = ScanTools();
@@ -120,7 +130,7 @@ namespace EasyTangHdf
             var g3 = Box("3  Wohin?", 12, 440, 600, 88);
             Place(g3, tTarget, 14, 25, 470, 23); Btn(g3, bTarget, "Speichern ...", 492, 23, 94, 27);
             Place(g3, lHint, 14, 55, 574, 28); lHint.ForeColor = Dim;
-            lHint.Text = "Als dh0.hdf im Hauptverzeichnis der SD-Karte findet der NanoMig sie von selbst.";
+            lHint.Text = "NanoMig: als dh0.hdf ins Hauptverzeichnis der SD-Karte kopieren.\r\nOriginal Amiga: HDF auf eine CF- oder SD-Karte schreiben, siehe Hilfe.";
 
             Btn(this, bGo, "HDF erstellen", 12, 540, 200, 46); bGo.Font = new Font("Segoe UI", 12f, FontStyle.Bold);
             bar.SetBounds(224, 552, 388, 22); Controls.Add(bar);
@@ -163,6 +173,11 @@ namespace EasyTangHdf
             bGo.Click += async (s, e) => await Go();
             tAdf.TextChanged += async (s, e) => await ScanDisks();
             rOs.CheckedChanged += (s, e) => { Enabled_(); Parts(); };
+            cDesk.SelectedIndexChanged += (s, e) =>
+            {
+                Lock();
+                if (Cwb != null) Say("ClassicWB " + Cwb + " bringt schon mit: Directory Opus, LHA, SysInfo, ToolsDaemon" + (Cwb == "LITE" ? " und MUI. GoVD passt nicht dazu." : ". GoVD passt nicht dazu, iGame braucht einen 68020."));
+            };
             nSize.ValueChanged += (s, e) => Parts();
             nSys.ValueChanged += (s, e) => Parts();
             cOne.CheckedChanged += (s, e) => { nSys.Enabled = !cOne.Checked; Parts(); };
@@ -213,7 +228,28 @@ namespace EasyTangHdf
         }
         void DiskText(string s, Color c) { lDisks.Text = s; lDisks.ForeColor = c; }
 
-        void Enabled_() { foreach (Control c in new Control[] { tAdf, bAdf, cGlow, bList, bReload }) c.Enabled = rOs.Checked; if (gx != null && running == null) gx.Enabled = gp.Enabled = rOs.Checked; tKick.Enabled = bKick.Enabled = lKick.Enabled = cWhd.Checked; var _ = ScanTools(); }
+        string Cwb { get { return cDesk.SelectedIndex == 2 ? "LITE" : cDesk.SelectedIndex == 3 ? "68K" : null; } }
+
+        /// <summary>Sperrt Programme, die ClassicWB schon mitbringt oder nicht verträgt. Beim Zurückschalten kommen die Haken wieder.</summary>
+        void Lock()
+        {
+            var no = ClassicWb.Blocked(Cwb);
+            locking = true;
+            foreach (var b in boxes)
+            {
+                bool has; var c = b.Value; var stop = no.TryGetValue(b.Key, out has);
+                if (c.Tag == null) c.Tag = c.Text;
+                if (stop) { if (c.Checked || !before.ContainsKey(b.Key)) before[b.Key] = c.Checked; c.Checked = false; c.Enabled = false; locked.Add(b.Key); }
+                else if (locked.Remove(b.Key)) { c.Enabled = true; c.Checked = before.ContainsKey(b.Key) && before[b.Key]; before.Remove(b.Key); }
+                c.Text = (stop ? ((string)c.Tag).Replace("LHA-Entpacker", "LhA") : (string)c.Tag) + (!stop ? "" : has ? " (dabei)" : " (geht nicht)");
+            }
+            locking = false;
+            // iGame ohne MUI geht nur, wenn ClassicWB MUI mitbringt
+            foreach (var a in Addon.All) if (adds[a.Key].Checked) foreach (var k in a.Needs.Where(q => !locked.Contains(q))) adds[k].Checked = true;
+            Enabled_();
+        }
+
+        void Enabled_() { foreach (Control c in new Control[] { tAdf, bAdf, cDesk, bList, bReload }) c.Enabled = rOs.Checked; if (gx != null && running == null) gx.Enabled = gp.Enabled = rOs.Checked; tKick.Enabled = bKick.Enabled = lKick.Enabled = cWhd.Checked; var _ = ScanTools(); }
 
         void SuggestSystem()
         {
@@ -230,8 +266,8 @@ namespace EasyTangHdf
             else if (y > s - 32) t = "Die Workbench-Partition ist größer als die Festplatte.";
             else t = "DH0: Workbench " + Mb(y) + "   ·   DH1: Work " + Mb(s - y);
             t += "   ·   Dateisystem PFS3";
-            if (s > 8192) t += "\r\nÜber 8 GB ist auf dem Tang noch nicht getestet.";
-            else if (HdfBuilder.ImageBytes(s) >= 4294967295) t += "\r\nDie SD-Karte muss mit exFAT formatiert sein, FAT32 kann nur Dateien bis 4 GB.";
+            if (s > 8192) t += "\r\nÜber 8 GB ist noch nicht getestet.";
+            else if (HdfBuilder.ImageBytes(s) >= 4294967295) t += "\r\nFür den NanoMig muss die SD-Karte exFAT haben, FAT32 kann nur Dateien bis 4 GB.";
             lParts.Text = t;
         }
         static string Mb(long m) { return m >= 1024 ? (m / 1024.0).ToString("0.##") + " GB" : m + " MB"; }
@@ -299,7 +335,9 @@ namespace EasyTangHdf
             var no = ++toolsNo; var dir = tTools.Text.Trim();
             await Task.Delay(200);
             if (no != toolsNo) return;
-            var want = Addon.Resolve(AddKeys()).SelectMany(x => x.Packages).ToList();
+            var stop = ClassicWb.Blocked(Cwb);
+            var want = Addon.Resolve(AddKeys()).Where(x => !stop.ContainsKey(x.Key)).SelectMany(x => x.Packages).ToList();
+            if (Cwb != null) { want.Add(ClassicWb.For(Cwb)); want.Add(Addon.Td22); }
             if (cOpus.Checked) { want.Add(Package.Opus); }
             if (cWhd.Checked) { want.Add(Package.Whd); want.Add(Package.Rtb); }
             if (cLha.Checked) want.Add(Package.Lha);
@@ -324,7 +362,7 @@ namespace EasyTangHdf
         {
             var l = disks ?? Workbench.Disks();
             var t = string.Join("\r\n", l.Select(d => (d.Path == null ? (d.Needed ? "FEHLT     " : "optional  ") : d.Verified ? "ok        " : "geändert  ") + d.Volume.PadRight(20) + (d.Path == null ? "" : d.Path)));
-            TextWindow("Benötigte Disketten", "Erkannt wird am Inhalt, die Dateinamen sind egal.\r\n\"geändert\" heißt: Diskettenname passt, Inhalt weicht vom Original ab.\r\nDie Modul-Disketten braucht nur, wer kein Kickstart 3.2.3 im Tang hat.\r\n\r\n" + t, true);
+            TextWindow("Benötigte Disketten", "Erkannt wird am Inhalt, die Dateinamen sind egal.\r\n\"geändert\" heißt: Diskettenname passt, Inhalt weicht vom Original ab.\r\nDie Modul-Disketten braucht nur, wer kein Kickstart 3.2.3 hat.\r\n\r\n" + t, true);
         }
 
         // ---------- Erstellen ----------
@@ -334,7 +372,7 @@ namespace EasyTangHdf
             var j = new HdfJob
             {
                 Target = tTarget.Text.Trim(), SizeMb = (long)nSize.Value, SystemMb = cOne.Checked ? 0 : (long)nSys.Value,
-                InstallOs = rOs.Checked, AdfFolder = tAdf.Text.Trim(), GlowIcons = cGlow.Checked, ExtraFolder = tExtra.Text.Trim(),
+                InstallOs = rOs.Checked, AdfFolder = tAdf.Text.Trim(), GlowIcons = cDesk.SelectedIndex == 1, ClassicWb = Cwb, ExtraFolder = tExtra.Text.Trim(),
                 ToolsFolder = tTools.Text.Trim(), Opus = cOpus.Checked,
                 Lha = cLha.Checked, Whdload = cWhd.Checked, KickFolder = tKick.Text.Trim(), Addons = AddKeys()
             };
@@ -371,7 +409,7 @@ namespace EasyTangHdf
             bGo.Text = "HDF erstellen";
             if (stopped) { bar.Value = 0; Say("Abgebrochen."); return; }
             if (error != null) { bar.Value = 0; Say("FEHLER: " + error); Warn(error); return; }
-            Say(""); Say("Jetzt die Datei auf die SD-Karte kopieren,"); Say("im NanoMig-Menü (F12) als Harddisk DH0"); Say("auswählen und den Amiga starten.");
+            Say(""); Say("NanoMig: Datei auf die SD-Karte kopieren und im Menü (F12) als Harddisk DH0 auswählen."); Say("Original Amiga: Datei auf eine CF- oder SD-Karte schreiben, siehe Hilfe.");
             if (MessageBox.Show(this, "Die Festplatte ist fertig:\n" + j.Target + "\n\nOrdner öffnen?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
                 try { Process.Start("explorer.exe", "/select,\"" + j.Target + "\""); } catch (System.ComponentModel.Win32Exception) { }
         }
@@ -398,7 +436,7 @@ namespace EasyTangHdf
         {
             var l = new List<KeyValuePair<string, string>>();
             Action<string, object> add = (k, v) => l.Add(new KeyValuePair<string, string>(k, v is bool ? ((bool)v ? "ja" : "nein") : Convert.ToString(v, System.Globalization.CultureInfo.InvariantCulture)));
-            add("amigaos_installieren", rOs.Checked); add("adf_ordner", tAdf.Text); add("glowicons", cGlow.Checked); add("work_ordner", tExtra.Text);
+            add("amigaos_installieren", rOs.Checked); add("adf_ordner", tAdf.Text); add("workbench", Desks[cDesk.SelectedIndex]); add("work_ordner", tExtra.Text);
             add("groesse_mb", (long)nSize.Value); add("workbench_mb", (long)nSys.Value); add("eine_partition", cOne.Checked); add("ziel", tTarget.Text);
             add("directory_opus", cOpus.Checked); add("whdload", cWhd.Checked); add("lha", cLha.Checked); add("programme", string.Join(",", AddKeys()));
             add("kickstarts", tKick.Text); add("tools_ordner", tTools.Text);
@@ -419,7 +457,8 @@ namespace EasyTangHdf
                     case "groesse_mb": case "mb": if (n >= nSize.Minimum && n <= nSize.Maximum) nSize.Value = n; break;
                     case "workbench_mb": case "dh0": if (n >= nSys.Minimum && n <= nSys.Maximum) nSys.Value = n; break;
                     case "eine_partition": case "eine": cOne.Checked = on; break;
-                    case "glowicons": case "glow": cGlow.Checked = on; break;
+                    case "glowicons": case "glow": cDesk.SelectedIndex = on ? 1 : 0; break; // bis Version 1.4
+                    case "workbench": var di = Array.FindIndex(Desks, q => q.Equals(v, StringComparison.OrdinalIgnoreCase)); if (di >= 0) cDesk.SelectedIndex = di; break;
                     case "tools_ordner": case "tools": tTools.Text = v; break;
                     case "directory_opus": case "opusan": cOpus.Checked = on; break;
                     case "kickstarts": case "kick": tKick.Text = v; break;
@@ -435,6 +474,7 @@ namespace EasyTangHdf
                     case "profil": cProf.Text = v; break;
                 }
             }
+            Lock();
         }
 
         void Save()
@@ -459,7 +499,7 @@ namespace EasyTangHdf
 
         // ---------- Profile ----------
         static string ProfileFile { get { return Ini.Locate("Profile.ini"); } }
-        const string ProfileHead = "EasyTang HDF by FrankyByte: deine Profile\nJeder Abschnitt in eckigen Klammern ist ein Profil. Du kannst die Werte auch hier ändern.\nSchalter stehen auf ja oder nein. Danach im Tool auf \"Neu laden\" klicken und das Profil auswählen.";
+        const string ProfileHead = "EasyAmigaHDF by FrankyByte: deine Profile\nJeder Abschnitt in eckigen Klammern ist ein Profil. Du kannst die Werte auch hier ändern.\nSchalter stehen auf ja oder nein. Danach im Tool auf \"Neu laden\" klicken und das Profil auswählen.";
 
         Ini Profiles()
         {

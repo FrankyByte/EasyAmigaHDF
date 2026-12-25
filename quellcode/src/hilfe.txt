@@ -1,22 +1,29 @@
-EasyTang HDF by FrankyByte
+EasyAmigaHDF by FrankyByte
 mit Hilfe außerirdischer Intelligenz programmiert
 
-Das Tool erstellt eine Amiga-Festplatte als HDF-Datei für den NanoMig auf dem Tang Nano 20K.
+Das Tool erstellt eine Amiga-Festplatte als HDF-Datei. Sie läuft auf original Amigas und im NanoMig auf dem Tang Nano 20K.
 
 So geht's
 
 1. Ordner mit deinen AmigaOS-Disketten wählen. Du brauchst die ADFs von AmigaOS 3.2 und vom Update 3.2.3. Sie dürfen in Unterordnern liegen, die Dateinamen sind egal. Über "Liste ..." siehst du, was gefunden wurde und was fehlt.
 2. Größe wählen. DH0 bekommt die Workbench, der Rest wird DH1 mit dem Namen Work.
 3. Speicherort wählen und auf "HDF erstellen" klicken.
-4. Die Datei dh0.hdf ins Hauptverzeichnis der SD-Karte kopieren. Heißt sie so, nimmt der NanoMig sie von selbst. Sonst im Menü (F12) bei "Harddisk DH0" auswählen.
+4. HDF auf die Karte bringen, siehe unten.
 
-SD-Karte
+NanoMig (Tang Nano 20K)
 
-Nimm exFAT. Bei FAT32 ist eine Datei höchstens 4 GB groß.
+Die Datei dh0.hdf ins Hauptverzeichnis der SD-Karte kopieren. Heißt sie so, nimmt der NanoMig sie von selbst. Sonst im Menü (F12) bei "Harddisk DH0" auswählen.
+Nimm für die Karte exFAT. Bei FAT32 ist eine Datei höchstens 4 GB groß.
+
+Original Amiga
+
+Hier wird die HDF nicht als Datei kopiert, sie wird Block für Block auf eine CF- oder SD-Karte geschrieben. Das geht zum Beispiel mit Win32 Disk Imager: bei der Dateiauswahl "*.*" einstellen, die HDF wählen, den Laufwerksbuchstaben der Karte wählen und auf "Write" klicken. Vorsicht: Dabei wird alles auf der Karte gelöscht. Prüf vorher genau, ob es das richtige Laufwerk ist. Will Windows die Karte danach formatieren, klick auf Abbrechen.
+
+Die Karte kommt mit einem Adapter an den IDE-Anschluss vom Amiga. Sie muss mindestens so groß sein wie die HDF. Auf eine Karte mit 4 GB passen oft nur etwa 3,7 GB, nimm die HDF also lieber etwas kleiner.
 
 Kickstart
 
-Am besten läuft die Installation mit Kickstart 3.2.3. Mit 3.1 und 3.2 geht es auch, wenn die Modul-Disketten im ADF-Ordner liegen. Der Amiga lädt dann beim ersten Start die neuen Teile nach und startet einmal neu. Mit Kickstart 1.3 geht es nicht.
+Am besten läuft die Installation mit Kickstart 3.2.3. Mit 3.1 und 3.2 geht es auch, wenn die Modul-Disketten im ADF-Ordner liegen. Der Amiga lädt dann beim ersten Start die neuen Teile nach und startet einmal neu. Bei den Modul-Disketten kennt das Tool die für Amiga 500, 600 und 1200. In anderen Modellen sollte ein Kickstart 3.2.3 stecken. Mit Kickstart 1.3 geht es nicht.
 
 Was installiert wird
 
@@ -32,7 +39,7 @@ Haken setzen, den Rest macht das Tool: Es lädt die Archive beim Erstellen aus d
 
 Profile
 
-Oben einen Namen eintippen und auf "Speichern" klicken. Das Profil merkt sich alle Ordner, die Größen und die Haken. Zum Laden einfach auswählen. Die Profile stehen in der Datei Profile.ini neben der EXE. Du kannst sie auch mit dem Editor ändern oder auf einen anderen PC mitnehmen.
+Oben einen Namen eintippen und auf "Speichern" klicken. Das Profil merkt sich alle Ordner, die Größen und die Haken. Zum Laden einfach auswählen. Auch die gewählte Workbench steht im Profil. Die Profile stehen in der Datei Profile.ini neben der EXE. Du kannst sie auch mit dem Editor ändern oder auf einen anderen PC mitnehmen.
 
 Adressen
 
@@ -41,6 +48,16 @@ Zieht ein Programm im Netz um, änderst du seine Adresse über "Adressen ...". D
 Tools-Ordner
 
 Nur für deine eigenen Programme, die nicht in der Liste stehen. Leg LHA- oder LZX-Archive oder fertige Programmordner hinein. Das Tool entpackt sie und legt sie auf der Workbench in die Schublade Programs. Braucht ein Programm mehr als das, zum Beispiel Dateien in Libs, musst du sein Installationsprogramm am Amiga selbst starten. Spiele gehören nicht hierhin, dafür ist der Ordner für Work da. Der Tools-Ordner kann leer bleiben.
+
+ClassicWB
+
+Unter "Was soll auf die Festplatte?" kannst du bei "Workbench" auch ClassicWB wählen. Das ist eine fertig eingerichtete Workbench von Bloodwych mit Startleiste, eigenen Icons und vielen Programmen. Darunter liegt weiter dein AmigaOS 3.2.3.
+
+LITE braucht einen 68020 und zeigt 16 Farben. 68K läuft auch mit dem 68000 und zeigt 8 Farben. Die Menüs von AmigaOS und die Tastatur bleiben deutsch, die Programme und Menüs von ClassicWB sind englisch. DH0 muss mindestens 150 MB haben. LITE läuft auch auf einem Amiga 1200 ohne Speichererweiterung. 68K braucht auf einem Amiga 600 mit Kickstart 3.1 mindestens 1 MB mehr als die 2 MB Chip-RAM, sonst ist die RAM Disk gleich voll. Beim ersten Mal lädt das Tool etwa 20 MB.
+
+Manche Programme sind dann grau und lassen sich nicht anhaken. "dabei" heißt, ClassicWB bringt sie schon mit: Directory Opus, LhA, SysInfo, ToolsDaemon und bei LITE auch MUI. "geht nicht" heißt, sie passen nicht dazu: GoVD verträgt sich nicht mit der Startleiste, iGame braucht einen 68020 und fehlt deshalb bei 68K. Schaltest du zurück auf die normale Workbench, sind deine Haken wieder da.
+
+iGame steht bei LITE oben im Menü "RUN". ToolsDaemon wird auf Version 2.2 gebracht und MagicMenu liegt in Storage/WBStartup, weil sich unter AmigaOS 3.2 sonst nichts aus dem Menü starten lässt.
 
 Directory Opus
 
@@ -76,4 +93,5 @@ Verwendete Software
 Hst.Amiga und Hst.Core, Copyright (c) Henrik Nørfjand Stengaard, MIT-Lizenz
 pfs3aio 19.2, Copyright (c) Michiel Pelt, bearbeitet von Toni Wilen
 Reihenfolge und Prüfsummen der Disketten: Amiga Imager (Thomas Luebker, Apache 2.0) und Emu68 Hatcher (rootrootde, MIT)
+ClassicWB von Bloodwych, Pakete von Henrik Nørfjand Stengaard (werden geladen, sind nicht enthalten)
 Die Lizenztexte liegen in der Datei LIZENZEN.txt.
