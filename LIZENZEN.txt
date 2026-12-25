@@ -1,4 +1,4 @@
-EasyTang HDF by FrankyByte - Lizenzen der verwendeten Software
+EasyAmigaHDF by FrankyByte - Lizenzen der verwendeten Software
 
 === Hst.Amiga (für .NET Framework 4.8 angepasst) - https://github.com/henrikstengaard/hst-amiga ===
 Copyright (c) 2022-2026 Henrik Nørfjand Stengaard
