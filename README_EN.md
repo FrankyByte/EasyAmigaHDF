@@ -1,12 +1,12 @@
 # EasyAmigaHDF by FrankyByte
 
-**v1.5 BETA** · Windows program for original Amigas and NanoMig on the Tang Nano 20K · [Download from Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
+Version 26/12/b2 · Windows program for original Amigas, PiStorm and NanoMig on the Tang Nano 20K · [Download from Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
 
 *[Deutsche Version](README.md)*
 
-**The HDF runs on original Amiga hardware and on NanoMig (Tang Nano 20K).**
+EasyAmigaHDF creates a ready-to-use Amiga hard disk as an HDF file. Point it to your ADFs of AmigaOS 3.2 and 3.2.3, tick the programs you want and click "HDF erstellen" (create HDF). The Amiga then boots straight from it.
 
-EasyAmigaHDF creates an Amiga hard disk as an HDF file. Point it to your ADFs of AmigaOS 3.2 and 3.2.3, tick the programs you want, and you get a `dh0.hdf` that the Amiga boots from. Workbench is already installed. The tool downloads Directory Opus, WHDLoad, iGame and the other programs by itself and sets them up.
+The tool can also write the disk to the CF card and make the SD card with Emu68 for a PiStorm. Your WHDLoad games are copied too and are already listed in iGame on the first start. If the Amiga has a PiStorm, the tool also sets up WLAN, a network drive to your PC and the browser IBrowse.
 
 The program and the installed system are in German. You can switch Workbench to English in Prefs/Locale and pick another keymap from Storage/Keymaps.
 
@@ -14,18 +14,33 @@ The program and the installed system are in German. You can switch Workbench to 
 
 *Disks, size and target on the left, programs and your own files on the right.*
 
-Up to version 1.4 the tool was called EasyTang HDF. Your profiles from there still work.
+> I use it on an Amiga 600 with PiStorm600, Pi Zero 2 W and a CF card, and on the Tang Nano 20K with NanoMig. Other Amigas were tested mainly in an emulator. Use at your own risk. If you find a problem, tell me in the comments on my channel FrankyByte or open an issue here.
 
-> BETA: On my Tang the HDF boots, iGame starts a WHDLoad game, and Directory Opus, ToolsDaemon and GoVD work. If you find a problem, tell me in the comments on my channel FrankyByte or open an issue here. Use at your own risk.
+**Contents:** [What's new](#whats-new) · [Requirements](#what-you-need) · [Windows warning](#windows-warns-on-first-start) · [How to](#how-to-use-it) · [Writing the card](#writing-the-card) · [NanoMig](#on-nanomig) · [PiStorm](#pistorm-the-sd-card-with-emu68) · [WLAN and network drive](#wlan-and-network-drive) · [Games](#games) · [Programs](#the-programs) · [ClassicWB](#classicwb) · [Backup and profiles](#backup-and-profiles) · [Problems](#if-something-goes-wrong)
 
-**Contents:** [What's new](#whats-new-in-15) · [Requirements](#what-you-need) · [Windows warning](#windows-warns-on-first-start) · [How to](#how-to-use-it) · [Original Amiga](#on-an-original-amiga) · [ClassicWB](#classicwb) · [Programs](#the-programs) · [Your own files](#your-own-files) · [Profiles](#profiles) · [Download addresses](#changing-download-addresses) · [Problems](#if-something-goes-wrong)
+## What's new
 
-## What's new in 1.5
+A lot has been added since 1.5 BETA. Versions are now named after year and month.
 
-- New name: EasyTang HDF is now EasyAmigaHDF, because the HDF also runs on original Amigas.
-- You can choose ClassicWB LITE or ClassicWB 68K as your Workbench.
-- Programs that ClassicWB already contains or does not get along with are locked then.
-- The help explains how to get the HDF onto the card for an original Amiga.
+- Choose between Amiga 500, 600, 1200 and NanoMig, with processor and Kickstart. Anything that does not work on that machine is locked.
+- "Auf Karte schreiben" writes the HDF straight to the CF or SD card and compares it afterwards.
+- Tab "EMU68 Turbokarte": makes the SD card for the PiStorm, with Framethrower if you have one.
+- Tab "Config": WLAN, network drive (SMB), Picasso96 and access to the SD card in the Raspberry Pi.
+- Tab "GAMES": choose your games folder, title, genre and year come from the WHDLoad database.
+- WHDLoadWrapper sets up Emu68 for each game and is switched on from the start when you use a PiStorm.
+- WHDPrefs, a new Amiga program: change the quit key and the save path on the Amiga.
+- New programs: IBrowse, NoClick, EmuControl, SyncTime.
+- The window tells you what each program is for.
+- Your profiles and game assignments are backed up when you close the tool.
+- Interrupted downloads continue where they stopped.
+
+<details>
+<summary>New in 1.5</summary>
+
+- New name: EasyTang HDF became EasyAmigaHDF. Profiles from there still work.
+- ClassicWB LITE and ClassicWB 68K can be chosen as your Workbench.
+
+</details>
 
 <details>
 <summary>New in 1.4</summary>
@@ -52,11 +67,11 @@ Up to version 1.4 the tool was called EasyTang HDF. Your profiles from there sti
 ## What you need
 
 - a PC with Windows 10 or 11, with internet for the first run. The tool does not need to be installed.
-- an original Amiga with an IDE port, plus a CF or SD card with a matching adapter and a card reader for the PC
-- or the Tang Nano 20K with NanoMig and an SD card
+- an original Amiga with an IDE port, plus a CF or SD card with a matching adapter and a card reader for the PC. Or the Tang Nano 20K with NanoMig and an SD card.
 - the ADF files of AmigaOS 3.2 and the 3.2.3 update. AmigaOS is not included, you need your own disks.
 - a Kickstart in the Amiga or the Tang: 3.2.3 is best, 3.1 and 3.2 work too. Kickstart 1.3 does not work.
 - for WHDLoad your Kickstart ROMs as files, mainly 1.3 from the Amiga 500 and 3.1 from the Amiga 1200
+- for the PiStorm a second card (microSD) for the Raspberry Pi and your Kickstart as a file
 
 You can flash Kickstarts to the Tang with [EasyTang Flash](https://github.com/FrankyByte/EasyTangFlash), for example.
 
@@ -86,41 +101,45 @@ Only download the tool from the [Releases](https://github.com/FrankyByte/EasyAmi
 
 ## How to use it
 
-1. Download `EasyAmigaHDF_1.5_BETA.zip` from the [Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases) and unpack it into its own folder. The tool puts its two INI files there.
+1. Download `EasyAmigaHDF_26-12-b2.zip` from the [Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) and unpack it into its own folder. The tool puts its files there.
 2. Start `EasyAmigaHDF.exe` and confirm the Windows messages [as shown above](#windows-warns-on-first-start).
-3. At "ADF-Disketten" choose the folder with your disks. Subfolders are searched too. File names don't matter, the tool recognises the disks by their content. Missing disks are shown in red, "Liste ..." shows all of them.
-4. Tick the programs on the right. For WHDLoad choose the folder with your Kickstarts.
-5. Choose the size. DH0 gets Workbench, the rest becomes DH1 with the name Work. With "alles in einer Partition" there is only DH0.
-6. Choose where to save it and click "HDF erstellen". The first time takes longer because the tool downloads the programs.
-7. Put the HDF on the card: [copy](#on-nanomig) it as a file for NanoMig, or [write](#on-an-original-amiga) it to the card for an original Amiga.
+3. Set model ("Modell"), processor ("Prozessor") and Kickstart at the top. If the Amiga has an accelerator, its processor counts. For a PiStorm choose "PiStorm mit Emu68".
+4. At "ADF-Disketten" choose the folder with your disks. Subfolders are searched too, file names don't matter. Missing disks are shown in red, "Liste ..." shows all of them.
+5. Tick the programs on the right. Move the mouse over a program to read what it is for. For WHDLoad choose the folder with your Kickstarts.
+6. Choose the size. "4 GB" makes an HDF that fits on a 4 GB card. DH0 gets Workbench, the rest becomes DH1 with the name Work.
+7. With a PiStorm: enter WLAN and network drive in the tab "Config".
+8. With games: choose your games folder in the tab "GAMES".
+9. Choose where to save it and click "HDF erstellen". The first time takes longer because the tool downloads the programs.
+10. [Write](#writing-the-card) the HDF to the card, or [copy](#on-nanomig) it as a file for NanoMig.
 
 ![Finished HDF](bilder/ethdf_02_fertig.png)
 
 *Done. The text window at the bottom right shows what the tool did.*
 
+### Writing the card
+
+For an original Amiga the HDF is written block by block to a CF or SD card. If you copy it as a file, the Amiga will not find it.
+
+1. Put the card into the card reader.
+2. Click "Auf Karte schreiben ...". Windows asks for administrator rights, it does not work without them.
+3. Select the card in the list. Size, drive letter and name help you to recognise it. USB sticks are listed too, so unplug what you don't need.
+4. Click "Karte schreiben" and read the question carefully.
+5. The tool writes the card, compares it and can eject it. If Windows asks to format the card, click "Cancel".
+6. Connect the card to the IDE port of the Amiga with the adapter and switch it on.
+
+> Warning: Writing erases everything on the card.
+
+The Amiga 600 and 1200 have an IDE port. The Amiga 500 needs an expansion or an accelerator it can boot from.
+
 ### On NanoMig
 
-Copy `dh0.hdf` to the root of the SD card. NanoMig picks up this name by itself. If you use another name, select it in the menu (F12) at "Harddisk DH0".
+Set the model to "NanoMig" and copy the finished `dh0.hdf` to the root of the SD card. NanoMig picks up this name by itself. If you use another name, select it in the menu (F12) at "Harddisk DH0".
 
 Format the SD card with exFAT. FAT32 cannot hold files of 4 GB or more.
 
-### On an original Amiga
-
-Here you do not copy the HDF as a file, you write it block by block to a CF or SD card. [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/) can do this, for example:
-
-1. Put the card into the card reader and start Win32 Disk Imager.
-2. In the file dialog switch to `*.*` at the bottom right, otherwise you won't see the HDF. Then select the HDF.
-3. At "Device" choose the drive letter of the card and click "Write".
-4. If Windows then asks to format the card, click "Cancel". Windows cannot read the Amiga file system.
-5. Connect the card to the IDE port of the Amiga with the adapter and switch it on.
-
-> Warning: Writing erases everything on the card. Check carefully that it is the right drive.
-
-The card must be at least as big as the HDF. A 4 GB card often holds only about 3.7 GB, so make the HDF a bit smaller, 3600 MB for example.
-
 ### Older Kickstarts
 
-With Kickstart 3.1 or 3.2 the Amiga loads newer parts from the hard disk when you switch it on and reboots once. This is normal for AmigaOS 3.2. The disks `ModulesA500_3.2.3`, `ModulesA600_3.2.3` and `ModulesA1200_3.2.3` must be in the ADF folder for this. The tool does not know the other module disks, so an Amiga 3000 or 4000 should have Kickstart 3.2.3.
+With Kickstart 3.1 or 3.2 the Amiga loads newer parts from the hard disk when you switch it on and reboots once. The module disk for your model must be in the ADF folder for this: `ModulesA500_3.2.3`, `ModulesA600_3.2.3` or `ModulesA1200_3.2.3`. The top right of the window shows if it is there. With Kickstart 3.1 the limit is 8000 MB, and 4000 MB for DH0.
 
 <details>
 <summary>Which disks does the tool need?</summary>
@@ -139,23 +158,124 @@ Optional: Backdrops3.2, GlowIcons3.2 (for the colourful icons) and the three 3.2
 - PFS3 file system (pfs3aio 19.2 in the RDB)
 - 16 heads and 63 sectors, which NanoMig reads from the RDB
 - transfer settings that suit the IDE port of the Amiga (MaxTransfer 0x1FE00)
+- CPU libraries by Thomas Richter for 68030, 68040 and 68060
 - can also be created empty, just partitioned and formatted
+
+## PiStorm: the SD card with Emu68
+
+![Tab EMU68 Turbokarte](bilder/ethdf_12_emu68.png)
+
+The PiStorm works as an accelerator here. The SD card in the Raspberry Pi gets Emu68 and your Kickstart, and the Amiga boots from the CF card on its own IDE port.
+
+1. Choose your PiStorm in the tab "EMU68 Turbokarte". A card for the PiStorm32-lite does not work in the small PiStorm and vice versa.
+2. Choose the Emu68 version. My Amiga 600 with Pi Zero 2 W runs with 1.0.7. With 26.0 some libraries could not be opened there.
+3. Choose your Kickstart file, 3.2.3 for your model is best.
+4. If you have a Framethrower, switch it on here. It sends the normal Amiga picture to HDMI through the Raspberry Pi.
+5. Insert the SD card, click "Neu suchen" (search again), select the card and click "SD-Karte erstellen". This erases everything on the card.
+
+The card works in Raspberry Pi Zero 2 W, 3 and 4. There is a separate entry for a Pi 5 on the PiStorm32-lite.
+
+### Picasso96 and SD card
+
+Both are in the tab "Config". With Picasso96, programs can run in high resolution on the HDMI port of the Raspberry Pi. Workbench stays on the Amiga monitor unless you switch it to HDMI.
+
+With "Zugriff auf die SD-Karte (FAT32)" the Amiga sees the SD card in the Raspberry Pi as the drive EMU68, so you can move files from the PC. If it does not appear, choose SDPI3 in the menu Hilfsmittel (Tools if you use ToolsDaemon).
+
+## WLAN and network drive
+
+![Tab Config](bilder/ethdf_10_config.png)
+
+This needs a PiStorm and a Raspberry Pi with WLAN (Zero 2 W, 3, 4).
+
+Tick WLAN, enter name and password and choose the TCP/IP stack:
+
+| Stack | |
+|---|---|
+| AmiTCP_NG | free, connects by itself at startup |
+| Roadshow Demo | runs for 15 minutes, then you have to reboot |
+| Roadshow (bought) | choose the folder with your file, connects by itself at startup |
+
+The router needs WPA2 with AES, preferably on 2.4 GHz. Mixed WPA/WPA2 mode does not work. If nothing helps, try a guest network with 2.4 GHz and WPA2 only.
+
+![Network menu](bilder/ethdf_13_network.png)
+
+*Verbinden (connect), Trennen (disconnect) and Status are in the "Network" menu. "Verbinden" shows the IP address and then closes.*
+
+![Ping on the Amiga 600](bilder/foto_1_ping.jpg)
+
+*My Amiga 600 with PiStorm on the internet.*
+
+For the network drive, share a folder on your PC or NAS and enter address, share, user and password. On the Amiga choose Network, Netzlaufwerk, and the folder appears on Workbench. The user needs a password, the Windows PIN does not work.
+
+> The Amiga disk does not contain your passwords, but it does contain the keys made from them. They are enough to get into your WLAN and the share, so don't pass the card or the HDF on.
+
+"SyncTime" in the same menu sets the clock over the internet (German time zone).
+
+### IBrowse
+
+![IBrowse on the Amiga 600](bilder/foto_3_ibrowse.jpg)
+
+*IBrowse 3.1 on the Amiga 600.*
+
+Tick IBrowse in the first tab. MUI, AmiSSL 6 for https pages and OpenURL are added. Without a key IBrowse runs as a demo and quits after 30 minutes. If you bought it, choose your file `IBrowse3Key` at "IBrowse-Key".
+
+## Games
+
+![Tab GAMES](bilder/ethdf_11_games.png)
+
+*The games in the pictures are empty test folders. The tool does not come with games.*
+
+Choose the folder with your WHDLoad games. The tool unpacks archives (LHA, LZX, ZIP) and copies ready game folders. Everything goes to `Work:Games`.
+
+Title, genre, year and number of players come from the [WHDLoad database by MrV2K](https://github.com/MrV2K/WHDLoad-Database). Red means not recognised, orange means found by a similar name. If an orange game is right, select it and click "Stimmt so". Double-click a game to search the database yourself or to enter everything by hand.
+
+![iGame](bilder/ethdf_07_igame.png)
+
+*The list is ready when you start iGame for the first time.*
+
+If you add games on the Amiga later, press right Amiga and R in iGame.
+
+### Kickstarts for WHDLoad
+
+Many WHDLoad games need an old Kickstart as a file. The tool recognises your ROMs by their content, gives them the right name and puts them into `DEVS:Kickstarts`. It knows 1.2, 1.3, 2.04, 3.0 and 3.1. Encrypted ROMs from Amiga Forever work too if the file `rom.key` is next to them.
+
+### Quit key and saved games
+
+![WHDPrefs on the Amiga](bilder/ethdf_14_whdprefs.png)
+
+*WHDPrefs, called "WHDLoad Prefs" in the "Games" menu.*
+
+The quit key ends a running game. You can choose F8, F10, ESC, Help, * and PrtSc. On the Amiga, * and PrtSc are the same key on the numeric keypad, which the Amiga 600 does not have. Use one of the others there.
+
+Saved games go to `DH1:WHDSaves`, separate from the games. You can replace games and keep your saves.
+
+Set both on the PC in the tab "GAMES" and change them later on the Amiga with WHDPrefs. I made this program for the tool, the source code is [here](quellcode/amiga).
+
+### WHDLoadWrapper and EmuControl
+
+Some games only run on the PiStorm if Emu68 is set up differently. WHDLoadWrapper does this before each game, using a list. If a game does not start with it, switch it off in the Shell with `Copy C:WHDLoad.ori C:WHDLoad` and on again with `Copy C:WHDLoadWrapper C:WHDLoad`.
+
+EmuControl is for slowing down by hand, for games from floppy disk for example. It adds three steps to the menu: Tempo normal, Tempo gebremst (slower) and Tempo langsam (slowest). Emu68 has no setting in MHz. Only use these when the Amiga runs with Emu68, otherwise it crashes.
+
+![WHDLoad on the Amiga 600](bilder/foto_2_whdload.jpg)
+
+*WHDLoad on the Amiga 600.*
 
 ## ClassicWB
 
 At "Workbench" you can also choose [ClassicWB](https://classicwb.abime.net). It is a ready-made Workbench setup by Bloodwych with a dock, its own icons and many programs. Your AmigaOS 3.2.3 is still underneath.
 
-![ClassicWB LITE with the RUN menu](bilder/ethdf_08_classicwb.png)
+![ClassicWB LITE with the Network menu](bilder/ethdf_08_classicwb.png)
 
-*ClassicWB LITE. iGame is in the "RUN" menu.*
+*ClassicWB LITE with the "Network" menu. iGame is in the "Games" menu.*
 
 | | ClassicWB LITE | ClassicWB 68K |
 |---|---|---|
 | Processor | 68020 | 68000 is enough |
 | Colours | 16 | 8 |
 | already included | Directory Opus, LhA, SysInfo, ToolsDaemon, MUI | Directory Opus, LhA, SysInfo, ToolsDaemon |
-| does not work | GoVD | GoVD, iGame |
-| optional | WHDLoad, CopyIcon, iGame | WHDLoad, CopyIcon, MUI |
+| does not work | GoVD, NoClick | GoVD, NoClick, iGame |
+| optional | WHDLoad, CopyIcon, iGame, IBrowse | WHDLoad, CopyIcon, MUI, IBrowse |
 
 Included programs ("dabei") and those that do not work ("geht nicht") are greyed out and cannot be ticked. Switch back to "normal" and your old check marks return.
 
@@ -169,7 +289,7 @@ The AmigaOS menus and the keyboard stay German, the programs and menus of Classi
 
 ## The programs
 
-Tick what you want, the tool does the rest. Anything a program needs is added automatically. The tool keeps the archives, so the next time it works without internet.
+Tick what you want, the tool does the rest. Anything a program needs is added automatically. The archives are kept in the folder `Pakete` next to the EXE, so the next time it works without internet.
 
 | Program | What it does | Where it is on the Amiga |
 |---|---|---|
@@ -182,73 +302,42 @@ Tick what you want, the tool does the rest. Anything a program needs is added au
 | ToolsDaemon 2.2 | your own menus in Workbench | `WBStartup`, `Prefs/ToolsPrefs` |
 | CopyIcon 44 | copies the image of an icon to other icons, for the Shell | `C:` |
 | GoVD | four virtual Workbench desktops | `WBStartup`, `Prefs/GoVD-conf` |
+| NoClick | stops the empty floppy drive from clicking, original Amigas only | `C:` |
+| IBrowse 3.1 | web browser, needs a 68020 and a network | `Programs/IBrowse` |
 
-The Amiga 1200 has a 68020, on the Tang it is the Amiga 1200 core. On an Amiga 500 or 600 with a 68000 and with the Amiga 500 core, Directory Opus and iGame do not start.
+> NoClick: If the drive still clicks, create the HDF without NoClick. Otherwise the drive can be damaged.
 
-![Workbench with the menu Starten](bilder/ethdf_03_workbench.png)
+![Workbench with the Tools menu](bilder/ethdf_03_workbench.png)
 
-*ToolsDaemon adds the menus "Starten" (start) and "Einstellungen" (settings). GoVD with its four desktops is at the bottom.*
+*With ToolsDaemon you get the menus Tools, Network, Games and Prefs. They only show what you installed. Without ToolsDaemon the entries are in Hilfsmittel, Network and Games.*
 
 ![Workbench with GlowIcons](bilder/ethdf_04_glowicons.png)
 
-*The same with GlowIcons and 16 colours. Looks nicer, but is slower.*
-
-### iGame and WHDLoad
-
-Many WHDLoad games need an old Kickstart as a file. The tool recognises your ROMs by their content, gives them the right name (for example `kick34005.A500`) and puts them into `DEVS:Kickstarts` with the matching RTB files. It knows 1.2, 1.3, 2.04, 3.0 and 3.1. Encrypted ROMs from Amiga Forever work too if the file `rom.key` is next to them. WHDLoad cannot use Kickstart 3.2 for this.
-
-Put your games on Work, already unpacked, for example into `Work:Spiele`. iGame already has a list that looks at Work. The first time, press right Amiga and R in iGame to scan for games.
-
-![iGame](bilder/ethdf_07_igame.png)
-
-*iGame after scanning. "Testspiel" is just an empty file for this picture.*
-
-Games are not included.
-
-### LhA
-
-LhA works in every Shell. Create a drawer first, then unpack:
-
-```
-makedir Work:Spiele
-lha x Work:FrankyByte/game.lha Work:Spiele/
-```
-
-### Directory Opus
-
-The tool uses version 4.17pre21 from dopus.free.fr. If that site cannot be reached, you get 4.16 from Aminet. The text window tells you which one it is.
+*With GlowIcons and 16 colours, GoVD is at the bottom. Looks nicer, but is slower.*
 
 ![Directory Opus on Workbench](bilder/ethdf_05_directory_opus.png)
 
+*Directory Opus. If the site with 4.17pre21 cannot be reached, you get 4.16 from Aminet.*
+
+AGA-STORM is visible in the tool but switched off. On my Amiga 600 libraries were missing after installing it.
+
 ## Your own files
 
-**Folder for Work ("Ordner für Work"):** The content of this folder goes to `Work:FrankyByte` on the Amiga. The drawer has its own icon and also shows files without icons. With a single partition it is on the Workbench partition. LHA archives are copied but not unpacked.
+The content of the folder for Work ("Ordner für Work") goes to `Work:FrankyByte` on the Amiga. With a single partition the drawer is on the Workbench partition. LHA archives are copied but not unpacked.
 
-**Tools folder ("Tools-Ordner"):** For your own programs that are not in the list, as LHA, LZX or a ready program folder. The tool unpacks them and puts them into the drawer `Programs` on Workbench. Below the field you can see what it found. If a program needs more than its drawer, files in `Libs` for example, run its installer on the Amiga. The folder can stay empty.
+The tools folder ("Tools-Ordner") is for your own programs that are not in the list, as LHA, LZX or a ready program folder. They go to the drawer `Programs`. If a program needs more than its drawer, run its installer on the Amiga.
 
-## Profiles
+## Backup and profiles
 
-Type a name at "Profil" at the top and click "Speichern" (save). The profile remembers all folders, sizes, the target and the check marks. Select it from the list to load it. "Löschen" deletes it.
+Type a name at "Profil" and click "Speichern" (save). The profile remembers machine, folders, sizes and check marks. Select it from the list to load it. Profiles are stored in `Profile.ini` next to the EXE.
 
-Profiles are stored in `Profile.ini` next to the EXE. You can edit the file or take it to another PC. Switches are `ja` (yes) or `nein` (no):
+When you close the tool, it backs up your profiles and game assignments if something has changed. One copy goes to `%APPDATA%\EasyAmigaHDF\Sicherung`, one to the folder `Sicherung` next to the EXE.
 
-```ini
-[Spiele 4 GB]
-amigaos_installieren=ja
-adf_ordner=E:\Amiga\ADF
-workbench=classicwb-lite
-groesse_mb=4096
-workbench_mb=1024
-programme=igame,copyicon
-```
+To update, unpack the new version into a new folder. On the first start it offers you the latest backup. If you come from an older version than this one, click "Sicherung ...", then "Aus altem Ordner ..." and choose the folder with the old EXE. This also copies the archives you already downloaded.
 
-`workbench` can be `normal`, `glowicons`, `classicwb-lite` or `classicwb-68k`.
+### Changing download addresses
 
-## Changing download addresses
-
-If a program moves to another address, you don't have to wait for a new version of the tool. "Adressen ..." opens the file `Downloads.ini`. Enter the new address, save, and click "Neu laden" (reload) in the tool. The address must point directly to the archive (`.lha`, `.lzx` or `.zip`), not to a web page. If you delete the file, the tool creates it again with the original addresses.
-
-When you update, just copy `Profile.ini` and `Downloads.ini` to the new folder. If the EXE is in a place where Windows does not allow writing (`C:\Program Files` for example), you will find both in `%APPDATA%\EasyAmigaHDF`.
+If a program moves to another address, "Adressen ..." opens the file `Downloads.ini`. Enter the new address and click "Neu laden" (reload). The address must point directly to the archive. If you delete the file, the tool creates it again with the original addresses.
 
 ## Language and keyboard
 
@@ -256,19 +345,21 @@ When you update, just copy `Profile.ini` and `Downloads.ini` to the new folder. 
 
 *Language, country and time zone are set to German.*
 
-The Amiga pictures are from an emulator.
+The Amiga screenshots are from an emulator, the three photos show my Amiga 600.
 
 ## If something goes wrong
 
 - "Es fehlen Disketten" (disks missing): "Liste ..." shows which ones. Copy them into the folder and click "Neu laden".
-- A program "ließ sich nicht laden" (could not be downloaded): The message shows the address and the name of the entry in `Downloads.ini`. Change the address or remove the check mark. You can also download the archive yourself and put it into the tools folder.
-- "Dort passt keine Datei mit 4 GB oder mehr": The SD card is formatted with FAT32. Use exFAT or a smaller HDF.
-- The Amiga says "Required V47+ ROM modules not found": There is an older Kickstart in the Amiga or the Tang, and the module disks were missing. Add them and create the HDF again.
+- A program "ließ sich nicht laden" (could not be downloaded): Download the archive in your browser and put it into the folder `Pakete` under the name shown, or remove the check mark. Aminet is slow at times, so a second try often helps.
+- The card is not in the list: The window below it tells you why.
+- The Amiga does not find the disk: The HDF has to be written with "Auf Karte schreiben". With a PiStorm the Kickstart on the SD card must match the model too, otherwise the IDE driver is missing.
+- "Cannot open mathieeedoubbas.library" at startup with a PiStorm: Create the SD card again with Emu68 1.0.7.
+- The Amiga says "Required V47+ ROM modules not found": The module disk was missing. Add it and create the HDF again.
 - Directory Opus says "Need a 68020 or higher CPU": The Amiga has a 68000. On the Tang, use the Amiga 1200 core.
+- WLAN does not connect: Check name and password, then the router (WPA2 with AES, 2.4 GHz).
+- Network drive says LOGON_FAILURE: User or password is wrong. BAD_NETWORK_NAME means the share does not exist.
 - WHDLoad does not find a Kickstart: Check that it is listed below "Kickstarts" in the tool.
 - ClassicWB says "Datenträger RAM Disk ist voll" (RAM disk full): The Amiga does not have enough memory. Use the normal Workbench or add memory.
-- The original Amiga does not find the disk: The HDF has to be written to the card, copying it as a file does not work. Also check that the card is at least as big as the HDF.
-- iGame shows no games: Press right Amiga and R. The games must be unpacked on Work.
 
 I have not tested more than 8 GB on real hardware yet. A 30 GB HDF worked in the emulator.
 
@@ -280,6 +371,6 @@ The source code is in the folder [quellcode](quellcode) under the [MIT license](
 
 ## Thanks
 
-To Henrik Nørfjand Stengaard for the Hst libraries, without them this tool would not exist. To Michiel Pelt and Toni Wilen for PFS3, to Till Harbaum for NanoMig, to Bloodwych for ClassicWB, and to the authors of the Amiga programs. The idea came from the Amiga Imager for the Mac by Thomas Luebker. The checksums, the order of the disks and part of the package list come from there and from Emu68 Hatcher by rootrootde. Programmed with the help of alien intelligence.
+To Henrik Nørfjand Stengaard for the Hst libraries, without them this tool would not exist. To Michiel Pelt and Toni Wilen for PFS3, to Till Harbaum for NanoMig, to Bloodwych for ClassicWB, to Michal Schulz for Emu68, and to the authors of the Amiga programs. The idea came from the Amiga Imager for the Mac by Thomas Luebker. The checksums, the order of the disks and part of the package list come from there and from Emu68 Hatcher by rootrootde. Programmed with the help of alien intelligence.
 
 AmigaOS is software by Hyperion Entertainment. This project is not connected to Hyperion.

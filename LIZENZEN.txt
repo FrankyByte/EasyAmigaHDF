@@ -133,3 +133,43 @@ SOFTWARE.
 
 === Amiga Imager (Prüfsummen der Disketten) ===
 (c) 2026 Thomas Luebker, Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+
+
+CPU-Bibliotheken (Mu680x0Libs) von Thomas Richter: nicht enthalten, das Tool lädt sie von aminet.net.
+
+Emu68 von Michal Schulz (https://github.com/michalsc/Emu68): nicht enthalten, das Tool lädt es von GitHub.
+Picasso96 (Alexander Kneer, Tobias Abt, Shareware), fat95 (Torsten Jager) und VideoCore.card (Michal Schulz): nicht enthalten, das Tool lädt sie aus dem Aminet und von GitHub.
+AGA-STORM (Astair86, GPL 2, https://astair86.itch.io/aga-storm): nicht enthalten, lädt der Nutzer selbst.
+WLAN-Treiber und WaitUntilConnected (Emu68-tools, Michal Schulz und Philippe Carpentier), WirelessManager (Prism2v2, Neil Cafferkey), AmiTCP_NG (Andy Taylor, GPL 2) und die Demo von Roadshow (Olaf Barthel): nicht enthalten, das Tool lädt sie aus dem Netz.
+smb2fs und filesysbox.library (Fredrik Wikstrom, mit libsmb2 von Ronnie Sahlberg): nicht enthalten, das Tool lädt sie aus dem Aminet.
+sntp (Patrik Axelsson): nicht enthalten, das Tool lädt es aus dem Aminet.
+IBrowse (Stefan Burström, Oliver Roberts und andere): nicht enthalten, das Tool lädt es von ibrowse-dev.net. Shareware, den Key gibt es dort.
+AmiSSL (AmiSSL Open Source Team): nicht enthalten, das Tool lädt es von GitHub.
+OpenURL (openurl.library Open Source Team): nicht enthalten, das Tool lädt es aus dem Aminet.
+NoClick (Patrik Axelsson): nicht enthalten, das Tool lädt es aus dem Aminet.
+EmuControl (Michal Schulz, Teil von Emu68-tools): nicht enthalten, das Tool lädt es von GitHub.
+WHDLoad-Database (MrV2K): nicht enthalten, das Tool lädt sie von GitHub.
+WHDLoadWrapper (Flype, Tom-Cat, Shaytan, SupremeTurnip): nicht enthalten, das Tool lädt ihn von GitHub (Archiv von emu68hatcher). Er darf nicht in Sammlungen stecken, die verkauft werden.
+
+=== TopazDouble (Schriftzug "by FrankyByte") ===
+MIT License
+
+Copyright (c) 2024 Alex Limi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
