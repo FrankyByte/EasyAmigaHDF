@@ -82,6 +82,8 @@ Beim ersten Start melden sich Windows Defender und SmartScreen. Das sieht nach e
 | ![Sicherheitsüberprüfung erforderlich](bilder/warnung_1_pruefung.jpg) | ![Weitere Informationen](bilder/warnung_2_weitere_informationen.jpg) | ![Trotzdem ausführen](bilder/warnung_3_trotzdem_ausfuehren.jpg) |
 | Windows prüft die Datei. Ein paar Sekunden warten. | Auf "Weitere Informationen" klicken. | Auf "Trotzdem ausführen" klicken. |
 
+Du kannst das blaue Fenster meist auch vermeiden: Klick die ZIP vor dem Entpacken mit der rechten Maustaste an, dann auf "Eigenschaften". Setz unten den Haken bei "Zulassen" und klick auf OK. Erst danach entpacken. Mach das nur mit der ZIP aus dem Release hier.
+
 Nicht jeder sieht alle drei Meldungen, das hängt von den Einstellungen in Windows ab.
 
 ### Warum kommt die Meldung?
@@ -90,7 +92,7 @@ Nicht jeder sieht alle drei Meldungen, das hängt von den Einstellungen in Windo
 
 **Das blaue Fenster (Bild 2 und 3)** ist SmartScreen. Es schaut auf zwei Dinge: Ist die EXE von einem bekannten Herausgeber signiert? Und haben schon viele Leute genau diese Datei geladen, ohne dass etwas war? Beides trifft hier nicht zu:
 
-- Die EXE ist nicht signiert. Ein Zertifikat dafür kostet laufend Geld, und das Tool ist ein kostenloses Hobbyprojekt. Deshalb steht dort "Unbekannter Herausgeber".
+- Die EXE ist nicht signiert, deshalb steht dort "Unbekannter Herausgeber". Ein Zertifikat würde daran etwas ändern, die Warnung wäre aber nicht sofort weg. Microsoft will erst sehen, dass viele Leute das Programm ohne Probleme benutzen. Das kann Wochen dauern.
 - Die Datei ist neu und wurde noch selten geladen. Ohne Signatur fängt das bei jeder neuen Version wieder von vorn an, die Warnung kommt also auch bei der nächsten Version.
 
 SmartScreen sagt damit "kenne ich nicht" und nicht "ist gefährlich". Mehr dazu steht bei Microsoft: [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) und [Cloud-Prüfung](https://support.microsoft.com/en-us/security/what-is-a-cloud-security-scan).

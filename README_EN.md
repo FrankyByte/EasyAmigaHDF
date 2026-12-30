@@ -84,6 +84,8 @@ On the first start you will see messages from Windows Defender and SmartScreen. 
 | ![Security scan required](bilder/warnung_1_pruefung.jpg) | ![More info](bilder/warnung_2_weitere_informationen.jpg) | ![Run anyway](bilder/warnung_3_trotzdem_ausfuehren.jpg) |
 | Windows checks the file. Wait a few seconds. | Click "More info" ("Weitere Informationen"). | Click "Run anyway" ("Trotzdem ausführen"). |
 
+You can usually avoid the blue window: before unpacking, right-click the ZIP and choose "Properties". Tick "Unblock" at the bottom and click OK. Unpack it after that. Only do this with the ZIP from the release here.
+
 Not everyone sees all three messages. It depends on your Windows settings.
 
 ### Why does this happen?
@@ -92,7 +94,7 @@ Not everyone sees all three messages. It depends on your Windows settings.
 
 **The blue window (pictures 2 and 3)** is SmartScreen. It looks at two things: Is the EXE signed by a known publisher? And have many people already downloaded exactly this file without trouble? Neither is the case here:
 
-- The EXE is not signed. A certificate costs money every year, and this tool is a free hobby project. That is why it says "Unknown publisher".
+- The EXE is not signed, which is why it says "Unknown publisher". A certificate would change that, but the warning would not go away at once. Microsoft first wants to see many people using the program without trouble. That can take weeks.
 - The file is new and has not been downloaded often. Without a signature this starts from zero with every new version, so you will see the warning again next time.
 
 SmartScreen is saying "I don't know this", not "this is dangerous". Microsoft explains it here: [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) and [cloud security scan](https://support.microsoft.com/en-us/security/what-is-a-cloud-security-scan).
