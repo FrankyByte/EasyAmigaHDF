@@ -6,6 +6,7 @@ using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
 using Hst.Amiga.FileSystems;
 using Hst.Compression.Lha;
@@ -23,9 +24,14 @@ namespace EasyAmigaHdf
         public Func<Node, bool> Ok;         // oder eine eigene Prüfung
         public string[] Files;              // mögliche Dateinamen auf dem PC
 
+        public bool Raw;   // einzelne Datei ohne Archiv
+        public bool Zip;   // normales ZIP, kein ClassicWB-Paket
         public static readonly Package Whd = new Package { Key = "WHDLoad", Name = "WHDLoad", Files = new[] { "WHDLoad_usr.lha", "Whdload_usr.lha" }, DefaultUrl = "http://whdload.de/whdload/WHDLoad_usr.lha", Must = "WHDLoad/C/WHDLoad" };
         public static readonly Package Rtb = new Package { Key = "Kickstart_RTB", Name = "RTB-Dateien", Files = new[] { "skick346.lha" }, DefaultUrl = "https://aminet.net/util/boot/skick346.lha", Must = "Kickstarts/kick34005.A500.RTB" };
         public static readonly Package Lha = new Package { Key = "LHA", Name = "LHA", Files = new[] { "lha_68k.lha", "lha_40.lha" }, DefaultUrl = "https://aminet.net/util/arc/lha_68k.lha", Must = null };
+
+        // Ohne 68030/68040/68060.library hält die Startup-Sequence von AmigaOS 3.2 mit solchen Prozessoren an
+        public static readonly Package CpuLibs = new Package { Key = "CPU_LIBS", Name = "CPU-Bibliotheken (68030, 68040, 68060)", Files = new[] { "Mu680x0Libs.lha" }, DefaultUrl = "https://aminet.net/util/sys/Mu680x0Libs.lha", Must = null };
 
         // Directory Opus: 4.16 aus dem Aminet ist die Grundlage, 4.17 liefert neuere Programmdateien und darf fehlen
         public static readonly Package Opus = new Package { Key = "DirectoryOpus", Name = "Directory Opus", Files = new[] { "DOpus416JRbin.lha" }, DefaultUrl = "https://aminet.net/util/dopus/DOpus416JRbin.lha", Ok = n => EasyAmigaHdf.Opus.IsBase(n) };
@@ -35,10 +41,10 @@ namespace EasyAmigaHdf
         /// <summary>Archive, die das Tool selbst kennt. Alles andere im Tools-Ordner sind eigene Extras.</summary>
         public static bool IsKnown(string file)
         {
-            return All.Any(p => p.Names.Contains(file, StringComparer.OrdinalIgnoreCase)) || Regex.IsMatch(file, @"^(DOpus41\d|WHDLoad_|skick\d|lha_|mui38usr|MCC_|igame|SysInfo|ToolsDaemon2|Reqtools|CopyIcon44|GoVD|WBRun_fix|additem).*\.(lha|lzx)$", RegexOptions.IgnoreCase);
+            return All.Any(p => p.Names.Contains(file, StringComparer.OrdinalIgnoreCase)) || Regex.IsMatch(file, @"^(DOpus41\d|WHDLoad_|skick\d|lha_|mui38usr|MCC_|igame|SysInfo|ToolsDaemon2|Reqtools|CopyIcon44|GoVD|WBRun_fix|additem|Roadshow).*\.(lha|lzx)$", RegexOptions.IgnoreCase);
         }
 
-        public static IEnumerable<Package> All { get { return new[] { ClassicWb.Lite, ClassicWb.K68, Opus, OpusNew, Whd, Rtb, Lha }.Concat(Addon.All.SelectMany(a => a.Packages)).Distinct(); } }
+        public static IEnumerable<Package> All { get { return new[] { ClassicWb.Lite, ClassicWb.K68, Opus, OpusNew, Whd, Rtb, Lha, CpuLibs, SpieleDb.Source, Emu68.Classic26, Emu68.Lite26, Emu68.Pi5, Emu68.Classic, Emu68.Lite }.Concat(Addon.All.SelectMany(a => a.Packages)).Distinct(); } }
 
         /// <summary>Dateinamen, unter denen das Archiv auf dem PC liegen kann. Bei eigener Adresse zählt nur deren Name, sonst käme die alte Version wieder.</summary>
         public string[] Names
@@ -54,7 +60,33 @@ namespace EasyAmigaHdf
             }
         }
 
-        public static string Cache { get { return Path.Combine(Ini.UserDir, "Pakete"); } }
+        static string cache; static readonly object cacheLock = new object();
+
+        /// <summary>Ordner Pakete neben der EXE. Bis 2.9 lag er im Benutzerordner, von dort zieht er einmal um. Geht das Schreiben neben der EXE nicht, bleibt es beim Benutzerordner.</summary>
+        public static string Cache
+        {
+            get
+            {
+                lock (cacheLock)
+                {
+                    if (cache != null) return cache;
+                    var old = Path.Combine(Ini.UserDir, "Pakete"); var here = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Pakete");
+                    try { Directory.CreateDirectory(here); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+                    if (!Directory.Exists(here) || !Ini.CanWrite(here)) return cache = old;
+                    try
+                    {
+                        if (Directory.Exists(old))
+                        {
+                            foreach (var f in Directory.GetFiles(old))
+                                try { var t = Path.Combine(here, Path.GetFileName(f)); if (!File.Exists(t)) File.Move(f, t); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+                            if (Directory.GetFileSystemEntries(old).Length == 0) Directory.Delete(old);
+                        }
+                    }
+                    catch (IOException) { } catch (UnauthorizedAccessException) { }
+                    return cache = here;
+                }
+            }
+        }
 
         public string FindLocal(IEnumerable<string> folders)
         {
@@ -72,7 +104,7 @@ namespace EasyAmigaHdf
         {
             var l = new List<string>();
             if (!string.IsNullOrWhiteSpace(tools)) l.Add(tools);
-            l.Add(AppDomain.CurrentDomain.BaseDirectory); l.Add(Cache);
+            l.Add(AppDomain.CurrentDomain.BaseDirectory); l.Add(Cache); l.Add(Path.Combine(Ini.UserDir, "Pakete"));
             return l;
         }
 
@@ -89,6 +121,7 @@ namespace EasyAmigaHdf
             if (!Uri.TryCreate(Url, UriKind.Absolute, out uri) || !(uri.Scheme == "http" || uri.Scheme == "https" || uri.Scheme == "ftp"))
                 throw new UserException("Die Adresse für " + Name + " stimmt nicht:\n" + Url + "\n\nSie muss mit http:// oder https:// anfangen. Ändern kannst du sie in:\n" + Downloads.FilePath);
             var to = Path.Combine(Cache, Names[0]);
+            var part = new Part(); try { File.Delete(to + ".neu"); } catch (IOException) { } catch (UnauthorizedAccessException) { }
             for (var go = 1; ; go++)
             {
                 var whole = false; // Datei kam vollständig an, dann hilft ein neuer Versuch nicht
@@ -96,24 +129,8 @@ namespace EasyAmigaHdf
                 {
                     Directory.CreateDirectory(Cache);
                     ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
-                    using (var w = new WebClient())
-                    {
-                        w.Headers.Add("User-Agent", "EasyAmigaHDF");
-                        long told = 5; // bei großen Dateien ab und zu melden, wie weit es ist
-                        w.DownloadProgressChanged += (o, e) => { var mb = e.BytesReceived / 1048576; if (mb >= told) { told = mb + 5; log("  " + mb + " MB"); } };
-                        var load = w.DownloadFileTaskAsync(uri, to + ".neu");
-                        if (await Task.WhenAny(load, Task.Delay(Optional ? 25000 : Files[0].EndsWith(".zip") ? 1200000 : 180000)) != load)
-                        {
-                            w.CancelAsync();
-                            try { await load; } catch (WebException) { }
-                            throw new IOException("keine Antwort");
-                        }
-                        await load;
-                        long want = -1; var got = new FileInfo(to + ".neu").Length;
-                        if (w.ResponseHeaders == null || !long.TryParse(w.ResponseHeaders["Content-Length"], out want)) want = -1;
-                        if (want >= 0 && want != got) throw new IOException("nur " + got / 1024 + " von " + want / 1024 + " KB angekommen");
-                        whole = want >= 0;
-                    }
+                    var got = await Task.Run(() => Fetch(uri, to + ".neu", part, log)); whole = part.Total >= 0;
+                    log("  geladen, " + SizeText(got));
                     var n = await Read(to + ".neu");
                     if (File.Exists(to)) File.Delete(to);
                     File.Move(to + ".neu", to);
@@ -121,20 +138,54 @@ namespace EasyAmigaHdf
                 }
                 catch (Exception e) when (e is WebException || e is IOException || e is UserException || e is InvalidDataException || e is UnauthorizedAccessException)
                 {
-                    try { File.Delete(to + ".neu"); } catch (IOException) { } catch (UnauthorizedAccessException) { }
-                    if (Optional) { log("  nicht erreichbar, geht auch ohne"); return null; }
                     var web = e as WebException; var gone = web != null && web.Response is HttpWebResponse && (int)((HttpWebResponse)web.Response).StatusCode / 100 == 4;
-                    if (go < 4 && !whole && !gone && !(e is UnauthorizedAccessException)) { log("  Verbindung gestört (" + e.Message + "), Versuch " + (go + 1)); await Task.Delay(1000 * go); continue; }
-                    throw new UserException(Name + " ließ sich nicht laden (" + e.Message + ").\n\nAdresse: " + Url + "\n\nHat sich die Adresse geändert, trage unter \"Adressen ...\" die neue ein (" + Key + "). Du kannst die Datei auch selbst laden und als " + Names[0] + " in den Tools-Ordner legen.");
+                    if (part.New > 0) go = 1;   // es kam etwas an, also dranbleiben
+                    var again = !Optional && go < 4 && !whole && !gone && !(e is UnauthorizedAccessException);
+                    if (!again) try { File.Delete(to + ".neu"); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+                    if (Optional) { log("  nicht erreichbar, geht auch ohne"); return null; }
+                    if (again) { log("  Verbindung gestört (" + e.Message + ")" + (part.Have > 0 ? ", mache bei " + SizeText(part.Have) + " weiter" : ", Versuch " + (go + 1))); await Task.Delay(1000 * go, Cancel); continue; }
+                    throw new UserException(Name + " ließ sich nicht laden (" + e.Message + ").\n\nAdresse: " + Url + "\n\nHat sich die Adresse geändert, trage unter \"Adressen ...\" die neue ein (" + Key + "). Du kannst die Datei auch im Browser laden und als " + Names[0] + " in diesen Ordner legen:\n" + Cache);
                 }
             }
         }
 
+        public static CancellationToken Cancel;   // beim Erstellen der HDF gesetzt
+        class Part { public long Have, New, Total = -1; public string Tag; }
+
+        /// <summary>Lädt eine Datei. Kam sie beim letzten Versuch nur zum Teil an, holt er den Rest. Bricht ab, wenn 30 Sekunden lang nichts kommt.</summary>
+        long Fetch(Uri uri, string file, Part p, Action<string> log)
+        {
+            p.New = 0; p.Have = File.Exists(file) ? new FileInfo(file).Length : 0; var end = DateTime.UtcNow.AddSeconds(25);
+            var q = WebRequest.Create(uri); q.Timeout = 30000; var h = q as HttpWebRequest;
+            if (h != null) { h.UserAgent = "EasyAmigaHDF"; h.ReadWriteTimeout = 30000; if (p.Have > 0 && p.Tag != null) { h.AddRange(p.Have); h.Headers["If-Range"] = p.Tag; } }
+            using (var a = q.GetResponse())
+            {
+                var w = a as HttpWebResponse; var more = w != null && w.StatusCode == HttpStatusCode.PartialContent; if (!more) p.Have = 0;
+                if (w != null && !more) { p.Tag = w.Headers["ETag"]; if (p.Tag != null && p.Tag.StartsWith("W/")) p.Tag = null; }
+                if (a.ContentLength >= 0) p.Total = p.Have + a.ContentLength; else if (!more) p.Total = -1;
+                long step = Zip ? 1 : 5, told = p.Have / 1048576 + step; var b = new byte[65536];
+                using (var i = a.GetResponseStream()) using (var o = new FileStream(file, more ? System.IO.FileMode.Append : System.IO.FileMode.Create, FileAccess.Write))
+                    for (int n; (n = i.Read(b, 0, b.Length)) > 0;)
+                    {
+                        Cancel.ThrowIfCancellationRequested(); o.Write(b, 0, n); p.Have += n; p.New += n;
+                        if (Optional && DateTime.UtcNow > end) throw new IOException("zu langsam");
+                        if (p.Have / 1048576 >= told) { told = p.Have / 1048576 + step; log("  " + p.Have / 1048576 + (p.Total > 0 ? " von " + (p.Total / 1048576.0).ToString("0.0") : "") + " MB"); }
+                    }
+            }
+            if (p.Total >= 0 && p.Have != p.Total) throw new IOException("nur " + p.Have / 1024 + " von " + p.Total / 1024 + " KB angekommen");
+            return p.Have;
+        }
+
+        public static string SizeText(long n) { return n >= 1048576 ? (n / 1048576.0).ToString("0.0") + " MB" : n >= 1024 ? n / 1024 + " KB" : n + " Byte"; }
+
+        static Node Single(string file) { var n = Node.Dir(""); n.Put(new Node { Name = Path.GetFileName(file).Replace(".neu", ""), Data = File.ReadAllBytes(file) }); return n; }
+
         private async Task<Node> Read(string file)
         {
-            var root = Files[0].EndsWith(".zip") ? ClassicWb.ReadRepo(File.ReadAllBytes(file)) : file.EndsWith(".lzx", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".lzx.neu", StringComparison.OrdinalIgnoreCase) ? await EasyAmigaHdf.Opus.ReadLzx(File.ReadAllBytes(file)) : await LhaFile.Read(File.ReadAllBytes(file));
+            var root = Raw ? Single(file) : Zip ? ZipFile.Read(File.ReadAllBytes(file)) : Files[0].EndsWith(".zip") ? ClassicWb.ReadRepo(File.ReadAllBytes(file)) : file.EndsWith(".lzx", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".lzx.neu", StringComparison.OrdinalIgnoreCase) ? await EasyAmigaHdf.Opus.ReadLzx(File.ReadAllBytes(file)) : await LhaFile.Read(File.ReadAllBytes(file));
             if (Ok != null) { if (!Ok(root)) throw new UserException("Im Archiv fehlen Dateien"); return root; }
             if (Must != null && root.Find(Must) == null) throw new UserException("Im Archiv fehlt " + Must);
+            if (this == CpuLibs) { if (Extras.Libs(root) == null) throw new UserException("Im Archiv fehlt die 68030.library"); return root; }
             if (Must == null && LhaBinary(root) == null) throw new UserException("Im Archiv ist kein LhA-Programm");
             return root;
         }
@@ -144,10 +195,12 @@ namespace EasyAmigaHdf
 
     public static class LhaFile
     {
-        public static async Task<Node> Read(byte[] data)
+        /// <summary>want: welche Dateien wirklich entpackt werden, die übrigen bleiben leer.</summary>
+        public static Task<Node> Read(byte[] data) { return Read(new MemoryStream(data, false), n => true); }
+        public static async Task<Node> Read(Stream data, Func<string, bool> want)
         {
             var root = Node.Dir("");
-            using (var a = new LhaArchive(new MemoryStream(data, false)))
+            using (var a = new LhaArchive(data, new LhaOptions { Encoding = Encoding.GetEncoding(28591) }))
                 foreach (var e in (await a.EntriesAsync()).ToList())
                 {
                     // LhA am Amiga hängt den Dateikommentar hinter einem Nullzeichen an den Namen
@@ -156,7 +209,7 @@ namespace EasyAmigaHdf
                     if (p.Length == 0 || p.Any(x => x == ".." || x.Contains(":"))) continue;
                     if (e.Method == LhaMethod.Lhd || name.EndsWith("\\")) { root.MakeDir(string.Join("/", p)); continue; }
                     var m = new MemoryStream();
-                    await a.ExtractAsync(e, m);
+                    if (want(p[p.Length - 1])) await a.ExtractAsync(e, m);
                     root.MakeDir(string.Join("/", p.Take(p.Length - 1))).Put(new Node { Name = p[p.Length - 1], Data = m.ToArray(), Date = e.Date.Year < 1978 ? DateTime.Now : e.Date, Comment = note.Length > 79 ? note.Substring(0, 79) : note });
                 }
             return root;
@@ -210,7 +263,7 @@ namespace EasyAmigaHdf
             catch (UnauthorizedAccessException) { return null; }
         }
 
-        private static byte[] Normalize(byte[] b, byte[] key)
+        internal static byte[] Normalize(byte[] b, byte[] key)
         {
             const string tag = "AMIROMTYPE1"; // verschlüsselte ROMs von Cloanto, dazu gehört rom.key
             if (b.Length > 11 && Encoding.ASCII.GetString(b, 0, 11) == tag)
@@ -255,6 +308,47 @@ namespace EasyAmigaHdf
             sys.MakeDir("C").Put(Package.LhaBinary(a), "LhA");
             log("  LhA liegt in C:, Aufruf in der Shell: lha x archiv.lha");
         }
+
+        public static async Task InstallCpuLibs(Node sys, List<string> places, Action<string> log)
+        {
+            var a = await Package.CpuLibs.Open(places, log);
+            var l = Libs(a);
+            sys.MakeDir("Libs").Merge(l, n => n.IsDir ? false : n.Name.EndsWith(".library", StringComparison.OrdinalIgnoreCase));
+            log("  CPU-Bibliotheken für Turbokarten liegen in Libs");
+        }
+
+        internal static Node Libs(Node n)
+        {
+            if (n.Children.Keys.Any(k => k.Equals("68030.library", StringComparison.OrdinalIgnoreCase))) return n;
+            return n.Children.Values.Where(c => c.IsDir).Select(Libs).FirstOrDefault(x => x != null);
+        }
+
+        public static readonly string[] QuitNames = { "wie im Spiel vorgesehen", "F8", "F10", "ESC", "Help", "* (Ziffernblock)", "PrtSc (dieselbe Taste wie *)" }, QuitValues = { "spiel", "f8", "f10", "esc", "help", "stern", "prtsc" };
+        public static readonly int[] QuitCodes = { 0, 0x57, 0x59, 0x45, 0x5F, 0x5D, 0x5D };
+
+        /// <summary>Taste zum Beenden und Schublade für die Spielstände in S:WHDLoad.prefs, dazu das Programm, mit dem man beides am Amiga ändert.</summary>
+        public static void WhdPrefs(Node sys, int quit, string save, Action<string> log)
+        {
+            if (sys.Find("C/WHDLoad") == null) return;
+            foreach (var f in new[] { "WHDPrefs", "WHDPrefs.info" }) sys.MakeDir("Prefs").Put(new Node { Name = f, Data = HdfBuilder.Resource(f) });
+            if (quit > 0) { Option(sys, "QuitKey", "$" + quit.ToString("x2")); log("  WHDLoad: Beenden mit " + QuitNames[Array.IndexOf(QuitCodes, quit)]); }
+            if (save != "") { Option(sys, "SavePath", save); log("  WHDLoad: Spielstände nach " + save); }
+        }
+
+        static void Option(Node sys, string key, string value)
+        {
+            var s = sys.MakeDir("S"); var o = s.Find("WHDLoad.prefs"); var t = o == null ? "" : Encoding.GetEncoding(28591).GetString(o.Bytes()); var z = key + "=" + value;
+            // eine eingeschaltete Zeile geht vor, sonst das Beispiel hinter dem Strichpunkt nehmen
+            foreach (var p in new[] { "", ";[ \\t]*" })
+            {
+                var r = new Regex(@"^[ \t]*" + p + key + @"[ \t]*=[^\r\n]*", RegexOptions.Multiline | RegexOptions.IgnoreCase); if (!r.IsMatch(t)) continue;
+                s.PutText("WHDLoad.prefs", r.Replace(t, z.Replace("$", "$$"), 1)); return;
+            }
+            s.PutText("WHDLoad.prefs", t + (t == "" || t.EndsWith("\n") ? "" : "\n") + z + "\n");
+        }
+
+        /// <summary>null: in Ordnung.</summary>
+        public static string CheckSave(string p) { return p == "" || Regex.IsMatch(p, @"^[^:/;""]+:[^:;""]*[^:;""/ ]$") && p.Length < 190 && p.All(c => c >= 32 && c < 256) ? null : "Die Schublade für die Spielstände stimmt nicht: " + p + "\n\nSie braucht ein Laufwerk und einen Namen, zum Beispiel DH1:WHDSaves."; }
 
         public static async Task InstallWhdload(Node sys, string kickFolder, List<string> places, Action<string> log)
         {

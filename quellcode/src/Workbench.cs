@@ -120,6 +120,7 @@ namespace EasyAmigaHdf
             log("Installiere AmigaOS 3.2");
             t.MakeDir("Tools").Merge(get("Install3.2", "HDTools"), n => n.Name.StartsWith("hd", StringComparison.OrdinalIgnoreCase));
             t.MakeDir("System").Put(get("Install3.2", "Installer"));
+            t.MakeDir("C").Put(get("Install3.2", "Installer"));   // viele Installationen (auch AGA-STORM) suchen ihn dort
             t.MakeDir("Libs").Put(get("Install3.2", "Libs/workbench.library"));
             t.MakeDir("Libs").Put(get("Install3.2", "Libs/icon.library"));
             t.Merge(get("Workbench3.2", ""), n => noDiskInfo(n) && !Is(n, "Locale"));
@@ -233,7 +234,10 @@ namespace EasyAmigaHdf
 
         private static void PutStartup(Node t, Node z, string name)
         {
-            t.MakeDir("S").Put(new Node { Name = name, Data = LzwZ.IsPacked(z.Data) ? LzwZ.Unpack(z.Data) : z.Data, Bits = z.Bits, Date = z.Date }, name);
+            var latin = Encoding.GetEncoding(28591); var s = latin.GetString(LzwZ.IsPacked(z.Data) ? LzwZ.Unpack(z.Data) : z.Data);
+            // Geht ARexx nicht, bleibt AmigaOS sonst hier stehen, ohne den Grund zu nennen
+            s = System.Text.RegularExpressions.Regex.Replace(s, @"^[ \t]*SYS:System/RexxMast >NIL:[ \t]*(?=\r?$)", "  FailAt 21\n  SYS:System/RexxMast >T:RexxMast.txt\n  If FAIL\n    Echo \"ARexx startet nicht. Es geht gleich ohne ARexx weiter. Grund:\"\n    Type T:RexxMast.txt\n    Echo \"\"\n    Wait 8\n  EndIf\n  FailAt 10", System.Text.RegularExpressions.RegexOptions.Multiline);
+            t.MakeDir("S").Put(new Node { Name = name, Data = latin.GetBytes(s), Bits = z.Bits, Date = z.Date }, name);
         }
 
         private static void IconPos(Node t, string icon, int? x, int? y, int? left = null, int? top = null, int? width = null, int? height = null)

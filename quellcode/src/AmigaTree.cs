@@ -14,8 +14,15 @@ namespace EasyAmigaHdf
         public string Name;
         public bool IsDir;
         public byte[] Data;
-        public string HostPath; public long HostLength;   // Datei vom PC, wird erst beim Schreiben gelesen
+        public string HostPath; public long HostLength, HostOffset;   // Datei vom PC, wird erst beim Schreiben gelesen
         public long Length { get { return HostPath != null ? HostLength : Data.Length; } }
+        public byte[] Bytes()
+        {
+            if (HostPath == null) return Data;
+            var b = new byte[HostLength];
+            using (var h = new FileStream(HostPath, System.IO.FileMode.Open, FileAccess.Read, FileShare.ReadWrite)) { h.Position = HostOffset; for (int n = 0, r; n < b.Length; n += r) if ((r = h.Read(b, n, b.Length - n)) <= 0) throw new EndOfStreamException(HostPath); }
+            return b;
+        }
         public ProtectionBits Bits = ProtectionBits.Read | ProtectionBits.Write | ProtectionBits.Executable | ProtectionBits.Delete;
         public DateTime Date = DateTime.Now;
         public string Comment = "";

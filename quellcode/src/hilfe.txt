@@ -5,10 +5,11 @@ Das Tool erstellt eine Amiga-Festplatte als HDF-Datei. Sie läuft auf original A
 
 So geht's
 
-1. Ordner mit deinen AmigaOS-Disketten wählen. Du brauchst die ADFs von AmigaOS 3.2 und vom Update 3.2.3. Sie dürfen in Unterordnern liegen, die Dateinamen sind egal. Über "Liste ..." siehst du, was gefunden wurde und was fehlt.
-2. Größe wählen. DH0 bekommt die Workbench, der Rest wird DH1 mit dem Namen Work.
-3. Speicherort wählen und auf "HDF erstellen" klicken.
-4. HDF auf die Karte bringen, siehe unten.
+1. Oben einstellen, für welchen Amiga die Festplatte ist.
+2. Ordner mit deinen AmigaOS-Disketten wählen. Du brauchst die ADFs von AmigaOS 3.2 und vom Update 3.2.3. Sie dürfen in Unterordnern liegen, die Dateinamen sind egal. Über "Liste ..." siehst du, was gefunden wurde und was fehlt.
+3. Größe wählen. DH0 bekommt die Workbench, der Rest wird DH1 mit dem Namen Work.
+4. Speicherort wählen und auf "HDF erstellen" klicken.
+5. HDF auf die Karte bringen, siehe unten.
 
 NanoMig (Tang Nano 20K)
 
@@ -17,13 +18,168 @@ Nimm für die Karte exFAT. Bei FAT32 ist eine Datei höchstens 4 GB groß.
 
 Original Amiga
 
-Hier wird die HDF nicht als Datei kopiert, sie wird Block für Block auf eine CF- oder SD-Karte geschrieben. Das geht zum Beispiel mit Win32 Disk Imager: bei der Dateiauswahl "*.*" einstellen, die HDF wählen, den Laufwerksbuchstaben der Karte wählen und auf "Write" klicken. Vorsicht: Dabei wird alles auf der Karte gelöscht. Prüf vorher genau, ob es das richtige Laufwerk ist. Will Windows die Karte danach formatieren, klick auf Abbrechen.
+Oben Modell, Prozessor und Kickstart einstellen. Steckt eine Turbokarte im Amiga, zählt der Prozessor auf der Turbokarte. Danach sperrt das Tool, was auf diesem Amiga nicht geht. Ein grauer Haken mit "geht nicht" heißt zum Beispiel, dass das Programm einen 68020 braucht.
 
-Die Karte kommt mit einem Adapter an den IDE-Anschluss vom Amiga. Sie muss mindestens so groß sein wie die HDF. Auf eine Karte mit 4 GB passen oft nur etwa 3,7 GB, nimm die HDF also lieber etwas kleiner.
+Die Knöpfe für die Größe passen dann zu den Karten: "4 GB" macht eine HDF, die auf eine Karte mit 4 GB passt. Karten haben immer etwas weniger, als draufsteht. Mit Kickstart 3.1 gehen höchstens 8000 MB, und DH0 darf höchstens 4000 MB haben.
+
+Der Amiga 1200 und der Amiga 600 haben einen IDE-Anschluss. Der Amiga 500 braucht dafür eine Erweiterung oder eine Turbokarte, von der er starten kann.
+
+Auf Karte schreiben
+
+Eine HDF für einen original Amiga wird nicht als Datei kopiert, sie wird Block für Block auf die Karte geschrieben.
+
+1. CF- oder SD-Karte in den Kartenleser am PC stecken.
+2. Auf "Auf Karte schreiben ..." klicken. Windows fragt nach Administratorrechten, ohne die geht es nicht.
+3. Die Karte in der Liste anklicken. Größe, Laufwerksbuchstabe und Name helfen beim Erkennen. In der Liste stehen nur Wechseldatenträger, also auch USB-Sticks. Zieh ab, was du nicht brauchst.
+4. Auf "Karte schreiben" klicken und die Rückfrage genau lesen. Auf der Karte wird alles gelöscht.
+
+Das Tool schreibt die Karte und vergleicht danach den Inhalt. Will Windows die Karte danach formatieren, klick auf Abbrechen. Brichst du beim Schreiben ab, musst du die Karte noch einmal schreiben. Brichst du erst beim Vergleichen ab, ist die Karte fertig und benutzbar, nur eben nicht geprüft.
+
+Der Knopf nimmt immer die HDF, die bei "Wohin?" steht. Hast du etwas umgestellt, erst neu erstellen. Liegt die HDF auf einem Netzlaufwerk oder auf einer Karte, legt das Tool vorher eine Kopie auf dem PC an. Steht eine Karte nicht in der Liste, sagt das Fenster darunter, warum.
+
+Karte sicher auswerfen
+
+Nach dem Schreiben fragt das Tool, ob es die Karte auswerfen soll. Den Knopf "Sicher auswerfen" gibt es auch einzeln: für die CF-Karte im Fenster "Auf Karte schreiben ...", für die SD-Karte vom PiStorm im Tab EMU68 Turbokarte. Karte in der Liste anklicken, dann auswerfen. Der Kartenleser bleibt angemeldet. Um dieselbe Karte wieder zu benutzen, nimm sie kurz heraus.
+
+Turbokarten
+
+AmigaOS 3.2 will für 68030, 68040 und 68060 eine passende Bibliothek, sonst hält es beim Starten an. Bei "ab 68020" legt das Tool die Bibliotheken von Thomas Richter nach Libs. Lag deiner Turbokarte eine eigene 68040.library oder 68060.library bei und läuft etwas nicht richtig, nimm die.
+
+Die Ordner vom Tool
+
+Neben dem Programm legt es den Ordner Pakete an. Dort liegt alles, was es aus dem Netz lädt, auch die Spiele-Datenbank WHDLoad_Database.csv. Du kannst ihn löschen, dann lädt es alles neu. Nimmst du eine neue Version in einem anderen Ordner, kopier Pakete, Profile.ini, Downloads.ini und Spiele.ini dorthin mit.
+
+Die vier Tabs
+
+Amiga-Festplatte (HDF): Modell, AmigaOS, Größe und Programme. Hier entsteht die HDF und die CF-Karte.
+Config: alles, was nur mit einem PiStorm geht, also WLAN, Netzlaufwerk, Picasso96, Zugriff auf die SD-Karte. Diese Einstellungen kommen mit auf die Amiga-Festplatte. Hast du etwas geändert, erstelle die HDF neu.
+GAMES: der Ordner mit deinen Spielen für iGame, die Angaben dazu, der WHDLoadWrapper und EmuControl.
+EMU68 Turbokarte: die SD-Karte für den Raspberry Pi.
+
+EMU68 Turbokarte (vierter Tab)
+
+Damit ist ein PiStorm nur Turbokarte. Die SD-Karte im Raspberry Pi bekommt Emu68 und dein Kickstart, aber keine Amiga-Festplatte. Der Amiga startet von der CF-Karte oder Festplatte an seinem eigenen IDE-Port.
+
+1. PiStorm auswählen. Emu68 für den PiStorm32-lite läuft nicht auf dem kleinen PiStorm und umgekehrt.
+2. Kickstart-ROM als Datei wählen. Am besten 3.2.3 für dein Modell. Das Tool prüft, ob ein IDE-Treiber drin ist, sonst findet der Amiga 600 oder 1200 seine Festplatte nicht.
+3. Wenn du den HDMI-Anschluss vom Raspberry Pi benutzt: Auflösung wählen und den Framethrower einschalten, falls einer eingebaut ist.
+4. SD-Karte einstecken, "Neu suchen", Karte anklicken und auf "SD-Karte erstellen" klicken. Auf der Karte wird alles gelöscht, auch eine Amiga-Festplatte, die vorher darauf war.
+
+Die Karte wird mit FAT32 formatiert, auch wenn sie größer als 32 GB ist. Sie passt für Raspberry Pi Zero 2 W, 3 und 4. Die Dateien für alle drei liegen auf der Karte. Für einen Pi 5 am PiStorm32-lite gibt es oben einen eigenen Eintrag. Die SD-Karte ist so eingestellt, dass der Amiga sie nicht sieht, außer du hakst im Tab Config den Zugriff auf die SD-Karte an.
+
+Die CF-Karte für den Amiga machst du im ersten Tab. Bei Prozessor "PiStorm mit Emu68" wählen, dann kommt keine 68040.library auf die Platte, denn Emu68 hat seine eigene. Der Amiga 500 hat keinen IDE-Port, dort muss die Festplatte an einer Erweiterung hängen.
+
+Framethrower: Er bringt das normale Amiga-Bild über den Raspberry Pi auf HDMI. Unter "Einstellen ..." wählst du das Gerät (Framethrower oder C790), ob es beim Einschalten startet, die Skalierung mit B- und C-Wert und die Scanlines. Nimm bei einem PAL-Amiga eine Auflösung mit 50 Hz, wenn dein Monitor das kann, sonst reißt das Bild. Hast du die Karte schon und willst nur etwas ändern: Alles steht am Ende von config.txt auf der SD-Karte und lässt sich dort mit dem Editor umstellen.
+
+Emu68 gibt es im Tool in zwei Versionen. 26.0 ist vom 27. Dezember 2026, kennt den Pi 5, den C790 und Scanlines. Auf einem Amiga 600 mit kleinem PiStorm und Pi Zero 2 W ließen sich mit 26.0 einige Libraries nicht öffnen, mit 1.0.7 lief dieselbe Einstellung. Dort also besser 1.0.7 nehmen. Hast du auf der Amiga-Festplatte schon Picasso96 mit VideoCore.card, braucht 26.0 davon mindestens Version 1.5.
+
+Die Archive wechseln ihre Namen: "Emu68-pistorm.zip" ist bei 1.0.7 für den kleinen PiStorm, bei 26.0 für den PiStorm32-lite. Trägst du bei "Adressen ..." etwas anderes ein, achte darauf.
+
+Picasso96 (nur mit Prozessor "PiStorm mit Emu68")
+
+Damit können Programme in hoher Auflösung und mit 32 Bit Farbe über den HDMI-Anschluss des Raspberry Pi laufen. Das Tool lädt Picasso96 aus dem Aminet und VideoCore.card von Emu68 und richtet beides ein. Den Haken setzt du im Tab Config. Darunter wählst du, wo die Workbench erscheint:
+
+"Amiga-Monitor" ist voreingestellt. Der Treiber ist da, die Workbench bleibt aber am normalen Anschluss vom Amiga. Umstellen kannst du das jederzeit am Amiga mit Prefs/ScreenMode.
+
+"HDMI ..." heißt: Die Workbench kommt nur noch aus dem Raspberry Pi. Am alten Amiga-Monitor siehst du sie nicht mehr. Spiele und Programme mit normaler Amiga-Grafik kommen weiter über den Amiga-Anschluss, außer du hast einen Framethrower. Wähle die Auflösung nicht größer als die HDMI-Auflösung im Tab EMU68 Turbokarte.
+
+Hast du HDMI gewählt und siehst nichts mehr: beim Einschalten beide Maustasten festhalten, im Startmenü ohne Startup-Sequence starten und eintippen: Delete SYS:Prefs/Env-Archive/Sys/screenmode.prefs. Nach dem Neustart ist die Workbench wieder am Amiga-Monitor.
+
+Welche VideoCore.card das Tool nimmt, hängt von der Emu68-Version im Tab EMU68 Turbokarte ab: 1.5 für 26.0, 1.3 für 1.0.7. Stell die Version also ein, bevor du die HDF erstellst. Picasso96 ist Shareware.
+
+SD-Karte (FAT32), nur mit Prozessor "PiStorm mit Emu68"
+
+Damit kann der Amiga auf die FAT32-Karte im Raspberry Pi zugreifen. Du kopierst Dateien am PC auf die SD-Karte und holst sie dir am Amiga ab, oder umgekehrt. Das Tool installiert dafür fat95 aus dem Aminet. Setz den Haken im Tab Config, erstelle die HDF und danach im Tab EMU68 Turbokarte auch die SD-Karte neu, sonst bleibt sie vor dem Amiga versteckt.
+
+Beim Start meldet der Amiga die Karte von selbst an, sie heißt EMU68. Klappt das nicht oder benutzt du Emu68 1.0.7: Storage/DOSDrivers öffnen und SDPI3 (Raspberry Pi 3 und Zero 2 W) oder SDPI4 (Pi 4 und CM4) doppelt anklicken.
+
+Auf der Karte liegen auch die Startdateien vom Raspberry Pi. Löschst du davon etwas, startet der Amiga nicht mehr. Lege deine Dateien am besten in einen eigenen Ordner.
+
+Eigene Dateien auf der SD-Karte
+
+Im Tab EMU68 Turbokarte kannst du einen Ordner vom PC wählen. Sein Inhalt kommt auf der SD-Karte in die Schublade FrankyByte. Am Amiga öffnest du EMU68 und dann FrankyByte. Fehlt EMU68 auf der Workbench: Storage/DOSDrivers öffnen und SDPI3 oder SDPI4 doppelt anklicken. Dateien ab 4 GB passen nicht auf FAT32, die lässt das Tool weg.
+
+WLAN, nur mit Prozessor "PiStorm mit Emu68"
+
+Der Amiga kommt damit über das WLAN vom Raspberry Pi ins Netz (Pi 3, 4, CM4 mit WLAN und Zero 2 W). Im Tab Config den Haken setzen, den TCP/IP-Stack wählen, Name und Passwort eintragen.
+
+Der Router braucht WPA2 mit AES. Der Mischbetrieb WPA/WPA2 und TKIP gehen nicht. Mit 5 GHz und Mesh gibt es öfter Probleme. Klappt es nicht, probier ein Gastnetz nur mit 2,4 GHz und WPA2.
+
+AmiTCP_NG ist frei und ohne Zeitlimit. Der Amiga verbindet sich beim Start von selbst im Hintergrund.
+Roadshow Demo: Das Tool lädt sie. Sie läuft 15 Minuten, danach musst du den Amiga neu starten. Deshalb verbindet sie sich nicht von selbst, das machst du unter Programs/WLAN mit "Verbinden".
+
+Roadshow (gekauft): Wähle den Ordner, in dem deine Roadshow-Datei (.lha) liegt. Sie bleibt gepackt. Diese Fassung verbindet sich beim Start von selbst.
+
+In Programs/WLAN liegen vier Icons: Verbinden, Trennen, Status und Einstellen. Nach dem Verbinden zeigt Status die Adresse vom Amiga.
+
+Auf der Amiga-Platte steht nicht dein Passwort, nur der daraus berechnete Schlüssel (Prefs/Env-Archive/Sys/Wireless.prefs). Auch damit kommt man in dein WLAN, gib die Karte oder die HDF also nicht einfach weiter. Am PC speichert das Tool das Passwort verschlüsselt mit deinem Windows-Konto. Auf einem anderen PC ist das Feld leer.
+
+Uhrzeit aus dem Internet
+
+Steht das WLAN, stellt "SyncTime" die Uhr, im Menü Network oder als Icon in Utilities. Sommer- und Winterzeit erkennt es selbst, eingestellt ist die deutsche Zeit. ARexx muss laufen. Hat der Amiga keine Uhr mit Batterie, klickst du es nach jedem Einschalten einmal an.
+
+Menüs der Workbench
+
+Mit ToolsDaemon (bei ClassicWB immer dabei) stehen die Einträge in dessen Menüs, ändern kannst du sie dort mit Prefs/ToolsPrefs. Ohne ToolsDaemon macht das MenuTools: Unter Hilfsmittel stehen Directory Opus und SDPI3, das meldet die SD-Karte im Raspberry Pi an (Pi 3 und Zero 2 W, dafür im Tab Config den Zugriff auf die SD-Karte anhaken). Unter Network stehen WLAN - Verbinden, WLAN - Trennen, WLAN - Status, Netzlaufwerk und SyncTime. Eigene Einträge machst du mit einem Texteditor in WBStartup/MenuTools, wie es geht steht in der Datei. Damit bei ClassicWB alles in die Leiste passt, sind dort die Menüs Software und Workbench zu "WB" zusammengelegt. Startest du MenuTools von Hand noch einmal, meldet es "Command returned 10". Das heißt nur, dass die Einträge schon da sind.
+
+Netzlaufwerk vom PC oder NAS, nur mit WLAN
+
+Im Tab Config trägst du die IP-Adresse vom PC oder NAS, den Namen der Freigabe, Nutzer und Passwort ein. Am Amiga wählst du dann im Menü Network den Punkt "Netzlaufwerk", und der Ordner erscheint als Laufwerk. Das Icon dazu liegt in Programs/WLAN. Steht das WLAN noch nicht, wird es zuerst verbunden. Trennen kannst du unter Programs/WLAN mit "Netzlaufwerk trennen".
+
+Am PC musst du den Ordner vorher freigeben: Rechtsklick, Eigenschaften, Freigabe. Die IP-Adresse zeigt ipconfig in der Eingabeaufforderung. Gib dem PC im Router am besten eine feste Adresse. Der Nutzer braucht ein Passwort, die PIN von Windows geht nicht. Meldest du dich mit einem Microsoft-Konto an, leg für den Amiga lieber einen eigenen lokalen Nutzer an. Ohne Nutzer, also als Gast, klappt es oft nicht.
+
+Klappt die Verbindung nicht, zeigt der Amiga den Grund: LOGON_FAILURE heißt Nutzer oder Passwort falsch, BAD_NETWORK_NAME heißt, die Freigabe gibt es nicht. Ändern kannst du alles am Icon Storage/DOSDrivers/SMB0 (Icons, Informationen, Zeile STARTUP).
+
+Auf der Amiga-Platte steht nur der NTLM-Hash vom Passwort. Auch damit kommt man an die Freigabe, gib die Karte oder die HDF also nicht einfach weiter. Lässt du das Passwort leer, fragt der Amiga beim Verbinden danach.
+
+WHDLoadWrapper (nur mit PiStorm, ab Werk eingeschaltet)
+
+Manche Spiele laufen auf dem PiStorm nur, wenn Emu68 anders eingestellt ist. Der WHDLoadWrapper macht das vor jedem Spiel von selbst, nach einer Liste in S/WHDLoad-Wrapper. Er braucht Emu68 ab 1.0 und erkennt die Spiele am Namen aus der Retroplay-Sammlung. Du startest sie wie immer, per Icon oder mit iGame. Anhaken kannst du ihn im Tab GAMES.
+
+Die Suche nach neuen Fassungen im Netz ist aus, sonst fragt er vor jedem Spiel danach. Ein- und ausschalten kannst du sie auf der Workbench im Menü Games oder mit den Icons in Programs/WHDLoadWrapper. Eingeschaltet braucht sie das WLAN.
+Wieder ohne ihn: in der Shell Copy C:WHDLoad.ori C:WHDLoad eingeben. Zurück geht es mit Copy C:WHDLoadWrapper C:WHDLoad.
+
+Sicherung
+
+Beim Beenden sichert das Tool Spiele.ini, Profile.ini und Downloads.ini, wenn sich etwas geändert hat. Eine Kopie liegt unter %APPDATA%\EasyAmigaHDF\Sicherung, eine im Ordner Sicherung neben der EXE. Die letzten 20 bleiben.
+Startest du eine neue Version in einem leeren Ordner, bietet sie dir die letzte Sicherung an. Sonst geht es oben über "Sicherung ...": eine Sicherung auswählen und auf "Importieren" klicken. Was du seitdem neu angelegt hast, bleibt. Mit "Aus altem Ordner ..." holst du die Daten aus dem Ordner einer älteren Version, dazu die Archive, die sie schon geladen hat.
+Downloads.ini wird gesichert, aber nicht importiert, sonst kämen alte Adressen zurück.
+
+QuitKey WHDload Games
+
+Im Tab GAMES legst du die Taste fest, mit der WHDLoad ein Spiel beendet: F8, F10, ESC, Help, * oder PrtSc. Sie steht als QuitKey in S:WHDLoad.prefs und gilt für alle Spiele. * und PrtSc sind am Amiga dieselbe Taste auf dem Ziffernblock, am Amiga 600 gibt es sie nicht. Steht im Icon von einem Spiel ein eigenes QUITKEY, gilt das.
+
+Spielstände
+
+Ist im Tab GAMES "Spielstände getrennt speichern" angehakt, legt WHDLoad sie in diese Schublade, ab Werk DH1:WHDSaves. Jedes Spiel bekommt darin eine eigene. So kannst du die Spiele austauschen und die Spielstände behalten. Gibt es nur eine Partition, wird daraus SYS:WHDSaves.
+Beides änderst du auch am Amiga: im Menü Games "WHDLoad Prefs", das Programm liegt in Prefs/WHDPrefs. Die vorige Fassung bleibt als S:WHDLoad.prefs.bak liegen.
+
+Downloads
+
+Bricht ein Download ab, macht das Tool dort weiter, wo er stehen blieb. Klappt es gar nicht, lade die Datei im Browser und leg sie unter dem angezeigten Namen in den Ordner Pakete neben der EXE.
+
+EmuControl (nur mit PiStorm)
+
+Emu68 hat keine Einstellung in MHz, bremsen kannst du es aber. Im Tab GAMES EmuControl anhaken, dann stehen am Amiga im Menü Tools diese Punkte (ohne ToolsDaemon unter Hilfsmittel, bei ClassicWB unter RUN):
+EmuControl: Fenster mit allen Reglern, dazu Temperatur und Tempo vom Raspberry Pi.
+Tempo normal: alles auf Standard, volle Geschwindigkeit.
+Tempo gebremst: Emu68 prüft den Code vor jedem Ausführen neu, Warteschleifen laufen langsamer.
+Tempo langsam: so weit gebremst, wie es geht. Damit wird aus dem PiStorm kein Amiga mit 7 MHz.
+Wie schnell die Stufen bei dir sind, zeigt SysInfo. Nach dem Ausschalten gilt wieder normal. Starte die Punkte nur, wenn der Amiga mit Emu68 läuft, sonst stürzt er ab. Startest du WHDLoad-Spiele mit dem WHDLoadWrapper, stellt er Emu68 selbst ein, wähl dann danach wieder Tempo normal.
+
+AGA-STORM (zurzeit abgeschaltet)
+
+AGA-STORM von Astair86 lässt sich im Tool nicht mehr anhaken. Sein Installer tauscht Emu68 auf der SD-Karte gegen einen eigenen Kern, der auf Emu68 1.1 aufbaut. Am Amiga 600 mit PiStorm600 und Pi Zero 2 W ließen sich danach Bibliotheken nicht mehr öffnen. Mit Emu68 1.0.7 läuft derselbe Amiga.
+
+Hast du es schon installiert: SD-Karte in den PC, config.txt löschen und config.txt.pre-aga in config.txt umbenennen. Dann startet der Amiga wieder mit dem alten Emu68. Danach die HDF neu erstellen und auf die Karte schreiben, oder am Amiga in der Schublade AGA-Storm auf Uninstall klicken.
+
+ARexx startet nicht
+
+Kommt beim Start "ARexx startet nicht", macht der Amiga nach ein paar Sekunden ohne ARexx weiter. Darunter steht der Grund. Er steht danach auch in T:RexxMast.txt.
 
 Kickstart
 
-Am besten läuft die Installation mit Kickstart 3.2.3. Mit 3.1 und 3.2 geht es auch, wenn die Modul-Disketten im ADF-Ordner liegen. Der Amiga lädt dann beim ersten Start die neuen Teile nach und startet einmal neu. Bei den Modul-Disketten kennt das Tool die für Amiga 500, 600 und 1200. In anderen Modellen sollte ein Kickstart 3.2.3 stecken. Mit Kickstart 1.3 geht es nicht.
+Am besten läuft die Installation mit Kickstart 3.2.3. Mit 3.1 und 3.2 braucht der Amiga noch die Modul-Diskette zu seinem Modell, also ModulesA500_3.2.3, ModulesA600_3.2.3 oder ModulesA1200_3.2.3. Ob sie da ist, steht oben rechts. Der Amiga lädt dann beim ersten Start die neuen Teile nach und startet einmal neu. In anderen Modellen sollte ein Kickstart 3.2.3 stecken. Mit Kickstart 1.3 geht es nicht.
 
 Was installiert wird
 
@@ -39,7 +195,7 @@ Haken setzen, den Rest macht das Tool: Es lädt die Archive beim Erstellen aus d
 
 Profile
 
-Oben einen Namen eintippen und auf "Speichern" klicken. Das Profil merkt sich alle Ordner, die Größen und die Haken. Zum Laden einfach auswählen. Auch die gewählte Workbench steht im Profil. Die Profile stehen in der Datei Profile.ini neben der EXE. Du kannst sie auch mit dem Editor ändern oder auf einen anderen PC mitnehmen.
+Oben einen Namen eintippen und auf "Speichern" klicken. Das Profil merkt sich alle Ordner, die Größen und die Haken. Zum Laden einfach auswählen. Auch Modell, Prozessor, Kickstart und Workbench stehen im Profil. Die Profile stehen in der Datei Profile.ini neben der EXE. Du kannst sie auch mit dem Editor ändern oder auf einen anderen PC mitnehmen.
 
 Adressen
 
@@ -57,18 +213,22 @@ LITE braucht einen 68020 und zeigt 16 Farben. 68K läuft auch mit dem 68000 und 
 
 Manche Programme sind dann grau und lassen sich nicht anhaken. "dabei" heißt, ClassicWB bringt sie schon mit: Directory Opus, LhA, SysInfo, ToolsDaemon und bei LITE auch MUI. "geht nicht" heißt, sie passen nicht dazu: GoVD verträgt sich nicht mit der Startleiste, iGame braucht einen 68020 und fehlt deshalb bei 68K. Schaltest du zurück auf die normale Workbench, sind deine Haken wieder da.
 
-iGame steht bei LITE oben im Menü "RUN". ToolsDaemon wird auf Version 2.2 gebracht und MagicMenu liegt in Storage/WBStartup, weil sich unter AmigaOS 3.2 sonst nichts aus dem Menü starten lässt.
+iGame steht bei LITE im Menü "Games". ToolsDaemon wird auf Version 2.2 gebracht und MagicMenu liegt in Storage/WBStartup, weil sich unter AmigaOS 3.2 sonst nichts aus dem Menü starten lässt.
 
 Directory Opus
 
-Kommt nach Tools, mit deutschen Texten. Das Tool nimmt Version 4.17pre21. Ist die nicht erreichbar, nimmt es 4.16. Braucht einen 68020, mit dem Amiga-500-Kern (68000) startet er nicht.
+Kommt nach Tools, mit deutschen Texten. Das Tool nimmt Version 4.17pre21. Ist die nicht erreichbar, nimmt es 4.16. Braucht einen 68020, mit einem 68000 startet er nicht.
 
 Die übrigen Programme
 
-iGame: startet WHDLoad-Spiele aus einer Liste. Die Spiele liegen ausgepackt auf Work, zum Beispiel in Work:Spiele. Beim ersten Mal in iGame die rechte Amiga-Taste und R drücken, dann liest es Work ein. Im deutschen Menü "Sammlungen" heißt der Punkt "Spiel". Braucht einen 68020.
+iGame: startet WHDLoad-Spiele aus einer Liste. Wähl im Tab GAMES den Ordner mit deinen Spielen. Alles daraus kommt nach Work:Games (bei nur einer Partition nach FrankyByte/Games) und steht gleich in der Liste. Archive (LHA, LZX, ZIP) entpackt das Tool dabei, fertige Spieleordner kopiert es, Unterordner bleiben. Kaputte Archive überspringt es und nennt sie im Protokoll. Beim Erstellen braucht es neben der HDF kurz zusätzlich so viel Platz, wie die Spiele entpackt groß sind.
+Titel, Genre, Jahr, Spielerzahl und Chipsatz holt das Tool aus der WHDLoad-Database von MrV2K (github.com/MrV2K/WHDLoad-Database) und legt sie als igame.data in die Spieleordner. Eine vorhandene igame.data bleibt. Abschalten kannst du das im Tab GAMES. Dort siehst du in der Liste schon vor dem Erstellen, welche Spiele erkannt sind. Rot heißt nicht erkannt oder kaputt, Orange heißt über einen ähnlichen Namen gefunden, zum Beispiel Fire&Ice als FireAndIce. Mit "ähnliche Namen" zeigt die Liste nur diese. Stimmt eines, markier es und klick auf "Stimmt so", dann ist es geprüft und verschwindet aus dieser Ansicht. Mit einem Doppelklick suchst du das Spiel in der Datenbank oder trägst Titel, Genre, Jahr, Spieler und Chipsatz selbst ein. Das steht danach in Spiele.ini neben dem Programm und gilt auch, wenn der Spieleordner umzieht. Ein Klick auf eine Spalte sortiert.
+Kommen am Amiga später Spiele dazu: in iGame die rechte Amiga-Taste und R drücken, dann liest es Work ein. Im deutschen Menü "Sammlungen" heißt der Punkt "Spiel". Braucht einen 68020.
 MUI 3.8: Oberfläche, die viele Programme brauchen. Es ist die freie Version, einige Einstellungen lassen sich nicht speichern.
 SysInfo: zeigt Prozessor, Speicher und Tempo.
-ToolsDaemon: zwei neue Menüs in der Workbench, "Starten" und "Einstellungen". Ändern kannst du sie mit Prefs/ToolsPrefs.
+ToolsDaemon: eigene Menüs in der Workbench: Tools, Network, Games und Prefs. Es steht nur drin, was du installiert hast. Sie funktionieren auch, wenn ARexx nicht läuft, nur SyncTime und die Onlinesuche brauchen es. Ändern kannst du sie mit Prefs/ToolsPrefs.
+IBrowse: Browser fürs Internet, auch für https-Seiten. Braucht einen 68020 und ein Netzwerk, mit PiStorm also WLAN aus dem Tab Config. MUI, NList, AmiSSL 6 und OpenURL installiert das Tool mit. Hast du IBrowse gekauft, wähl unter "IBrowse-Key" deine Datei IBrowse3Key aus, sie kommt neben das Programm. Ohne Key läuft IBrowse als Demo. Am Amiga steht er im Menü Network.
+NoClick: Das Diskettenlaufwerk klickt nicht mehr, wenn keine Diskette drin ist. Startet bei jedem Einschalten mit. Nur für echte Amigas. Klickt das Laufwerk danach immer noch, erstell die HDF ohne NoClick, sonst kann die Mechanik Schaden nehmen.
 CopyIcon 44: Befehl für die Shell, kopiert das Bild eines Icons auf andere.
 GoVD: vier virtuelle Workbench-Oberflächen zum Umschalten, unten in der Mitte. Einstellungen in Prefs/GoVD-conf.
 
@@ -94,4 +254,9 @@ Hst.Amiga und Hst.Core, Copyright (c) Henrik Nørfjand Stengaard, MIT-Lizenz
 pfs3aio 19.2, Copyright (c) Michiel Pelt, bearbeitet von Toni Wilen
 Reihenfolge und Prüfsummen der Disketten: Amiga Imager (Thomas Luebker, Apache 2.0) und Emu68 Hatcher (rootrootde, MIT)
 ClassicWB von Bloodwych, Pakete von Henrik Nørfjand Stengaard (werden geladen, sind nicht enthalten)
+Emu68 und VideoCore.card von Michal Schulz (werden geladen, sind nicht enthalten)
+Picasso96 von Alexander Kneer und Tobias Abt, fat95 von Torsten Jager (werden geladen, sind nicht enthalten)
+AGA-STORM von Astair86 (GPL 2, lädst du selbst)
+WLAN-Treiber von Michal Schulz, WirelessManager von Neil Cafferkey, WaitUntilConnected von Philippe Carpentier, AmiTCP_NG von Andy Taylor (GPL 2), Roadshow von Olaf Barthel (werden geladen, sind nicht enthalten)
+CPU-Bibliotheken von Thomas Richter (werden geladen, sind nicht enthalten)
 Die Lizenztexte liegen in der Datei LIZENZEN.txt.

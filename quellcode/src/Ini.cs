@@ -107,7 +107,7 @@ namespace EasyAmigaHdf
             return Path.Combine(d, name);
         }
 
-        static bool CanWrite(string dir)
+        internal static bool CanWrite(string dir)
         {
             try { var t = Path.Combine(dir, "~ethdf.tmp"); File.WriteAllText(t, ""); File.Delete(t); return true; }
             catch (IOException) { return false; }

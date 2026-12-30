@@ -97,6 +97,7 @@ namespace EasyAmigaHdf
             var r = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
             if (version == null) return r;
             foreach (var k in new[] { "opus", "lha", "sysinfo", "toolsdaemon" }) r[k] = true;
+            r["noclick"] = false;                     // nur für die originale Workbench, ClassicWB hat ToggleClick
             r["govd"] = false;                        // liegt über der Leiste von ClassicWB
             if (version == "68K") r["igame"] = false; // braucht einen 68020
             else r["mui"] = true;
@@ -170,12 +171,12 @@ namespace EasyAmigaHdf
             AddonContext.Startup(sys, "ClassicWB", "If Exists S:WorkbenchPatches-Startup\n  Execute S:WorkbenchPatches-Startup\nEndIf\n");
         }
 
-        /// <summary>iGame ins Menü von ClassicWB eintragen.</summary>
-        public static void AddMenu(Node sys, string title, string path)
+        /// <summary>Mit Network und Games ist die Menüleiste bei 640 Punkten voll. Software und Workbench werden deshalb ein Menü, sonst kommt man an die hinteren nicht heran.</summary>
+        public static void Tighten(Node sys)
         {
             var m = sys.Find("S/ToolsDaemon.menu"); if (m == null) return;
-            var t = Latin.GetString(m.Data); var i = t.IndexOf("TITLE Software", StringComparison.Ordinal);
-            if (i > 0) sys.Find("S").PutText("ToolsDaemon.menu", t.Insert(i, "\tITEMBAR\n\tITEM " + title + "\n\t(WB) SYS:" + path + "\n"));
+            var t = Latin.GetString(m.Data); if (!t.Contains("TITLE Software\n") || !t.Contains("TITLE Workbench\n")) return;
+            sys.Find("S").PutText("ToolsDaemon.menu", t.Replace("TITLE RUN ->\n", "TITLE RUN\n").Replace("TITLE Software\n", "TITLE WB\n").Replace("TITLE Workbench\n", "\tITEMBAR\n"));
         }
 
         static string Before(string t, string word, string ins)
