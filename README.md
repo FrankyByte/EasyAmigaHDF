@@ -1,12 +1,12 @@
 # EasyAmigaHDF by FrankyByte
 
-Version 26/12/b2 · Windows-Programm für original Amigas, PiStorm und den NanoMig auf dem Tang Nano 20K · [Download im Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
+Version 26/12/b3 · Windows-Programm für original Amigas, PiStorm und den NanoMig auf dem Tang Nano 20K · [Download im Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
 
 *[English version](README_EN.md)*
 
 EasyAmigaHDF erstellt eine fertige Amiga-Festplatte als HDF-Datei. Du gibst deine ADFs von AmigaOS 3.2 und 3.2.3 an, hakst die Programme an und klickst auf "HDF erstellen". Danach bootet der Amiga direkt davon, auf Deutsch und mit deutscher Tastatur.
 
-Das Tool schreibt die Festplatte auch gleich auf die CF-Karte und macht für einen PiStorm die SD-Karte mit Emu68. Deine WHDLoad-Spiele kommen mit und stehen beim ersten Start schon in iGame. Hat der Amiga einen PiStorm, richtet das Tool WLAN, ein Netzlaufwerk zum PC und den Browser IBrowse mit ein.
+Das Tool schreibt die Festplatte auch gleich auf die CF-Karte und macht für einen PiStorm die SD-Karte mit Emu68. Deine WHDLoad-Spiele und Demos kommen mit und stehen beim ersten Start schon in iGame, bei ClassicWB auch in AGLaunch. Hat der Amiga einen PiStorm, richtet das Tool WLAN, ein Netzlaufwerk zum PC und den Browser IBrowse mit ein.
 
 ![Das Fenster von EasyAmigaHDF](bilder/ethdf_01_fenster.png)
 
@@ -14,11 +14,20 @@ Das Tool schreibt die Festplatte auch gleich auf die CF-Karte und macht für ein
 
 > Bei mir läuft das auf einem Amiga 600 mit PiStorm600, Pi Zero 2 W und CF-Karte und auf dem Tang Nano 20K mit NanoMig. Andere Amigas habe ich vor allem im Emulator getestet. Benutzung auf eigene Gefahr. Fällt dir etwas auf, schreib es mir auf meinem Kanal FrankyByte in die Kommentare oder hier als Issue.
 
-**Inhalt:** [Was ist neu](#was-ist-neu) · [Voraussetzungen](#was-du-brauchst) · [Windows warnt beim Start](#windows-warnt-beim-ersten-start) · [Anleitung](#so-gehts) · [Karte schreiben](#auf-karte-schreiben) · [NanoMig](#auf-dem-nanomig) · [PiStorm](#pistorm-die-sd-karte-mit-emu68) · [WLAN und Netzlaufwerk](#wlan-und-netzlaufwerk) · [Spiele](#spiele) · [Programme](#die-programme) · [ClassicWB](#classicwb) · [Sicherung und Profile](#sicherung-und-profile) · [Probleme](#wenn-etwas-nicht-klappt)
+**Inhalt:** [Was ist neu](#was-ist-neu) · [Voraussetzungen](#was-du-brauchst) · [Windows warnt beim Start](#windows-warnt-beim-ersten-start) · [Anleitung](#so-gehts) · [Karte schreiben](#auf-karte-schreiben) · [NanoMig](#auf-dem-nanomig) · [PiStorm](#pistorm-die-sd-karte-mit-emu68) · [WLAN und Netzlaufwerk](#wlan-und-netzlaufwerk) · [Spiele](#spiele) · [Demos](#demos) · [Favoriten](#favoriten) · [AGLaunch](#aglaunch) · [Programme](#die-programme) · [ClassicWB](#classicwb) · [Sicherung und Profile](#sicherung-und-profile) · [Probleme](#wenn-etwas-nicht-klappt)
 
 ## Was ist neu
 
-Seit 1.5 BETA ist viel dazugekommen. Die Versionen heißen jetzt nach Jahr und Monat.
+Neu in 26/12/b3:
+
+- AGLaunch zeigt deine eigenen Spiele. Das Programm ist bei ClassicWB dabei, seine Liste war aber fest eingebaut. Jetzt schreibt das Tool sie passend zu deiner Sammlung. Damit hat auch ClassicWB 68K eine Spieleliste, dort läuft iGame nicht.
+- Ordner für Demos. Sie landen in `Work:Demos` und haben in AGLaunch eine eigene Seite. Demos ohne WHDLoad gehen auch.
+- Favoriten: am PC mit einem Stern markieren, am Amiga in iGame und AGLaunch wiederfinden.
+
+<details>
+<summary>Neu in 26/12/b2</summary>
+
+Seit dieser Version heißen die Ausgaben nach Jahr und Monat.
 
 - Auswahl für Amiga 500, 600, 1200 und NanoMig, mit Prozessor und Kickstart. Was auf dem Gerät nicht geht, ist gesperrt.
 - "Auf Karte schreiben" schreibt die HDF direkt auf die CF- oder SD-Karte und vergleicht sie danach.
@@ -31,6 +40,8 @@ Seit 1.5 BETA ist viel dazugekommen. Die Versionen heißen jetzt nach Jahr und M
 - Zu jedem Programm steht im Fenster, wofür es gut ist.
 - Sicherung deiner Profile und Spiele-Zuordnungen beim Beenden.
 - Abgebrochene Downloads machen dort weiter, wo sie stehen geblieben sind.
+
+</details>
 
 <details>
 <summary>Neu in 1.5</summary>
@@ -101,14 +112,14 @@ Lade das Tool nur hier aus dem [Release](https://github.com/FrankyByte/EasyAmiga
 
 ## So geht's
 
-1. Im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAmigaHDF_26-12-b2.zip` herunterladen und in einen eigenen Ordner entpacken. Das Tool legt dort seine Dateien an.
+1. Im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAmigaHDF_26-12-b3.zip` herunterladen und in einen eigenen Ordner entpacken. Das Tool legt dort seine Dateien an.
 2. `EasyAmigaHDF.exe` starten und die Windows-Meldungen [wie oben](#windows-warnt-beim-ersten-start) bestätigen.
 3. Oben Modell, Prozessor und Kickstart einstellen. Steckt eine Turbokarte im Amiga, zählt der Prozessor auf der Turbokarte. Für einen PiStorm nimmst du "PiStorm mit Emu68".
 4. Bei "ADF-Disketten" den Ordner mit deinen Disketten wählen. Unterordner werden mit durchsucht, die Dateinamen sind egal. Fehlt eine Diskette, steht es rot darunter, und "Liste ..." zeigt alle im Einzelnen.
 5. Rechts die Programme anhaken. Fährst du mit der Maus über ein Programm, steht unter "Wofür ist das?" eine kurze Erklärung. Für WHDLoad den Ordner mit deinen Kickstarts wählen.
 6. Größe wählen. "4 GB" macht eine HDF, die auf eine Karte mit 4 GB passt. DH0 bekommt die Workbench, der Rest wird DH1 mit dem Namen Work.
 7. Mit PiStorm: im Tab "Config" WLAN und Netzlaufwerk eintragen.
-8. Mit Spielen: im Tab "GAMES" den Spieleordner wählen.
+8. Mit Spielen oder Demos: im Tab "GAMES" die Ordner wählen und deine Favoriten markieren.
 9. Speicherort wählen und auf "HDF erstellen" klicken. Beim ersten Mal dauert es länger, weil das Tool die Programme lädt.
 10. Die HDF auf die Karte [schreiben](#auf-karte-schreiben) oder beim NanoMig als Datei [kopieren](#auf-dem-nanomig).
 
@@ -223,7 +234,7 @@ IBrowse hakst du im ersten Tab an. MUI, AmiSSL 6 für https-Seiten und OpenURL k
 
 ![Tab GAMES](bilder/ethdf_11_games.png)
 
-*Die Spiele auf den Bildern sind leere Testordner. Spiele sind beim Tool nicht dabei.*
+*Die Spiele und Demos auf den Bildern sind leere Testordner. Sie sind beim Tool nicht dabei.*
 
 Wähl den Ordner mit deinen WHDLoad-Spielen. Archive (LHA, LZX, ZIP) entpackt das Tool, fertige Spieleordner kopiert es. Alles kommt nach `Work:Games`.
 
@@ -234,6 +245,65 @@ Titel, Genre, Jahr und Spielerzahl holt das Tool aus der [WHDLoad-Database von M
 *In iGame steht die Liste beim ersten Start fertig da.*
 
 Kommen am Amiga später Spiele dazu, drückst du in iGame die rechte Amiga-Taste und R.
+
+### Demos
+
+Für Demos gibt es im Tab "GAMES" einen zweiten Ordner. Der Inhalt kommt nach `Work:Demos`. Bei nur einer Partition liegen beide Schubladen in `FrankyByte` auf der Workbench-Partition.
+
+Es gehen zwei Arten:
+
+- Demos für WHDLoad. Titel und Jahr holt das Tool aus derselben Datenbank wie bei den Spielen.
+- Demos, die einfach als Programm starten. In der Liste steht dann "startet ohne WHDLoad". Liegen in einer Schublade mehrere Programme, nimmt das Tool die mit einem Icon. Hat keines ein Icon, nimmt es das Programm, das wie die Schublade heißt.
+
+Disketten-Images (ADF, DMS) kopiert das Tool mit, starten kann es sie nicht.
+
+In iGame findest du die Demos unter dem Genre "Demo", in AGLaunch auf einer eigenen Seite.
+
+### Favoriten
+
+![Favoriten im Tab GAMES](bilder/ethdf_20_games_favoriten.png)
+
+*Mit dem Haken bei "Favoriten" zeigt die Liste nur diese.*
+
+1. Im Tab "GAMES" ein Spiel oder eine Demo in der Liste anklicken. Mehrere markierst du mit Strg oder der Umschalttaste.
+2. Auf "Favorit" klicken oder die Leertaste drücken. Vorn erscheint ein Stern. Noch einmal, und er ist wieder weg.
+3. HDF erstellen. Die Favoriten sind dann am Amiga eingetragen.
+
+Das Tool merkt sich die Favoriten in `Spiele.ini` neben der EXE. Sie kommen auch in die Sicherung.
+
+![Favoriten in iGame](bilder/ethdf_18_igame_favoriten.png)
+
+*In iGame links oben auf das kleine Symbol klicken, bis dort "Favoriten" steht.*
+
+### AGLaunch
+
+AGLaunch gehört zu [ClassicWB](#classicwb) und kommt von Zetr0. Es ist eine Seite mit Knöpfen, ein Klick startet das Spiel. Du findest es im Menü "Games" und unter "RUN".
+
+![Menü Games in ClassicWB](bilder/ethdf_19_menu_games.png)
+
+*Bei ClassicWB LITE hast du die Wahl zwischen iGame und AGLaunch. Bei 68K steht hier nur AGLaunch.*
+
+![Die erste Seite von AGLaunch](bilder/ethdf_15_aglaunch.png)
+
+*Die erste Seite. Deine Favoriten stehen gleich unten und starten mit einem Klick.*
+
+Die mitgelieferte Liste passt nur zu einer bestimmten Sammlung mit festen Ordnernamen. Hast du im Tab "GAMES" einen Ordner gewählt, schreibt das Tool sie neu. Es stehen dann nur deine Spiele darin, mit Titel, Genre und Jahr. Buchstaben ohne Spiele haben keinen Knopf.
+
+![Eine Seite mit Spielen](bilder/ethdf_16_aglaunch_buchstabe.png)
+
+*Die Spiele mit A. "Inhalt" bringt dich zurück zur ersten Seite.*
+
+![Die Seite mit den Demos](bilder/ethdf_17_aglaunch_demos.png)
+
+*Die Demos haben eine eigene Seite.*
+
+Hat ein Spiel ein Icon, startet AGLaunch es darüber. So gelten die Einstellungen aus dem Icon. Ohne Icon startet es WHDLoad direkt.
+
+AGLaunch sucht nicht selbst nach neuen Spielen. Kommen welche dazu, erstellst du die HDF neu.
+
+Für alle, die in der Shell arbeiten: `A-Games:` zeigt auf `Work:Games` und `A-Demos:` auf `Work:Demos`. Die Schubladen `SYS:Games` und `SYS:Demos` von ClassicWB hängen dahinter, die Beispiele darin gehen weiter.
+
+> AGLaunch, Demos und Favoriten habe ich im Emulator getestet, mit ClassicWB LITE und 68K. Auf dem echten Amiga steht der Test noch aus.
 
 ### Kickstarts für WHDLoad
 
@@ -267,13 +337,14 @@ Bei "Workbench" kannst du auch [ClassicWB](https://classicwb.abime.net) wählen.
 
 ![ClassicWB LITE mit dem Menü Network](bilder/ethdf_08_classicwb.png)
 
-*ClassicWB LITE mit dem Menü "Network". iGame steht im Menü "Games".*
+*ClassicWB LITE mit dem Menü "Network". iGame und AGLaunch stehen im Menü "Games".*
 
 | | ClassicWB LITE | ClassicWB 68K |
 |---|---|---|
 | Prozessor | 68020 | auch 68000 |
 | Farben | 16 | 8 |
-| schon dabei | Directory Opus, LhA, SysInfo, ToolsDaemon, MUI | Directory Opus, LhA, SysInfo, ToolsDaemon |
+| schon dabei | AGLaunch, Directory Opus, LhA, SysInfo, ToolsDaemon, MUI | AGLaunch, Directory Opus, LhA, SysInfo, ToolsDaemon |
+| Spieleliste | iGame oder AGLaunch | AGLaunch |
 | geht nicht | GoVD, NoClick | GoVD, NoClick, iGame |
 | wählbar | WHDLoad, CopyIcon, iGame, IBrowse | WHDLoad, CopyIcon, MUI, IBrowse |
 
@@ -331,9 +402,9 @@ In den Tools-Ordner legst du eigene Programme, die nicht in der Liste stehen, al
 
 Tipp oben bei "Profil" einen Namen ein und klick auf "Speichern". Das Profil merkt sich Gerät, Ordner, Größen und Haken. Zum Laden wählst du es in der Liste aus. Die Profile stehen in `Profile.ini` neben der EXE.
 
-Beim Beenden sichert das Tool deine Profile und Spiele-Zuordnungen, wenn sich etwas geändert hat. Eine Kopie liegt unter `%APPDATA%\EasyAmigaHDF\Sicherung`, eine im Ordner `Sicherung` neben der EXE.
+Beim Beenden sichert das Tool deine Profile, Spiele-Zuordnungen und Favoriten, wenn sich etwas geändert hat. Eine Kopie liegt unter `%APPDATA%\EasyAmigaHDF\Sicherung`, eine im Ordner `Sicherung` neben der EXE.
 
-Für ein Update entpackst du die neue Version in einen neuen Ordner. Beim ersten Start bietet sie dir die letzte Sicherung an. Kommst du von einer Version vor dieser, klickst du auf "Sicherung ...", dann auf "Aus altem Ordner ..." und wählst den Ordner mit der alten EXE. Das holt auch die schon geladenen Archive.
+Für ein Update entpackst du die neue Version in einen neuen Ordner. Beim ersten Start bietet sie dir die letzte Sicherung an. Kommst du von 1.5 oder älter, klickst du auf "Sicherung ...", dann auf "Aus altem Ordner ..." und wählst den Ordner mit der alten EXE. Das holt auch die schon geladenen Archive.
 
 ### Download-Adressen ändern
 
@@ -361,6 +432,8 @@ Die Bildschirmfotos vom Amiga sind aus einem Emulator, die drei Fotos von meinem
 - WLAN verbindet sich nicht: Name und Passwort prüfen, dann den Router (WPA2 mit AES, 2,4 GHz).
 - Netzlaufwerk meldet LOGON_FAILURE: Nutzer oder Passwort stimmt nicht. BAD_NETWORK_NAME heißt, die Freigabe gibt es nicht.
 - WHDLoad findet ein Kickstart nicht: Im Tool prüfen, ob es bei "Kickstarts" unter "Gefunden" steht.
+- Ein Spiel steht nicht in AGLaunch: Die Liste entsteht beim Erstellen der HDF. Nach neuen Spielen die HDF neu erstellen.
+- Eine Demo fehlt in der Liste: In ihrer Schublade liegen mehrere Programme und keines hat ein Icon. Benenn die Schublade wie das Programm, das starten soll.
 - ClassicWB meldet "Datenträger RAM Disk ist voll": Der Amiga hat zu wenig Speicher. Die normale Workbench nehmen oder Speicher nachrüsten.
 
 Über 8 GB habe ich noch nicht auf echter Hardware getestet. Im Emulator lief auch eine HDF mit 30 GB.
@@ -373,6 +446,6 @@ Der Quellcode liegt im Ordner [quellcode](quellcode) und steht unter der [MIT-Li
 
 ## Danke
 
-An Henrik Nørfjand Stengaard für die Hst-Bibliotheken, ohne die es das Tool nicht gäbe. An Michiel Pelt und Toni Wilen für PFS3, an Till Harbaum für den NanoMig, an Bloodwych für ClassicWB, an Michal Schulz für Emu68 und an die Autoren der Amiga-Programme. Die Idee kam vom Amiga Imager für den Mac von Thomas Luebker. Von dort und vom Emu68 Hatcher von rootrootde stammen auch die Prüfsummen, die Reihenfolge der Disketten und ein Teil der Paketliste. Programmiert mit Hilfe außerirdischer Intelligenz.
+An Henrik Nørfjand Stengaard für die Hst-Bibliotheken, ohne die es das Tool nicht gäbe. An Michiel Pelt und Toni Wilen für PFS3, an Till Harbaum für den NanoMig, an Bloodwych für ClassicWB, an Zetr0 für AGLaunch, an MrV2K für die WHDLoad-Database, an Michal Schulz für Emu68 und an die Autoren der Amiga-Programme. Die Idee kam vom Amiga Imager für den Mac von Thomas Luebker. Von dort und vom Emu68 Hatcher von rootrootde stammen auch die Prüfsummen, die Reihenfolge der Disketten und ein Teil der Paketliste. Programmiert mit Hilfe außerirdischer Intelligenz.
 
 AmigaOS ist Software von Hyperion Entertainment. Dieses Projekt hat mit Hyperion nichts zu tun.
