@@ -11,8 +11,9 @@ namespace EasyAmigaHdf
     public class SpieleEigene
     {
         readonly Dictionary<string, SpieleDb.Game> all = new Dictionary<string, SpieleDb.Game>(StringComparer.OrdinalIgnoreCase);
+        readonly HashSet<string> favs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public static string FilePath { get { return Ini.Locate("Spiele.ini"); } }
-        public const string Head = "EasyAmigaHDF by FrankyByte: Spiele, die du im Tab GAMES selbst zugeordnet hast.\nIn eckigen Klammern steht der Name vom Archiv oder vom Spieleordner.";
+        public const string Head = "EasyAmigaHDF by FrankyByte: Spiele, die du im Tab GAMES selbst zugeordnet oder als Favorit markiert hast.\nIn eckigen Klammern steht der Name vom Archiv oder vom Spieleordner.";
 
         public static SpieleEigene Load()
         {
@@ -20,7 +21,7 @@ namespace EasyAmigaHdf
             foreach (var s in Ini.Read(FilePath).Sections)
             {
                 Func<string, string> v = k => s.Value.Where(q => q.Key.Equals(k, StringComparison.OrdinalIgnoreCase)).Select(q => q.Value).LastOrDefault() ?? ""; int y, p;
-                int.TryParse(v("jahr"), out y); int.TryParse(v("spieler"), out p); if (v("titel") == "") continue;
+                int.TryParse(v("jahr"), out y); int.TryParse(v("spieler"), out p); if (v("favorit") == "ja") r.favs.Add(s.Key); if (v("titel") == "") continue;
                 r.all[s.Key] = new SpieleDb.Game { Title = v("titel"), Genre = v("genre"), Chipset = v("chipsatz"), Year = y, Players = p, By = v("von"), Lemon = v("lemon"), Hol = v("hol"), Pouet = v("pouet") };
             }
             return r;
@@ -28,16 +29,24 @@ namespace EasyAmigaHdf
 
         public SpieleDb.Game Find(string key) { SpieleDb.Game g; return key != null && all.TryGetValue(key, out g) ? g : null; }
 
+        public bool Fav(string key) { return key != null && favs.Contains(key); }
+        public void Fav(IEnumerable<string> keys, bool on) { foreach (var k in keys) if (on) favs.Add(k); else favs.Remove(k); Save(); }
+
         public void Set(string key, SpieleDb.Game g) { Set(new[] { new KeyValuePair<string, SpieleDb.Game>(key, g) }); }
         public void Set(IEnumerable<KeyValuePair<string, SpieleDb.Game>> news)
         {
             foreach (var n in news) if (n.Value == null) all.Remove(n.Key); else all[n.Key] = n.Value;
+            Save();
+        }
+
+        void Save()
+        {
             var i = new Ini(); Action<List<KeyValuePair<string, string>>, string, string> add = (l, k, v) => { if (!string.IsNullOrEmpty(v) && v != "0") l.Add(new KeyValuePair<string, string>(k, v)); };
-            foreach (var e in all.OrderBy(q => q.Key, StringComparer.OrdinalIgnoreCase))
+            foreach (var key in all.Keys.Union(favs, StringComparer.OrdinalIgnoreCase).OrderBy(q => q, StringComparer.OrdinalIgnoreCase))
             {
-                var l = new List<KeyValuePair<string, string>>(); var x = e.Value;
-                add(l, "titel", x.Title); add(l, "genre", x.Genre); add(l, "jahr", x.Year.ToString()); add(l, "spieler", x.Players.ToString()); add(l, "chipsatz", x.Chipset); add(l, "von", x.By); add(l, "lemon", x.Lemon); add(l, "hol", x.Hol); add(l, "pouet", x.Pouet);
-                i.Set(e.Key, l);
+                var l = new List<KeyValuePair<string, string>>(); SpieleDb.Game x; if (favs.Contains(key)) add(l, "favorit", "ja");
+                if (all.TryGetValue(key, out x)) { add(l, "titel", x.Title); add(l, "genre", x.Genre); add(l, "jahr", x.Year.ToString()); add(l, "spieler", x.Players.ToString()); add(l, "chipsatz", x.Chipset); add(l, "von", x.By); add(l, "lemon", x.Lemon); add(l, "hol", x.Hol); add(l, "pouet", x.Pouet); }
+                i.Set(key, l);
             }
             i.Write(FilePath, Head);
         }

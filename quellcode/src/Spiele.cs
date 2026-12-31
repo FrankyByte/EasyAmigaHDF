@@ -23,7 +23,10 @@ namespace EasyAmigaHdf
         public int Unpacked, Bad, Skipped, Clipped;
         FileStream blob; string blobPath; long bytes, limit;
 
-        class Entry { public string Title, Genre = "Unknown", Path, Chipset = ""; public int Year, Players, Instance; }
+        readonly Dictionary<Node, string> owner = new Dictionary<Node, string>();   // wie from, auch bei mehreren Schubladen im Archiv. Nur für die Favoriten
+        List<Entry> found = new List<Entry>();
+
+        class Entry { public string Title, Genre = "Unknown", Path, File, Chipset = ""; public int Year, Players, Instance; public bool Fav, Demo; public Node Dir; }
 
         /// <summary>Kurzer Blick in den Ordner, für die Anzeige im Fenster.</summary>
         public static string Info(string folder)
@@ -42,7 +45,8 @@ namespace EasyAmigaHdf
             foreach (var x in l.OfType<DirectoryInfo>().Where(q => (q.Attributes & (FileAttributes.System | FileAttributes.ReparsePoint)) == 0)) Look(x, depth + 1, ref arch, ref games, ref budget);
         }
 
-        static bool IsSlave(FileSystemInfo f) { return f is FileInfo && f.Name.IndexOf(".slave", StringComparison.OrdinalIgnoreCase) >= 0; }
+        static bool IsSlave(FileSystemInfo f) { return f is FileInfo && IsSlave(f.Name); }
+        static bool IsSlave(string s) { return s.IndexOf(".slave", StringComparison.OrdinalIgnoreCase) >= 0; }
 
         /// <summary>Liest den Ordner nach to. Entpacktes landet hintereinander in tmp, damit auch große Sammlungen nicht in den Speicher müssen.</summary>
         public async Task Read(string folder, Node to, string tmp, long maxBytes)
@@ -93,12 +97,12 @@ namespace EasyAmigaHdf
             name = new string(name.Select(c => c < 32 || c > 255 || c == ':' ? '_' : c).ToArray()); if (name.Length > 90) name = name.Substring(0, 90);
             var dirs = a.Children.Values.Where(x => x.IsDir).ToList();
             var loose = a.Children.Values.Any(x => !x.IsDir && !(x.Name.EndsWith(".info", StringComparison.OrdinalIgnoreCase) && a.Find(x.Name.Substring(0, x.Name.Length - 5)) != null));
-            if (dirs.Count == 0 || loose) { var one = dir.MakeDir(Free(dir, name)); from[one] = file; Store(a, one); return; }
+            if (dirs.Count == 0 || loose) { var one = dir.MakeDir(Free(dir, name)); from[one] = owner[one] = file; Store(a, one); return; }
             foreach (var d in dirs.Where(x => { var g = Good(x.Name); if (!g) Skipped++; return g; }))
             {
                 // Zwei Fassungen eines Spiels heißen im Archiv oft gleich, die zweite heißt dann wie ihr Archiv
                 var to = !dir.Children.ContainsKey(d.Name) ? d.Name : Free(dir, dirs.Count == 1 ? name : d.Name);
-                var nd = dir.MakeDir(to); nd.Date = d.Date; if (dirs.Count == 1) from[nd] = file; Store(d, nd); Add(0);
+                var nd = dir.MakeDir(to); nd.Date = d.Date; owner[nd] = file; if (dirs.Count == 1) from[nd] = file; Store(d, nd); Add(0);
                 var i = a.Find(d.Name + ".info"); if (i != null && !i.IsDir && !dir.Children.ContainsKey(to + ".info")) Store(i, dir, to + ".info");
             }
         }
@@ -149,16 +153,18 @@ namespace EasyAmigaHdf
 
         // ---------- Vorschau im Fenster ----------
 
-        public class Row { public string Key, File, Title, Genre, Chipset, State; public int Year, Players; public SpieleDb.Game From; public bool Bad, Like, Mine, Broken; }
+        public class Row { public string Key, File, Title, Genre, Chipset, State; public int Year, Players; public SpieleDb.Game From; public bool Bad, Like, Mine, Broken, Fav, Demo; }
 
         /// <summary>Was später in iGame steht, ohne die Archive ganz zu entpacken.</summary>
-        public static async Task<List<Row>> Preview(string folder, SpieleDb db, SpieleEigene own, CancellationToken cancel)
+        public static async Task<List<Row>> Preview(string folder, string demos, SpieleDb db, SpieleEigene own, CancellationToken cancel)
         {
-            var l = new List<Row>(); await Look(new DirectoryInfo(folder), "", 0, db, own, cancel, l);
+            var l = new List<Row>(); if (folder != "") await Look(new DirectoryInfo(folder), "", 0, db, own, cancel, l, false); var n = l.Count;
+            if (demos != "") { await Look(new DirectoryInfo(demos), "", 0, db, own, cancel, l, true); foreach (var r in l.Skip(n)) r.Demo = true; }
+            foreach (var r in l) r.Fav = !r.Broken && own.Fav(r.Key);
             return l.OrderBy(r => r.Title, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
-        static async Task Look(DirectoryInfo di, string path, int depth, SpieleDb db, SpieleEigene own, CancellationToken cancel, List<Row> l)
+        static async Task Look(DirectoryInfo di, string path, int depth, SpieleDb db, SpieleEigene own, CancellationToken cancel, List<Row> l, bool demo)
         {
             if (depth > 12) return; cancel.ThrowIfCancellationRequested();
             FileSystemInfo[] all; try { all = di.GetFileSystemInfos(); } catch (IOException) { return; } catch (UnauthorizedAccessException) { return; }
@@ -169,13 +175,19 @@ namespace EasyAmigaHdf
                 // Nur die Dateien, auf die es ankommt
                 var n = Node.Dir(di.Name);
                 foreach (var f in all.OfType<FileInfo>()) n.Children[f.Name] = new Node { Name = f == data ? "igame.data" : f.Name, HostPath = f.FullName, HostLength = f.Length };
-                Rows(n, path == "" ? di.Name : path, null, db, own, l);
+                Rows(n, path == "" ? di.Name : path, null, db, own, l, demo);
                 if (game) return;
+            }
+            else if (demo)
+            {
+                var n = Node.Dir(di.Name); foreach (var f in all.OfType<FileInfo>()) n.Children[f.Name] = new Node { Name = f.Name, HostPath = f.FullName, HostLength = f.Length };
+                var p = Programs(n, path == ""); foreach (var x in p) l.Add(Alone(path == "" ? x : di.Name, (path == "" ? "" : path + "/") + x, Name(n, x, p.Count, path == ""), own));
+                if (p.Count > 0 && path != "") return;
             }
             foreach (var e in all.OrderBy(q => q.Name, StringComparer.OrdinalIgnoreCase))
             {
                 cancel.ThrowIfCancellationRequested(); var name = path == "" ? e.Name : path + "/" + e.Name;
-                if (e is DirectoryInfo) { await Look((DirectoryInfo)e, name, depth + 1, db, own, cancel, l); continue; }
+                if (e is DirectoryInfo) { await Look((DirectoryInfo)e, name, depth + 1, db, own, cancel, l, demo); continue; }
                 if (!IsArchive(e, false)) continue;
                 var mine = own.Find(e.Name); var g = mine ?? (db == null ? null : db.Archive(e.Name));
                 if (g != null) { l.Add(new Row { Key = e.Name, Mine = mine != null, File = name, Title = g.Title, Genre = g.Genre, Chipset = g.Chipset, Year = g.Year, Players = g.Players, State = mine != null ? MineText : "in der Datenbank" }); continue; }
@@ -187,7 +199,9 @@ namespace EasyAmigaHdf
                     else using (var s = File.OpenRead(e.FullName)) a = await LhaFile.Read(s, n => n.Equals("igame.data", StringComparison.OrdinalIgnoreCase));
                     if (a.Children.Count == 0) throw new InvalidDataException();
                     a.Name = Path.GetFileNameWithoutExtension(e.Name);
-                    if (!Rows(a, name, e.Name, db, own, l)) l.Add(new Row { Key = e.Name, Broken = true, File = name, Title = a.Name, State = "kein WHDLoad-Spiel darin", Bad = true });
+                    if (Rows(a, name, e.Name, db, own, l, false, demo)) continue;
+                    if (demo && x == ".lha" || demo && x == ".lzh") { a = await LhaFile.Read(File.ReadAllBytes(e.FullName)); a.Name = Path.GetFileNameWithoutExtension(e.Name); }   // Demos ohne WHDLoad erkennt man nur am Inhalt
+                    if (!demo || !Rows(a, name, e.Name, db, own, l, true)) l.Add(new Row { Key = e.Name, Broken = true, File = name, Title = a.Name, State = demo ? "nichts zum Starten darin" : "kein WHDLoad-Spiel darin", Bad = true });
                 }
                 catch (Exception ex) when (!(ex is OperationCanceledException || ex is OutOfMemoryException)) { l.Add(new Row { Key = e.Name, Broken = true, File = name, Title = Path.GetFileNameWithoutExtension(e.Name), State = "Archiv ist kaputt", Bad = true }); }
             }
@@ -195,13 +209,18 @@ namespace EasyAmigaHdf
 
         public const string MineText = "von dir zugeordnet";
 
-        static bool Rows(Node n, string file, string archive, SpieleDb db, SpieleEigene own, List<Row> l)
+        static bool Rows(Node n, string file, string archive, SpieleDb db, SpieleEigene own, List<Row> l, bool demo, bool genre = false)
         {
             var s = new Spiele { limit = long.MaxValue, Own = own }; var data = Has(n); s.Describe(n, db, archive);
-            var es = new List<Entry>(); s.Scan(n, "Work:Games", es);
-            foreach (var e in es) l.Add(new Row { Key = archive ?? n.Name, File = file, Title = e.Title, Genre = e.Genre == "Unknown" ? "" : e.Genre, Chipset = e.Chipset, Year = e.Year, Players = e.Players, From = s.last, Mine = s.Mine > 0, Like = s.Mine == 0 && s.Like > 0,
+            var es = new List<Entry>(); s.Scan(n, "Work:Games", es, archive, demo);
+            foreach (var e in es) l.Add(demo && !IsSlave(e.File) && !data ? Alone(archive ?? n.Name, file, e.Title, own) : new Row { Key = archive ?? n.Name, File = file, Title = e.Title, Genre = e.Genre == "Unknown" ? demo || genre ? "Demo" : "" : e.Genre, Chipset = e.Chipset, Year = e.Year, Players = e.Players, From = s.last, Mine = s.Mine > 0, Like = s.Mine == 0 && s.Like > 0,
                 State = s.Mine > 0 ? MineText : data ? "eigene igame.data" : s.Like > 0 ? "ähnlicher Name" : s.Known > 0 ? "in der Datenbank" : db == null ? "" : "nicht in der Datenbank", Bad = db != null && !data && s.Mine + s.Known == 0 });
             return es.Count > 0;
+        }
+
+        static Row Alone(string key, string file, string title, SpieleEigene own)
+        {
+            var g = own.Find(key); return new Row { Key = key, File = file, Title = g == null ? title : g.Title, Genre = g == null ? "Demo" : g.Genre, Year = g == null ? 0 : g.Year, Players = g == null ? 0 : g.Players, Chipset = g == null ? "" : g.Chipset, Mine = g != null, State = g != null ? MineText : "startet ohne WHDLoad" };
         }
 
         static bool Has(Node n) { return n.Children.Values.Any(c => c.IsDir ? Has(c) : c.Name.Equals("igame.data", StringComparison.OrdinalIgnoreCase)); }
@@ -209,24 +228,64 @@ namespace EasyAmigaHdf
         // ---------- Liste für iGame ----------
 
         /// <summary>Die Liste so, wie iGame 3 sie beim Einlesen selbst schreibt (examineFolder und slavesListSaveToCSV im Quelltext von iGame).</summary>
-        public string List(Node dir, string path, out int count)
+        public string List(Node games, string path, Node demos, string demoPath, out int count)
         {
-            var l = new List<Entry>(); Scan(dir, path, l);
+            var l = new List<Entry>(); if (games != null) Scan(games, path, l); var first = l.Count; if (demos != null) Scan(demos, demoPath, l, null, true, true); foreach (var e in l.Skip(first)) e.Demo = true;
             l = l.OrderBy(e => e.Title, StringComparer.OrdinalIgnoreCase).ToList();
             var seen = new Dictionary<string, int>(StringComparer.Ordinal);
             foreach (var e in l) { int n; seen.TryGetValue(e.Title, out n); e.Instance = n; seen[e.Title] = n + 1; }
-            count = l.Count;
-            return string.Concat(l.Select(e => e.Instance + ";\"" + e.Title + "\";\"" + e.Genre + "\";\"" + e.Path + "\";0;0;0;0;0;\"\";" + e.Year + ";" + e.Players + ";\"" + e.Chipset + "\";\n"));
+            count = l.Count; found = l;
+            return string.Concat(l.Select(e => e.Instance + ";\"" + e.Title + "\";\"" + e.Genre + "\";\"" + e.Path + "\";" + (e.Fav ? 1 : 0) + ";0;0;0;0;\"\";" + e.Year + ";" + e.Players + ";\"" + e.Chipset + "\";\n"));
         }
 
-        void Scan(Node dir, string path, List<Entry> l)
+        public int Demos { get { return found.Count(e => e.Demo); } }
+        public int Favs { get { return found.Count(e => e.Fav); } }
+
+        /// <summary>Dieselben Spiele für AGLaunch, die Pfade ab der Schublade Games.</summary>
+        public List<AgLaunch.Item> Items(string games, string demos)
         {
+            return found.Select(e => { var path = e.Demo ? demos : games; return new AgLaunch.Item { Demo = e.Demo, Title = e.Title, Genre = e.Genre, Year = e.Year, Fav = e.Fav, File = e.File, Node = e.Dir, Dir = e.Path.Substring(path.Length, e.Path.Length - path.Length - e.File.Length).Trim('/') }; }).ToList();
+        }
+
+        void Scan(Node dir, string path, List<Entry> l, string archive = null, bool demo = false, bool root = false)
+        {
+            string o; if (owner.TryGetValue(dir, out o)) archive = o; var was = l.Count;
             var info = dir.Children.Values.FirstOrDefault(n => !n.IsDir && n.Name == "igame.data");
             foreach (var s in dir.Children.Values.Where(n => !n.IsDir && n.Name.IndexOf(".slave", StringComparison.OrdinalIgnoreCase) >= 0))
                 Entries(info, dir, path, s.Name, l);
             if (info != null) Entries(info, dir, path, null, l);
-            foreach (var d in dir.Children.Values.Where(n => n.IsDir && n.Name != "data" && n.Name != "Data")) Scan(d, path + "/" + d.Name, l);
+            for (var i = was; demo && i < l.Count; i++) if (l[i].Genre == "Unknown") l[i].Genre = "Demo";
+            var p = demo && info == null && l.Count == was ? Programs(dir, root) : new List<string>();
+            foreach (var x in p)
+            {
+                var g = Own == null ? null : Own.Find(root ? x : archive ?? dir.Name); var e = new Entry { Title = Clean(Cut(g == null ? Name(dir, x, p.Count, root) : g.Title, 100)), Genre = g == null || string.IsNullOrEmpty(g.Genre) ? "Demo" : g.Genre, Year = g == null ? 0 : g.Year, Players = g == null ? 0 : g.Players, Chipset = g == null ? "" : g.Chipset, Path = path + "/" + x, File = x, Dir = dir };
+                if (e.Path.Length > 250 || e.Path.IndexOfAny(new[] { ';', '"' }) >= 0) Clipped++; else { e.Fav = root && Own != null && Own.Fav(x); l.Add(e); }
+            }
+            if (root) was = l.Count;
+            var fav = Own != null && Own.Fav(archive ?? dir.Name); for (var i = was; i < l.Count; i++) l[i].Fav = fav;
+            if (p.Count > 0 && !root) return;   // darunter liegen nur noch Teile der Demo
+            foreach (var d in dir.Children.Values.Where(n => n.IsDir && n.Name != "data" && n.Name != "Data")) Scan(d, path + "/" + d.Name, l, archive, demo);
         }
+
+        static readonly Regex Part = new Regex(@"\.(library|device|datatype|handler|font|info|o|class|gadget|language|catalog|prefs)$", RegexOptions.IgnoreCase);
+
+        /// <summary>Womit eine Demo ohne WHDLoad startet: Programme mit Icon, sonst das einzige Programm oder das mit dem Namen der Schublade.</summary>
+        static List<string> Programs(Node dir, bool root)
+        {
+            var l = dir.Children.Values.Where(n => !n.IsDir && !Part.IsMatch(n.Name) && Good(n.Name) && n.Length > 32 && Program(n)).Select(n => n.Name).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList(); if (root || l.Count < 2) return l;
+            var i = l.Where(n => dir.Find(n + ".info") != null).ToList(); if (i.Count > 0) return i;
+            return l.Where(n => Regex.Replace(n, @"\.exe$", "", RegexOptions.IgnoreCase).Equals(dir.Name, StringComparison.OrdinalIgnoreCase)).Take(1).ToList();
+        }
+
+        /// <summary>Amiga-Programme fangen mit 000003F3 an.</summary>
+        static bool Program(Node n)
+        {
+            var b = n.Data;
+            if (n.HostPath != null) { b = new byte[4]; try { using (var f = new FileStream(n.HostPath, System.IO.FileMode.Open, FileAccess.Read, FileShare.ReadWrite)) { f.Position = n.HostOffset; if (f.Read(b, 0, 4) < 4) return false; } } catch (IOException) { return false; } catch (UnauthorizedAccessException) { return false; } }
+            return b != null && b.Length > 3 && b[0] == 0 && b[1] == 0 && b[2] == 3 && b[3] == 0xF3;
+        }
+
+        static string Name(Node dir, string file, int count, bool root) { return Title(root || count > 1 ? Regex.Replace(file, @"\.exe$", "", RegexOptions.IgnoreCase) : dir.Name); }
 
         void Entries(Node info, Node dir, string path, string file, List<Entry> l)
         {
@@ -247,7 +306,7 @@ namespace EasyAmigaHdf
                     }
                 }
             if (file == null) { var x = exe == null ? null : dir.Find(exe); if (x == null || x.IsDir) return; file = exe; }   // Programme ohne WHDLoad
-            e.Path = path + "/" + file; if (string.IsNullOrEmpty(e.Title)) e.Title = Clean(Cut(Title(dir.Name), 100));
+            e.Path = path + "/" + file; e.File = file; e.Dir = dir; if (string.IsNullOrEmpty(e.Title)) e.Title = Clean(Cut(Title(dir.Name), 100));
             if (e.Path.Length > 250 || e.Path.IndexOfAny(new[] { ';', '"' }) >= 0) { Clipped++; return; }   // mehr fasst iGame nicht, das Trennzeichen stört
             l.Add(e);
         }

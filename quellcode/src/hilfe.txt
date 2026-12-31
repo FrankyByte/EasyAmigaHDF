@@ -53,7 +53,7 @@ Die vier Tabs
 
 Amiga-Festplatte (HDF): Modell, AmigaOS, Größe und Programme. Hier entsteht die HDF und die CF-Karte.
 Config: alles, was nur mit einem PiStorm geht, also WLAN, Netzlaufwerk, Picasso96, Zugriff auf die SD-Karte. Diese Einstellungen kommen mit auf die Amiga-Festplatte. Hast du etwas geändert, erstelle die HDF neu.
-GAMES: der Ordner mit deinen Spielen für iGame, die Angaben dazu, der WHDLoadWrapper und EmuControl.
+GAMES: die Ordner mit deinen Spielen und Demos für iGame und AGLaunch, die Angaben dazu, deine Favoriten, der WHDLoadWrapper und EmuControl.
 EMU68 Turbokarte: die SD-Karte für den Raspberry Pi.
 
 EMU68 Turbokarte (vierter Tab)
@@ -213,7 +213,15 @@ LITE braucht einen 68020 und zeigt 16 Farben. 68K läuft auch mit dem 68000 und 
 
 Manche Programme sind dann grau und lassen sich nicht anhaken. "dabei" heißt, ClassicWB bringt sie schon mit: Directory Opus, LhA, SysInfo, ToolsDaemon und bei LITE auch MUI. "geht nicht" heißt, sie passen nicht dazu: GoVD verträgt sich nicht mit der Startleiste, iGame braucht einen 68020 und fehlt deshalb bei 68K. Schaltest du zurück auf die normale Workbench, sind deine Haken wieder da.
 
-iGame steht bei LITE im Menü "Games". ToolsDaemon wird auf Version 2.2 gebracht und MagicMenu liegt in Storage/WBStartup, weil sich unter AmigaOS 3.2 sonst nichts aus dem Menü starten lässt.
+iGame steht bei LITE im Menü "Games". AGLaunch steht bei LITE und 68K im Menü "Games" und unter "RUN". ToolsDaemon wird auf Version 2.2 gebracht und MagicMenu liegt in Storage/WBStartup, weil sich unter AmigaOS 3.2 sonst nichts aus dem Menü starten lässt.
+
+AGLaunch, Demos und Favoriten
+
+AGLaunch ist bei ClassicWB dabei und startet Spiele aus einer Textseite mit Knöpfen. Seine eigene Liste ist fest und passt nur zu einer bestimmten Sammlung. Hast du im Tab GAMES einen Ordner gewählt, schreibt das Tool sie neu, nur mit deinen Spielen. A-Games: zeigt dann auf Work:Games, die Beispiele von ClassicWB in SYS:Games findet er weiter. Bei 68K ersetzt AGLaunch damit iGame, das dort nicht läuft. Die Liste ist fest: Kommen Spiele dazu, erstell die HDF neu.
+
+Demos: Der zweite Ordner im Tab GAMES kommt nach Work:Demos (bei nur einer Partition nach FrankyByte/Demos), A-Demos: zeigt dorthin. In AGLaunch haben Demos eine eigene Seite, in iGame stehen sie unter dem Genre Demo. Demos ohne WHDLoad gehen auch, wenn sie einfach als Programm starten. Liegen in einer Schublade mehrere Programme, nimmt das Tool die mit Icon oder das, das wie die Schublade heißt. Disketten-Images (ADF, DMS) kopiert es nur mit.
+
+Favoriten: Im Tab GAMES ein Spiel oder eine Demo markieren und auf "Favorit" klicken oder die Leertaste drücken. Am Amiga stehen sie in AGLaunch auf der ersten Seite. In iGame klickst du links oben auf den Knopf vor "zeige alles", dann kommen die Favoriten. Gespeichert sind sie in Spiele.ini neben dem Programm.
 
 Directory Opus
 

@@ -41,6 +41,7 @@ namespace EasyAmigaHdf
         public List<string> Addons = new List<string>();   // Schlüssel aus Addon.All
         public string KickFolder;      // Kickstart-ROMs für WHDLoad
         public Target For = new Target();
+        public string DemosFolder;     // optional, landet in Work:Demos
         public string GamesFolder;     // optional, Spiele für iGame, landen in Work:Games
         public bool GamesDb = true;    // Titel, Genre usw. aus der WHDLoad-Database
         public string ExtraFolder;     // optional, landet in der Schublade FrankyByte auf Work
@@ -106,6 +107,7 @@ namespace EasyAmigaHdf
             if (j.InstallOs && j.ClassicWb != null && (j.SystemMb == 0 ? j.SizeMb : j.SystemMb) < MinCwbMb) throw new UserException("Für ClassicWB muss die Systempartition mindestens " + MinCwbMb + " MB haben.");
             if (!string.IsNullOrEmpty(j.ExtraFolder) && !Directory.Exists(j.ExtraFolder)) throw new UserException("Den Ordner mit den eigenen Dateien gibt es nicht: " + j.ExtraFolder);
             if (!string.IsNullOrEmpty(j.GamesFolder) && !Directory.Exists(j.GamesFolder)) throw new UserException("Den Ordner mit den Spielen gibt es nicht: " + j.GamesFolder);
+            if (!string.IsNullOrEmpty(j.DemosFolder) && !Directory.Exists(j.DemosFolder)) throw new UserException("Den Ordner mit den Demos gibt es nicht: " + j.DemosFolder);
             if (j.InstallOs && !string.IsNullOrEmpty(j.ToolsFolder) && !Directory.Exists(j.ToolsFolder)) throw new UserException("Den Tools-Ordner gibt es nicht: " + j.ToolsFolder);
             if (j.InstallOs && j.Whdload && !string.IsNullOrEmpty(j.KickFolder) && !Directory.Exists(j.KickFolder)) throw new UserException("Den Kickstart-Ordner gibt es nicht: " + j.KickFolder);
             var full = Path.GetFullPath(j.Target);
@@ -179,7 +181,7 @@ namespace EasyAmigaHdf
             var tmp = j.Target + ".neu"; var gtmp = j.Target + ".spiele";
             try
             {
-                if (!string.IsNullOrEmpty(j.GamesFolder)) { if (extra == null) extra = Node.Dir("Work"); await Games(j, os, extra, gtmp); }
+                if (!string.IsNullOrEmpty(j.GamesFolder) || !string.IsNullOrEmpty(j.DemosFolder)) { if (extra == null) extra = Node.Dir("Work"); await Games(j, os, extra, gtmp); }
                 await Write(j, tmp, os, extra);
                 if (File.Exists(j.Target)) File.Delete(j.Target);
                 File.Move(tmp, j.Target);
@@ -189,29 +191,36 @@ namespace EasyAmigaHdf
                 try { File.Delete(tmp); } catch (IOException) { }
                 throw;
             }
-            finally { try { File.Delete(gtmp); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+            finally { foreach (var f in new[] { gtmp, gtmp + "2" }) try { File.Delete(f); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
             Progress(100);
             Log("Fertig: " + j.Target);
         }
 
-        /// <summary>Spiele nach Work:Games, bei nur einer Partition nach FrankyByte/Games (ClassicWB hat selbst eine Schublade Games).</summary>
+        /// <summary>Spiele nach Work:Games und Demos nach Work:Demos, bei nur einer Partition nach FrankyByte/Games und FrankyByte/Demos (ClassicWB hat selbst eine Schublade Games).</summary>
         private async Task Games(HdfJob j, Node os, Node extra, string tmp)
         {
-            Log("Spiele: " + j.GamesFolder);
-            var one = j.SystemMb == 0; var top = one ? extra.MakeDir("FrankyByte") : extra; var g = top.MakeDir("Games");
+            var one = j.SystemMb == 0; var top = one ? extra.MakeDir("FrankyByte") : extra; var root = one ? "SYS:FrankyByte/" : "Work:";
             if (one && extra.Find("FrankyByte.info") == null) extra.Put(new Node { Name = "FrankyByte.info", Data = Resource("FrankyByte.info") });
-            if (os != null) AddonContext.Icon(os, top, "Games");
-            if (top.Find("Games.info") == null) top.Put(new Node { Name = "Games.info", Data = Resource("FrankyByte.info") });
-            var s = new Spiele { Log = Log, Cancel = Cancel }; await s.Read(j.GamesFolder, g, tmp, (one ? j.SizeMb : j.SizeMb - j.SystemMb) * 1048576);
-            s.Own = SpieleEigene.Load(); var db = j.GamesDb ? await SpieleDb.Load(Package.Places(j.ToolsFolder), Log) : null; s.Describe(g, db);
-            if (db != null) Log("  " + s.Known + (s.Known == 1 ? " Spiel" : " Spiele") + " in der Datenbank erkannt" + (s.Like > 0 ? ", davon " + s.Like + " über einen ähnlichen Namen" : ""));
-            if (s.Mine > 0) Log("  " + s.Mine + (s.Mine == 1 ? " Spiel" : " Spiele") + " von dir zugeordnet");
-            int n; var list = s.List(g, one ? "SYS:FrankyByte/Games" : "Work:Games", out n);
+            var s = new Spiele { Log = Log, Cancel = Cancel, Own = SpieleEigene.Load() }; var room = (one ? j.SizeMb : j.SizeMb - j.SystemMb) * 1048576;
+            Func<string, string, string, Task<Node>> read = async (from, name, file) =>
+            {
+                if (string.IsNullOrEmpty(from)) return null; Log((name == "Games" ? "Spiele: " : "Demos: ") + from); var d = top.MakeDir(name);
+                if (os != null) AddonContext.Icon(os, top, name);
+                if (top.Find(name + ".info") == null) top.Put(new Node { Name = name + ".info", Data = Resource("FrankyByte.info") });
+                await s.Read(from, d, file, room); return d;
+            };
+            var g = await read(j.GamesFolder, "Games", tmp); var q = await read(j.DemosFolder, "Demos", tmp + "2");
+            var db = j.GamesDb ? await SpieleDb.Load(Package.Places(j.ToolsFolder), Log) : null; if (g != null) s.Describe(g, db); if (q != null) s.Describe(q, db);
+            if (db != null) Log("  " + s.Known + " in der Datenbank erkannt" + (s.Like > 0 ? ", davon " + s.Like + " über einen ähnlichen Namen" : ""));
+            if (s.Mine > 0) Log("  " + s.Mine + " von dir zugeordnet");
+            int n; string gp = root + "Games", dp = root + "Demos"; var list = s.List(g, gp, q, dp, out n);
             if (s.Bad + s.Skipped > 0) Log("Hinweis: " + (s.Bad > 0 ? s.Bad + " Archive nicht entpackt. " : "") + (s.Skipped > 0 ? s.Skipped + " Einträge übersprungen (Name passt nicht zum Amiga)." : ""));
-            if (s.Clipped > 0) Log("Hinweis: " + s.Clipped + " Spiele stehen nicht in der Liste, ihr Pfad ist zu lang oder enthält ein Semikolon.");
+            if (s.Clipped > 0) Log("Hinweis: " + s.Clipped + " Einträge stehen nicht in der Liste, ihr Pfad ist zu lang oder enthält ein Semikolon.");
             var i = os == null ? null : os.Find("Programs/iGame");
             if (i != null && n > 0) i.PutText("spiele.csv", list);   // iGame bildet den Namen aus der Sammlung "Spiele"
-            Log("  " + n + (n == 1 ? " Spiel" : " Spiele") + " gefunden" + (i == null ? ", iGame ist nicht mit dabei" : n > 0 ? ", stehen in der Liste von iGame" : ""));
+            var ag = n > 0 && AgLaunch.In(os); if (ag) AgLaunch.Write(os, s.Items(gp, dp), g == null ? null : gp, q == null ? null : dp);
+            int m = s.Demos, k = n - m; var what = (g != null || k > 0 ? k + (k == 1 ? " Spiel" : " Spiele") : "") + (g != null && q != null ? " und " : "") + (q != null ? m + (m == 1 ? " Demo" : " Demos") : "");
+            Log("  " + what + " gefunden" + (n == 0 ? "" : i != null && ag ? ", stehen in den Listen von iGame und AGLaunch" : i != null ? ", stehen in der Liste von iGame" : ag ? ", stehen in der Liste von AGLaunch" : ", iGame ist nicht mit dabei") + (s.Favs > 0 ? ", " + s.Favs + (s.Favs == 1 ? " Favorit" : " Favoriten") : ""));
         }
 
         private async Task Write(HdfJob j, string path, Node os, Node extra)
