@@ -398,6 +398,8 @@ Kommen später Spiele dazu, musst du die Platte nicht neu erstellen. EasyAmigaHD
 
 Die Arbeit ist so geteilt, weil der PC das Schwere schnell erledigt. Er erkennt die Spiele, holt Titel, Genre und Jahr aus der Datenbank und entpackt die Archive. Im Paket liegt dann alles fertig, der Amiga muss nur noch kopieren und prüfen.
 
+Alles noch ausführlicher und mit mehr Beispielen steht auf der Seite [Neue Spiele auf die fertige Platte](https://easyamigahdf.frankybyte.de/add-new-games.html): wohin jedes Spiel am Amiga kommt und wozu "Gekauft" da ist.
+
 ### Was geht und was nicht
 
 | | |

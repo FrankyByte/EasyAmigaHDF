@@ -396,6 +396,8 @@ If you get new games, you do not have to create the disk again. EasyAmigaHDF pre
 
 The work is split because the PC does the heavy part quickly. It recognises the games, gets title, genre and year from the database and unpacks the archives. Everything in the package is ready, so the Amiga only has to copy and check.
 
+The page [New games on a finished disk](https://easyamigahdf.frankybyte.de/add-new-games.html) explains everything in more detail: where each game goes on the Amiga and what "Bought" is for.
+
 ### What works and what does not
 
 | | |
