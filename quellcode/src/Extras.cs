@@ -335,6 +335,17 @@ namespace EasyAmigaHdf
             if (save != "") { Option(sys, "SavePath", save); log("  WHDLoad: Spielstände nach " + save); }
         }
 
+        /// <summary>EasyAddGames kopiert am Amiga neue Spiele auf die Platte und trägt sie in iGame und AGLaunch ein.</summary>
+        public static bool AddGames(Node sys) { return sys != null && sys.Find("C/WHDLoad") != null && (sys.Find("Programs/iGame/iGame") != null || AgLaunch.In(sys)); }
+        public static void InstallAddGames(Node sys, SpieleDb db, Action<string> log)
+        {
+            if (sys.Find("Programs.info") == null) { var t = sys.Find("Tools.info"); if (t != null) { sys.Put(t, "Programs.info"); AddonContext.FreePosition(sys.Find("Programs.info")); } }
+            var p = sys.MakeDir("Programs"); var d = p.MakeDir("EasyAddGames"); AddonContext.Icon(sys, p, "EasyAddGames");
+            foreach (var f in new[] { "EasyAddGames", "EasyAddGames.info" }) d.Put(new Node { Name = f, Data = HdfBuilder.Resource(f) });
+            if (db != null) d.Put(new Node { Name = "Spiele.db", Data = db.Small() });
+            log("EasyAddGames ist dabei, damit kommen neue Spiele am Amiga in die Listen");
+        }
+
         static void Option(Node sys, string key, string value)
         {
             var s = sys.MakeDir("S"); var o = s.Find("WHDLoad.prefs"); var t = o == null ? "" : Encoding.GetEncoding(28591).GetString(o.Bytes()); var z = key + "=" + value;

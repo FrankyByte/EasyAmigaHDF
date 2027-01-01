@@ -12,7 +12,7 @@ namespace EasyAmigaHdf
 {
     public class MainForm : Form
     {
-        public const string Version = "26/12/b3";
+        public const string Version = "27/01/b4";
         static readonly Color Grey = Color.FromArgb(217, 217, 217), Red = Color.FromArgb(163, 32, 26), Gold = Color.FromArgb(212, 160, 23),
             Blue = Color.FromArgb(68, 105, 145), Dim = Color.FromArgb(105, 105, 105), Green = Color.FromArgb(24, 130, 60);
 
@@ -43,7 +43,7 @@ namespace EasyAmigaHdf
         readonly HashSet<string> locked = new HashSet<string>();   // Enabled taugt dafür nicht, das ist auch bei gesperrter Gruppe false
         bool locking, applying, lite;   // lite: war ClassicWB LITE, bis der 68000 kam
         GroupBox gx, gp;
-        readonly TabControl tabs = new TabControl(); readonly TabPage page = new TabPage("Amiga-Festplatte (HDF)"); EmuPage emu;
+        readonly TabControl tabs = new TabControl(); readonly TabPage page = new TabPage("Amiga-Festplatte (HDF)"); EmuPage emu; NewPage news;
         int scanNo;
         CancellationTokenSource running;
         static string Settings { get { return Path.Combine(Ini.UserDir, "einstellungen.txt"); } }
@@ -77,9 +77,11 @@ namespace EasyAmigaHdf
             var help = Btn(this, new Button(), "Hilfe", 1086, 11, 42, 28); help.Click += (s, e) => ShowHelp();
 
             tabs.Font = new Font("Segoe UI", 10f, FontStyle.Bold); tabs.SetBounds(0, 44, 1136, 686); tabs.Padding = new Point(14, 4); Controls.Add(tabs);
-            page.BackColor = Grey; tabs.TabPages.Add(page); conf.BackColor = Grey; tabs.TabPages.Add(conf); games.BackColor = Grey; tabs.TabPages.Add(games); emu = new EmuPage(Font, tip); tabs.TabPages.Add(emu);
+            page.BackColor = Grey; tabs.TabPages.Add(page); conf.BackColor = Grey; tabs.TabPages.Add(conf); games.BackColor = Grey; tabs.TabPages.Add(games); news = new NewPage(Font, tip); tabs.TabPages.Add(news); inputs.Add(news); emu = new EmuPage(Font, tip); tabs.TabPages.Add(emu);
+            news.Games = () => tGames.Text.Trim(); news.Own = () => mine; news.Back += () => tabs.SelectedTab = page; news.Changed += () => { listed = false; sized.Clear(); var _ = Use(); };   // der Tab GAMES liest dann neu ein
+            news.Db = async () => { if (cDb.Checked && gameDb == null) { var pl = Package.Places(tTools.Text.Trim()); gameDb = await Task.Run(() => SpieleDb.Load(pl, q => { })); } return cDb.Checked ? gameDb : null; };
             emu.Places = () => Package.Places(tTools.Text.Trim());
-            tabs.SelectedIndexChanged += async (s, e) => { if (tabs.SelectedTab == games && !listed && running == null && AnyGames) reading = GamesText(); if (tabs.SelectedTab == emu) await emu.Scan(); };
+            tabs.SelectedIndexChanged += async (s, e) => { if (tabs.SelectedTab == games && !listed && running == null && AnyGames) reading = GamesText(); if (tabs.SelectedTab == news) news.Refresh_(); if (tabs.SelectedTab == emu) await emu.Scan(); };
 
             // Zielgerät
             var g0 = Box("Für welchen Amiga?", 8, 2, 1112, 56);
@@ -103,10 +105,16 @@ namespace EasyAmigaHdf
             rEmpty.Text = "Leere Festplatte, nur eingeteilt und formatiert"; Place(g1, rEmpty, 14, 144, 380, 22); rEmpty.Font = new Font(Font, FontStyle.Bold);
             Lab(g1, "Ordner für Work:", 14, 179); Place(g1, tExtra, 134, 176, 316, 23); Btn(g1, bExtraX, "x", 456, 174, 28, 27); Btn(g1, bExtra, "Ordner ...", 492, 174, 94, 27);
             tip.SetToolTip(tExtra, "Der Inhalt landet am Amiga in der Schublade \"FrankyByte\". Kann leer bleiben.");
-            Lab(g1, "Spiele:", 14, 208); Place(g1, lGames1, 134, 208, 350, 20); lGames1.AutoEllipsis = true; var toGames = Btn(g1, new Button(), "GAMES ...", 492, 203, 94, 27); toGames.Click += (s, e) => tabs.SelectedTab = games;
+            cPlay.Text = "Spiele auf Karte"; Place(g1, cPlay, 14, 206, 118, 22); cPlay.CheckedChanged += (s, e) => { PlayText(); var _ = Use(); };
+            tip.SetToolTip(cPlay, "Mit Haken kommen die Spiele und Demos aus dem Tab GAMES mit auf die Festplatte.\nOhne Haken bleiben sie weg, die Ordner bleiben aber eingestellt.");
+            Place(g1, lGames1, 134, 208, 350, 20); lGames1.AutoEllipsis = true; var toGames = Btn(g1, new Button(), "GAMES ...", 492, 203, 94, 27); toGames.Click += (s, e) => tabs.SelectedTab = games;
 
             // Programme zum Anhaken
-            gp = Box("Programme", 620, 62, 500, 212);
+            gp = Box("Programme", 620, 62, 500, 294);
+            // Erklärung direkt unter den Haken, farbig abgesetzt
+            gi.BackColor = Color.FromArgb(214, 227, 245); gi.Paint += (s, e) => { using (var b = new SolidBrush(Logo.Blue)) e.Graphics.FillRectangle(b, 0, 0, 4, gi.Height); using (var q = new Pen(Color.FromArgb(120, 155, 205))) e.Graphics.DrawRectangle(q, 0, 0, gi.Width - 1, gi.Height - 1); };
+            Place(gp, gi, 10, 122, 480, 76); Place(gi, lInfoT, 12, 6, 356, 18); lInfoT.Font = new Font(Font, FontStyle.Bold); lInfoT.Text = "Wofür ist das?"; Place(gi, lInfo, 12, 28, 460, 46); lInfo.Text = "Fahr mit der Maus über ein Programm oder klick es an, dann steht hier, wofür es gut ist.";
+            var bInfo = Btn(gi, new Button(), "Alle ...", 378, 4, 94, 23); bInfo.Click += (s, e) => AllInfos(); tip.SetToolTip(bInfo, "Zeigt alle Programme mit Erklärung, deine Auswahl zuerst.");
             cOpus.Text = "Directory Opus"; tip.SetToolTip(cOpus, "Dateimanager, kommt nach Tools. Braucht einen 68020.");
             cWhd.Text = "WHDLoad"; tip.SetToolTip(cWhd, "Startet Spiele von der Festplatte. Braucht deine Kickstarts, vor allem 1.3 und 3.1.");
             cLha.Text = "LHA-Entpacker"; tip.SetToolTip(cLha, "Aufruf in der Shell: lha x archiv.lha");
@@ -130,27 +138,27 @@ namespace EasyAmigaHdf
                     var _ = ScanTools();
                 };
             };
-            foreach (var a in Addon.All.Where(q => !PiNames.ContainsKey(q.Key)).OrderBy(q => Array.IndexOf(new[] { "igame", "mui", "sysinfo", "toolsdaemon", "copyicon", "govd", "noclick", "ibrowse" }, q.Key)))
+            foreach (var a in Addon.All.Where(q => !PiNames.ContainsKey(q.Key)).OrderBy(q => Array.IndexOf(new[] { "igame", "mui", "sysinfo", "toolsdaemon", "copyicon", "govd", "noclick", "ibrowse", "cfcard" }, q.Key)))
             {
                 var c = new CheckBox { Text = a.Name }; Place(gp, c, 14 + ai % 3 * 160, 24 + ai / 3 * 24, 158, 22); hook(a, c); ai++;
             }
-            Lab(gp, "IBrowse-Key:", 14, 127); Place(gp, tIb, 104, 124, 246, 23); Btn(gp, bIbX, "x", 356, 122, 28, 27); Btn(gp, bIb, "Datei ...", 392, 122, 94, 27);
+            Lab(gp, "IBrowse-Key:", 14, 209); Place(gp, tIb, 104, 206, 246, 23); Btn(gp, bIbX, "x", 356, 204, 28, 27); Btn(gp, bIb, "Datei ...", 392, 204, 94, 27);
             tip.SetToolTip(tIb, "Deine gekaufte Datei IBrowse3Key. Leer: IBrowse läuft als Demo."); bIbX.Click += (s, e) => tIb.Text = "";
             bIb.Click += (s, e) => { using (var d = new OpenFileDialog { Title = "Key-Datei für IBrowse", Filter = "IBrowse-Key (IBrowse*Key*)|IBrowse*Key*|Alle Dateien|*.*" }) { if (tIb.Text != "") try { d.InitialDirectory = Path.GetDirectoryName(tIb.Text); } catch (ArgumentException) { } if (d.ShowDialog(this) == DialogResult.OK) tIb.Text = d.FileName; } };
-            foreach (var b in boxes.Where(q => !PiNames.ContainsKey(q.Key))) { var key = b.Key; b.Value.MouseEnter += (s, e) => InfoText(key); b.Value.Enter += (s, e) => InfoText(key); b.Value.CheckedChanged += (s, e) => { if (!applying && !locking && b.Value.Focused) InfoText(key); }; }
-            Place(gp, lAdds, 14, 155, 370, 20); Btn(gp, bUrls, "Adressen ...", 392, 151, 94, 27);
+            foreach (var b in boxes.Where(q => !PiNames.ContainsKey(q.Key))) { var key = b.Key; tip.SetToolTip(b.Value, null); /* läge sonst über der Erklärung */ b.Value.MouseEnter += (s, e) => InfoText(key); b.Value.Enter += (s, e) => InfoText(key); b.Value.CheckedChanged += (s, e) => { if (!applying && !locking && b.Value.Focused) InfoText(key); }; }
+            Place(gp, lAdds, 14, 237, 370, 20); Btn(gp, bUrls, "Adressen ...", 392, 233, 94, 27);
             tip.SetToolTip(bUrls, "Öffnet Downloads.ini. Dort stehen die Adressen, von denen das Tool lädt.");
-            Place(gp, lSum, 14, 184, 370, 20); lSum.AutoEllipsis = true; Btn(gp, bConfig, "Config ...", 392, 180, 94, 27); bConfig.Click += (s, e) => tabs.SelectedTab = conf;
+            Place(gp, lSum, 14, 266, 370, 20); lSum.AutoEllipsis = true; Btn(gp, bConfig, "Config ...", 392, 262, 94, 27); bConfig.Click += (s, e) => tabs.SelectedTab = conf;
             tip.SetToolTip(bConfig, "Netzwerk, Grafik und SD-Karte für den PiStorm.");
 
             // Eigenes
-            gx = Box("Deine Dateien", 620, 276, 500, 154);
+            gx = Box("Deine Dateien", 620, 360, 500, 152);
             Lab(gx, "Kickstarts:", 14, 27); Place(gx, tKick, 134, 24, 250, 23); Btn(gx, bKick, "Ordner ...", 392, 22, 94, 27);
             Place(gx, lKick, 134, 52, 354, 34); lKick.ForeColor = Dim;
             Lab(gx, "Tools-Ordner:", 14, 93); Place(gx, tTools, 134, 90, 216, 23); Btn(gx, bToolsX, "x", 356, 88, 28, 27); Btn(gx, bTools, "Ordner ...", 392, 88, 94, 27);
             Place(gx, lPack, 134, 117, 354, 30); lPack.ForeColor = Dim;
             tip.SetToolTip(tKick, "Nur für WHDLoad. Liegt im Tools-Ordner ein Ordner Kickstarts, trägt das Tool ihn hier ein.");
-            tip.SetToolTip(tTools, "Nur für eigene Programme, die nicht oben in der Liste stehen: LHA, LZX oder fertige Programmordner. Sie landen am Amiga in Programs. Kann leer bleiben.");
+            tip.SetToolTip(tTools, "Nur für eigene Programme, die nicht oben in der Liste stehen: LHA, LZX oder fertige Programmordner. Sie landen am Amiga auf Work in der Schublade Tools. Kann leer bleiben.");
             emu.Picked += () =>
             {
                 var t = "Der Inhalt kommt auf der SD-Karte in den Ordner FrankyByte.\n\n" + Emu68.HowTo.Replace("\r\n", "\n\n");
@@ -234,22 +242,23 @@ namespace EasyAmigaHdf
             note(s3, "Macht das vor jedem WHDLoad-Spiel von selbst. Braucht Emu68 ab 1.0.", 32, 46, 504, 18);
             var ec = new CheckBox { Text = PiNames["emucontrol"] }; Place(s3, ec, 14, 66, 522, 22); ec.Font = new Font(Font, FontStyle.Bold); hook(Addon.All.First(q => q.Key == "emucontrol"), ec);
             note(s3, "Fenster mit Reglern und drei Tempo-Stufen im Menü Tools. MUI kommt automatisch mit.", 32, 88, 504, 18);
-            var s4 = gb("Gefundene Spiele und Demos", 8, 286, 1112, 272);
-            Place(s4, lGames, 14, 26, 414, 20); lGames.AutoEllipsis = true; Lab(s4, "Nur zeigen:", 432, 26); cFav.Text = "Favoriten"; Place(s4, cFav, 506, 24, 84, 22); cLike.Text = "ähnliche Namen"; Place(s4, cLike, 592, 24, 118, 22); cMiss.Text = "nicht erkannte"; Place(s4, cMiss, 712, 24, 110, 22); Btn(s4, bFav, "Favorit", 826, 21, 66, 27);
-            tip.SetToolTip(bFav, "Macht die markierten Spiele zu Favoriten oder nimmt sie wieder heraus. Geht auch mit der Leertaste.\nMehrere markieren: mit Strg oder Umschalt anklicken."); bFav.Click += (s, e) => Favorite(); cFav.CheckedChanged += (s, e) => ShowRows(); tip.SetToolTip(cFav, "Am Amiga stehen sie in AGLaunch auf der ersten Seite, in iGame unter Favoriten."); Btn(s4, bFine, "Stimmt so", 896, 21, 98, 27);
+            var s4 = gb("Gefundene Spiele und Demos", 8, 286, 1112, 310);
+            Place(s4, lGames, 14, 26, 690, 20); lGames.AutoEllipsis = true; Lab(s4, "Nur zeigen:", 14, 55); cFav.Text = "Favoriten"; Place(s4, cFav, 96, 53, 90, 22); cBought.Text = "Gekauft"; Place(s4, cBought, 190, 53, 84, 22); cLike.Text = "ähnliche Namen"; Place(s4, cLike, 278, 53, 126, 22); cMiss.Text = "nicht erkannte"; Place(s4, cMiss, 408, 53, 126, 22); Btn(s4, bFav, "Favorit", 716, 21, 80, 27); Btn(s4, bBought, "Gekauft", 802, 21, 80, 27);
+            tip.SetToolTip(bBought, "Merkt sich die markierten Spiele als gekauft, mit dem heutigen Datum, oder nimmt das wieder weg."); bBought.Click += (s, e) => Favorite(false); cBought.CheckedChanged += (s, e) => ShowRows(); tip.SetToolTip(cBought, "Spiele, die du gekauft hast, zum Beispiel bei itch.io. Ein Klick auf die Spalte Gekauft sortiert nach Datum.");
+            tip.SetToolTip(bFav, "Macht die markierten Spiele zu Favoriten oder nimmt sie wieder heraus. Geht auch mit der Leertaste.\nMehrere markieren: mit Strg oder Umschalt anklicken."); bFav.Click += (s, e) => Favorite(); cFav.CheckedChanged += (s, e) => ShowRows(); tip.SetToolTip(cFav, "Am Amiga stehen sie in AGLaunch auf der ersten Seite, in iGame unter Favoriten."); Btn(s4, bFine, "Stimmt so", 888, 21, 90, 27);
             tip.SetToolTip(cLike, "Diese Spiele hat das Tool nur über einen ähnlichen Namen gefunden. Schau nach, ob sie stimmen."); tip.SetToolTip(cMiss, "Nicht in der Datenbank oder Archiv kaputt.");
-            tip.SetToolTip(bFine, "Bestätigt die markierten orangen Spiele, sie gelten danach als geprüft.\nMehrere markieren: mit Strg oder Umschalt anklicken, alle mit Strg+A."); bFine.Click += (s, e) => Confirm(); lv.SelectedIndexChanged += (s, e) => FineText(); FineText(); Btn(s4, bRead, "Neu einlesen", 1000, 21, 98, 27);
-            lv.View = View.Details; lv.FullRowSelect = true; lv.HideSelection = false; lv.ShowItemToolTips = true; lv.SmallImageList = Star(); Place(s4, lv, 14, 54, 1084, 206);
-            foreach (var c in new[] { new { t = "Favorit", w = 54 }, new { t = "Titel am Amiga", w = 256 }, new { t = "Genre", w = 110 }, new { t = "Jahr", w = 50 }, new { t = "Spieler", w = 60 }, new { t = "Chipsatz", w = 70 }, new { t = "Angaben", w = 160 }, new { t = "Archiv oder Ordner", w = 295 } }) lv.Columns.Add(c.t, c.w);
+            tip.SetToolTip(bFine, "Bestätigt die markierten orangen Spiele, sie gelten danach als geprüft.\nMehrere markieren: mit Strg oder Umschalt anklicken, alle mit Strg+A."); bFine.Click += (s, e) => Confirm(); lv.SelectedIndexChanged += (s, e) => FineText(); FineText(); Btn(s4, bRead, "Neu einlesen", 984, 21, 114, 27);
+            lv.View = View.Details; lv.FullRowSelect = true; lv.HideSelection = false; lv.ShowItemToolTips = true; lv.SmallImageList = Star(); Place(s4, lv, 14, 82, 1084, 216);
+            foreach (var c in new[] { new { t = "Favorit", w = 54 }, new { t = "Titel am Amiga", w = 256 }, new { t = "Genre", w = 110 }, new { t = "Jahr", w = 50 }, new { t = "Spieler", w = 60 }, new { t = "Chipsatz", w = 70 }, new { t = "Gekauft", w = 80 }, new { t = "Angaben", w = 150 }, new { t = "Archiv oder Ordner", w = 225 } }) lv.Columns.Add(c.t, c.w);
             lv.ColumnClick += (s, e) => { lvDown = lvSort == e.Column && !lvDown; lvSort = e.Column; ShowRows(); };
             cMiss.CheckedChanged += (s, e) => ShowRows(); cLike.CheckedChanged += (s, e) => ShowRows(); bRead.Click += (s, e) => reading = GamesText(); cDb.CheckedChanged += (s, e) => { if (AnyGames) reading = GamesText(); };
             lv.DoubleClick += (s, e) => EditGame(); lv.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.Handled = true; EditGame(); } if (e.KeyCode == Keys.Space) { e.Handled = e.SuppressKeyPress = true; Favorite(); } if (e.KeyCode == Keys.A && e.Control) { e.Handled = true; lv.BeginUpdate(); foreach (ListViewItem i in lv.Items) i.Selected = true; lv.EndUpdate(); } };
-            var hint2 = new Label { Text = "Doppelklick: Titel, Genre und Jahr ändern. \"Favorit\" oder Leertaste: als Favorit markieren. Das Tool merkt sich beides in Spiele.ini.\nRot heißt nicht erkannt oder kaputt, Orange über einen ähnlichen Namen gefunden. Stimmt ein oranges Spiel, markieren und auf \"Stimmt so\" klicken.", ForeColor = Dim }; Place(games, hint2, 220, 569, 896, 36);
-            var back2 = Btn(games, new Button(), "Zurück zur Festplatte", 8, 566, 200, 40); back2.Click += (s, e) => tabs.SelectedTab = page;
+            var hint2 = new Label { Text = "Doppelklick: Titel, Genre und Jahr ändern. \"Favorit\" oder Leertaste: als Favorit markieren. \"Gekauft\": mit Datum merken. Alles steht in Spiele.ini.\nRot heißt nicht erkannt oder kaputt, Orange über einen ähnlichen Namen gefunden. Stimmt ein oranges Spiel, markieren und auf \"Stimmt so\" klicken.", ForeColor = Dim }; Place(games, hint2, 220, 604, 896, 36);
+            var back2 = Btn(games, new Button(), "Zurück zur Festplatte", 8, 604, 200, 40); back2.Click += (s, e) => tabs.SelectedTab = page;
             tGames.TextChanged += (s, e) => reading = GamesText(); tDemos.TextChanged += (s, e) => reading = GamesText(); reading = GamesText();
 
             // 2 Größe
-            var g2 = Box("2  Wie groß?", 8, 308, 600, 160);
+            var g2 = Box("2  Wie groß?", 8, 306, 600, 168);
             var x = 14;
             foreach (var s in new[] { new { t = "512 MB", v = 512 }, new { t = "1 GB", v = 1024 }, new { t = "2 GB", v = 2048 }, new { t = "4 GB", v = 4096 }, new { t = "8 GB", v = 8192 }, new { t = "16 GB", v = 16384 } })
             {
@@ -258,8 +267,9 @@ namespace EasyAmigaHdf
             }
             Num(g2, nSize, 446, 30, 90, HdfBuilder.MinMb, HdfBuilder.MaxMb, 4096); Lab(g2, "MB", 542, 33);
             Lab(g2, "davon Workbench (DH0):", 14, 74); Num(g2, nSys, 160, 71, 80, 32, HdfBuilder.MaxMb - 32, 1024); Lab(g2, "MB", 246, 74);
-            cOne.Text = "alles in einer Partition"; Place(g2, cOne, 300, 72, 200, 22);
-            Place(g2, lParts, 14, 99, 574, 36); lParts.ForeColor = Dim;
+            cOne.Text = "alles in einer Partition"; Place(g2, cOne, 300, 72, 180, 22);
+            Place(g2, lParts, 14, 99, 574, 32); lParts.ForeColor = Dim; Place(g2, lUse, 14, 132, 574, 32);
+            Btn(g2, bFit, "Passend", 492, 69, 94, 27); bFit.Click += (s, e) => Fit(); tip.SetToolTip(bFit, "Stellt die kleinste Größe ein, in die deine Spiele, Tools und Dateien passen, mit etwas Platz für Spielstände.");
 
             // 3 Ziel
             var g3 = Box("3  Wohin?", 8, 478, 600, 108);
@@ -272,9 +282,7 @@ namespace EasyAmigaHdf
             bar.SetBounds(378, 616, 230, 22); page.Controls.Add(bar);
 
             log.Multiline = true; log.ReadOnly = true; log.ScrollBars = ScrollBars.Vertical; log.BackColor = Color.FromArgb(17, 17, 17); log.ForeColor = Color.FromArgb(220, 220, 220);
-            log.Font = new Font("Consolas", 9f); log.BorderStyle = BorderStyle.FixedSingle; log.SetBounds(620, 528, 500, 122); page.Controls.Add(log);
-            gi = Box("Wofür ist das?", 620, 432, 500, 90); Place(gi, lInfo, 14, 20, 370, 66); lInfo.Text = "Fahr mit der Maus über ein Programm oder klick es an, dann steht hier, wofür es gut ist."; lInfo.ForeColor = Dim;
-            var bInfo = Btn(gi, new Button(), "Alle ...", 392, 54, 94, 27); bInfo.Click += (s, e) => AllInfos(); tip.SetToolTip(bInfo, "Zeigt alle Programme mit Erklärung, deine Auswahl zuerst.");
+            log.Font = new Font("Consolas", 9f); log.BorderStyle = BorderStyle.FixedSingle; log.SetBounds(620, 520, 500, 130); page.Controls.Add(log);
 
             inputs.AddRange(new Control[] { g0, bCard, g1, g2, g3, gx, gp, cProf, bProfSave, bProfDel }); inputs.AddRange(confBoxes);
 
@@ -297,7 +305,7 @@ namespace EasyAmigaHdf
                 try { Process.Start("notepad.exe", "\"" + f + "\""); Say("Downloads.ini geöffnet. Nach dem Speichern auf \"Neu laden\" klicken."); }
                 catch (System.ComponentModel.Win32Exception) { Warn("Der Editor startet nicht. Die Datei liegt hier:\n" + f); }
             };
-            bReload.Click += async (s, e) => { Say("Lese die Ordner neu ein."); Downloads.Load(); ListProfiles(); await ScanDisks(); if (disks != null) Say(lDisks.Text.Replace("\r\n", " ")); await ScanTools(); await ScanKick(); };
+            bReload.Click += async (s, e) => { Say("Lese die Ordner neu ein."); sized.Clear(); var _u = Use(); Downloads.Load(); ListProfiles(); await ScanDisks(); if (disks != null) Say(lDisks.Text.Replace("\r\n", " ")); await ScanTools(); await ScanKick(); };
             bTools.Click += (s, e) =>
             {
                 var d = PickFolder("Ordner mit deinen eigenen Amiga-Programmen (LHA, LZX oder Programmordner). Sie landen am Amiga in Programs.", tTools.Text);
@@ -307,7 +315,7 @@ namespace EasyAmigaHdf
                 if (Directory.Exists(k)) tKick.Text = k;
             };
             bToolsX.Click += (s, e) => tTools.Text = "";
-            tTools.TextChanged += async (s, e) => await ScanTools();
+            tTools.TextChanged += async (s, e) => await ScanTools(); foreach (var q in new[] { tTools, tGames, tDemos, tExtra }) q.TextChanged += (s, e) => { var _ = Use(); };
             foreach (var c in new[] { cOpus, cWhd, cLha }) c.CheckedChanged += (s, e) => Enabled_();
             cWhd.CheckedChanged += (s, e) => { if (!locking && !cWhd.Checked) adds["whdwrapper"].Checked = false; };
             bKick.Click += (s, e) => { var d = PickFolder("Ordner mit deinen Kickstart-ROMs. WHDLoad braucht vor allem 1.3 (A500) und 3.1 (A1200).", tKick.Text); if (d != null) { tKick.Text = d; cWhd.Checked = true; } };
@@ -316,7 +324,7 @@ namespace EasyAmigaHdf
             bList.Click += (s, e) => ShowDisks();
             bGo.Click += async (s, e) => await Go();
             tAdf.TextChanged += async (s, e) => await ScanDisks();
-            rOs.CheckedChanged += (s, e) => { Enabled_(); Parts(); };
+            rOs.CheckedChanged += (s, e) => { Enabled_(); Parts(); var _ = Use(); };
             cDesk.SelectedIndexChanged += (s, e) =>
             {
                 if (applying) return;
@@ -360,7 +368,7 @@ namespace EasyAmigaHdf
             PerformLayout();
 
             tTarget.Text = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "dh0.hdf");
-            cOpus.Checked = cWhd.Checked = cLha.Checked = true; adds["whdwrapper"].Checked = true;
+            cOpus.Checked = cWhd.Checked = cLha.Checked = true; adds["whdwrapper"].Checked = adds["cfcard"].Checked = true;
             Downloads.Load(); ListProfiles();
             LoadSettings();
             if (tKick.Text == "") { var _k = ScanKick(); }
@@ -463,7 +471,7 @@ namespace EasyAmigaHdf
                 if (c.Tag == null) c.Tag = c.Text;
                 if (stop) { if (c.Checked || !before.ContainsKey(b.Key)) before[b.Key] = c.Checked; c.Checked = false; c.Enabled = false; locked.Add(b.Key); }
                 else if (locked.Remove(b.Key)) { c.Enabled = true; c.Checked = before.ContainsKey(b.Key) && before[b.Key]; before.Remove(b.Key); }
-                c.Text = (stop ? ((string)c.Tag).Replace("LHA-Entpacker", "LhA") : (string)c.Tag) + (!stop ? "" : has ? " (dabei)" : " (geht nicht)");
+                c.Text = (stop ? ((string)c.Tag).Replace("LHA-Entpacker", "LhA").Replace("CF-Karte PCMCIA", "CF-Karte") : (string)c.Tag) + (!stop ? "" : has ? " (dabei)" : " (geht nicht)");
             }
             locking = false; cScreen.Enabled = adds["picasso96"].Checked; AgaText(); WlanText(); emu.Fat = adds["fat32"].Checked;
             // iGame ohne MUI geht nur, wenn ClassicWB MUI mitbringt
@@ -473,10 +481,57 @@ namespace EasyAmigaHdf
 
         void Enabled_() { foreach (Control c in new Control[] { tAdf, bAdf, cDesk, bList, bReload }) c.Enabled = rOs.Checked; if (gx != null && running == null) { gx.Enabled = gp.Enabled = rOs.Checked; foreach (var g in confBoxes) g.Enabled = rOs.Checked; } NeedText(); tKick.Enabled = bKick.Enabled = lKick.Enabled = cWhd.Checked; var _ = ScanTools(); }
 
+        // ---------- Wie viel Platz gebraucht wird ----------
+        readonly Dictionary<string, long> sized = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);   // schon gezählte Ordner
+        long useSys, usePlay, useTools, useOwn; int useNo; bool useKnown; CancellationTokenSource useStop;
+        long UseWork { get { return usePlay + useTools + useOwn; } }
+
+        /// <summary>Zählt im Hintergrund, die Ordner können auf dem Netzlaufwerk liegen.</summary>
+        async Task Use()
+        {
+            var no = ++useNo; if (useStop != null) useStop.Cancel(); var stop = useStop = new CancellationTokenSource(); useKnown = false; UseText();
+            await Task.Delay(500); if (no != useNo || IsDisposed) return;
+            string g = cPlay.Checked ? tGames.Text.Trim() : "", d = cPlay.Checked ? tDemos.Text.Trim() : "", x = tExtra.Text.Trim(), t = rOs.Checked ? tTools.Text.Trim() : "";
+            Func<string, string, Func<long>, long> get = (kind, dir, f) => { if (dir == "") return 0; long n; lock (sized) if (sized.TryGetValue(kind + dir, out n)) return n; n = Directory.Exists(dir) ? f() : 0; lock (sized) sized[kind + dir] = n; return n; };
+            Func<string, bool, long> folder = (dir, unpack) => get(unpack ? "u" : "r", dir, () => Platz.Folder(new DirectoryInfo(dir), unpack, stop.Token));
+            try
+            {
+                var r = await Task.Run(() => new[] { folder(g, true) + folder(d, true), get("t", t, () => OwnTools.Find(t).Sum(p => Directory.Exists(p) ? Platz.Folder(new DirectoryInfo(p), false, stop.Token) : Platz.Unpacked(new FileInfo(p)))), folder(x, false) });
+                if (no != useNo || IsDisposed) return; usePlay = r[0]; useTools = r[1]; useOwn = r[2]; useKnown = true; UseText();
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException || e is NotSupportedException || e is System.Security.SecurityException) { }
+        }
+
+        static long Meg(long bytes) { return (bytes + 1048575) / 1048576; }
+
+        void UseText()
+        {
+            if (!useKnown) { lUse.ForeColor = Dim; lUse.Text = "Rechne aus, wie viel Platz du brauchst ..."; bFit.Enabled = false; return; }
+            bFit.Enabled = true; long s = (long)nSize.Value, y = (long)nSys.Value, sys = Meg(useSys), work = Meg(UseWork); var one = cOne.Checked;
+            var parts = new[] { new { n = "Spiele", v = usePlay }, new { n = "Tools", v = useTools }, new { n = "eigene", v = useOwn } }.Where(q => q.v > 0).ToList();
+            var t = "Gebraucht etwa: Workbench " + Mb(sys) + ", Work " + Mb(work) + (parts.Count == 0 ? "" : parts.Count == 1 ? " (" + parts[0].n + ")" : " (" + string.Join(", ", parts.Select(q => q.n + " " + Mb(Meg(q.v)))) + ")");
+            long room = one ? s - sys - work : s - y - work, sroom = one ? room : y - sys;
+            var bad = room < 0 || sroom < 0; lUse.ForeColor = bad ? Red : Green;
+            lUse.Text = (one ? (bad ? "Das reicht nicht, es fehlen " + Mb(-room) + "." : "Passt, etwa " + Mb(room) + " bleiben frei.") : room < 0 ? "Work ist zu klein, es fehlen " + Mb(-room) + "." : sroom < 0 ? "Die Workbench-Partition ist zu klein, es fehlen " + Mb(-sroom) + "." : "Passt, auf Work bleiben etwa " + Mb(room) + " frei.") + "\r\n" + t;
+        }
+
+        static long SystemFor(long s) { return s >= 3500 ? 1024 : s >= 900 ? 512 : s >= 256 ? 200 : Math.Max(32, s / 2); }
+
+        /// <summary>Kleinste Kartengröße, in die alles passt, mit Reserve für Spielstände.</summary>
+        void Fit()
+        {
+            long sys = Meg(useSys) * 5 / 4 + 20, work = Meg(UseWork) * 21 / 20 + 50; var one = cOne.Checked; var max = Dev.Old ? Target.OldMaxMb : HdfBuilder.MaxMb;
+            Func<long, bool> ok = s => s <= max && (one ? s >= sys + work : SystemFor(s) >= sys && s - SystemFor(s) >= work);
+            var hit = sizes.Select(b => Dev.CardMb((int)b.Tag)).Where(ok).DefaultIfEmpty(0).Min(); if (hit == 0) { var s = (1024 + sys + work + 999) / 1000 * 1000; if (ok(s)) hit = s; }
+            if (hit == 0) { Warn("So viel passt nicht auf eine Festplatte" + (Dev.Old ? " mit Kickstart 3.1, da gehen höchstens " + Target.OldMaxMb + " MB" : "") + ". Nimm weniger Spiele."); return; }
+            nSize.Value = hit; SuggestSystem(); Say("Größe eingestellt: " + Mb(hit) + ".");
+        }
+
         void SuggestSystem()
         {
             var s = (long)nSize.Value;
-            nSys.Value = s >= 3500 ? 1024 : s >= 900 ? 512 : s >= 256 ? 200 : Math.Max(32, s / 2);
+            nSys.Value = SystemFor(s);
         }
 
         void Parts()
@@ -494,7 +549,7 @@ namespace EasyAmigaHdf
             else if (s > 8192) t += "\r\nÜber 8 GB ist noch nicht getestet.";
             else if (Dev.Real && sizes.Any(b => Dev.CardMb((int)b.Tag) == s)) t += "\r\nPasst auf eine Karte mit " + sizes.First(b => Dev.CardMb((int)b.Tag) == s).Text + ". Karten haben immer etwas weniger, als draufsteht.";
             else if (!Dev.Real && HdfBuilder.ImageBytes(s) >= 4294967295) t += "\r\nFür den NanoMig muss die SD-Karte exFAT haben, FAT32 kann nur Dateien bis 4 GB.";
-            lParts.Text = t;
+            lParts.Text = t; UseText();
         }
         static string Mb(long m) { return m >= 1024 ? (m / 1024.0).ToString("0.##") + " GB" : m + " MB"; }
 
@@ -576,6 +631,9 @@ namespace EasyAmigaHdf
             if (Dev.CpuLibs) want.Add(Package.CpuLibs);
             NeedText(); var pl = Package.Places(dir); var get = want.Count(x => x.FindLocal(pl) == null);
             lAdds.Text = want.Count == 0 ? "Haken setzen, das Tool lädt alles Nötige aus dem Netz." : get == 0 ? "Alles schon geladen." : "Lädt beim Erstellen " + (get == 1 ? "ein Archiv" : get + " Archive") + " aus dem Netz.";
+            // Grob: die leere Workbench gemessen, dazu die Programme ungefähr so groß wie ausgepackt
+            useSys = !rOs.Checked ? 0 : (Cwb == "LITE" ? 48 : Cwb != null ? 42 : cDesk.SelectedIndex == 1 ? 14 : 10) * 1048576L + (cWhd.Checked ? 3145728 : 0) + await Task.Run(() => want.Where(x => !x.Key.StartsWith("ClassicWB") && !x.Key.StartsWith("SpieleDb")).Sum(x => { var f = x.FindLocal(pl); return f == null ? 1048576 : Platz.Unpacked(new FileInfo(f)); }));
+            if (no != toolsNo) return; if (useKnown) UseText();
             lAdds.ForeColor = want.Count > 0 && get == 0 ? Green : Dim;
 
             if (dir == "") { lPack.Text = "Nur für eigene Programme, die oben nicht stehen. Kann leer bleiben."; lPack.ForeColor = Dim; }
@@ -584,7 +642,7 @@ namespace EasyAmigaHdf
             {
                 var own = await Task.Run(() => OwnTools.Find(dir));
                 if (no != toolsNo) return;
-                lPack.Text = own.Count == 0 ? "Keine eigenen Programme drin." : "Kommt nach Programs: " + string.Join(", ", own.Take(4).Select(x => Path.GetFileName(x))) + (own.Count > 4 ? " und " + (own.Count - 4) + " weitere" : "");
+                lPack.Text = own.Count == 0 ? "Keine eigenen Programme drin." : "Kommt nach Work/Tools: " + string.Join(", ", own.Take(4).Select(x => Path.GetFileName(x))) + (own.Count > 4 ? " und " + (own.Count - 4) + " weitere" : "");
                 lPack.ForeColor = own.Count == 0 ? Dim : Green;
             }
         }
@@ -615,7 +673,7 @@ namespace EasyAmigaHdf
         async Task GamesText()
         {
             listed = false; var id = ++gameScan; if (reader != null) reader.Cancel(); var stop = reader = new CancellationTokenSource(); rows.Clear(); ShowRows();
-            string d = tGames.Text.Trim(), dd = tDemos.Text.Trim(); Action<string, string, Color> show = (l, k, c) => { lGames.Text = l; lGames1.Text = k; lGames.ForeColor = lGames1.ForeColor = c; };
+            string d = tGames.Text.Trim(), dd = tDemos.Text.Trim(); Action<string, string, Color> show = (l, k, c) => { lGames.Text = l; lGames.ForeColor = c; brief1 = k; color1 = c; PlayText(); };
             if (!AnyGames) { show("Noch kein Ordner gewählt.", "keine, Ordner im Tab GAMES wählen", Dim); return; }
             show("Suche ...", "Suche ...", Dim); await Task.Delay(300); if (id != gameScan) return;
             Func<string, string> look = x => { try { return Directory.Exists(x) ? Spiele.Info(x) : null; } catch (Exception e) when (e is IOException || e is ArgumentException || e is UnauthorizedAccessException || e is NotSupportedException) { return null; } };
@@ -637,6 +695,9 @@ namespace EasyAmigaHdf
             catch (OperationCanceledException) { }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is UserException) { if (id == gameScan && !IsDisposed) show("Die Liste geht gerade nicht: " + e.Message, brief, Red); }
         }
+
+        string brief1 = ""; Color color1 = Dim;
+        void PlayText() { lGames1.Text = cPlay.Checked || !AnyGames ? brief1 : "bleiben weg (" + brief1 + ")"; lGames1.ForeColor = cPlay.Checked ? color1 : Dim; cPlay.Enabled = AnyGames; }
 
         void CountText(bool noDb)
         {
@@ -664,10 +725,10 @@ namespace EasyAmigaHdf
         }
 
         void Refill() { var top = lv.TopItem == null ? 0 : lv.TopItem.Index; ShowRows(); CountText(false); if (lv.Items.Count > 0) lv.TopItem = lv.Items[Math.Min(top, lv.Items.Count - 1)]; }
-        readonly CheckBox cFav = new CheckBox(); readonly Button bFav = new Button();
+        readonly CheckBox cFav = new CheckBox(); readonly Button bFav = new Button(); readonly CheckBox cBought = new CheckBox(); readonly Button bBought = new Button();
 
         /// <summary>Der Stern für Favoriten, gezeichnet, weil ihn nicht jede Schrift hat.</summary>
-        static ImageList Star()
+        public static ImageList Star()
         {
             var b = new Bitmap(16, 16, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
             using (var g = Graphics.FromImage(b)) using (var p = new SolidBrush(Color.FromArgb(215, 150, 0)))
@@ -678,18 +739,18 @@ namespace EasyAmigaHdf
             var l = new ImageList { ImageSize = new Size(16, 16), ColorDepth = ColorDepth.Depth32Bit }; l.Images.Add(b); return l;
         }
 
-        /// <summary>Sind alle markierten schon Favorit, kommen sie heraus, sonst kommen alle dazu.</summary>
-        void Favorite()
+        /// <summary>Sind alle markierten schon Favorit (oder gekauft), kommen sie heraus, sonst kommen alle dazu.</summary>
+        void Favorite(bool fav = true)
         {
-            var l = lv.SelectedItems.Cast<ListViewItem>().Select(i => (Spiele.Row)i.Tag).Where(r => !r.Broken).ToList(); if (l.Count == 0) return; var on = l.Any(r => !r.Fav); var keys = new HashSet<string>(l.Select(r => r.Key), StringComparer.OrdinalIgnoreCase);
-            try { mine.Fav(keys, on); }
-            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Warn("Der Favorit lässt sich nicht speichern:\n" + e.Message); return; }
-            foreach (var q in rows.Where(q => !q.Broken && keys.Contains(q.Key))) q.Fav = on;
+            var l = lv.SelectedItems.Cast<ListViewItem>().Select(i => (Spiele.Row)i.Tag).Where(r => !r.Broken).ToList(); if (l.Count == 0) return; var on = l.Any(r => fav ? !r.Fav : r.Bought == ""); var keys = new HashSet<string>(l.Select(r => r.Key), StringComparer.OrdinalIgnoreCase);
+            try { if (fav) mine.Fav(keys, on); else mine.Bought(keys, on); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Warn("Das lässt sich nicht speichern:\n" + e.Message); return; }
+            foreach (var q in rows.Where(q => !q.Broken && keys.Contains(q.Key))) if (fav) q.Fav = on; else q.Bought = mine.Bought(q.Key);
             Refill();
             foreach (ListViewItem i in lv.Items) if (l.Contains((Spiele.Row)i.Tag)) { i.Selected = true; if (i.Tag == l[0]) i.Focused = true; }
         }
 
-        void FineText() { bFav.Enabled = lv.SelectedItems.Count > 0; bFine.Enabled = lv.SelectedItems.Count > 0 && lv.SelectedItems.Cast<ListViewItem>().Any(i => ((Spiele.Row)i.Tag).Like); }
+        void FineText() { bFav.Enabled = bBought.Enabled = lv.SelectedItems.Count > 0; bFine.Enabled = lv.SelectedItems.Count > 0 && lv.SelectedItems.Cast<ListViewItem>().Any(i => ((Spiele.Row)i.Tag).Like); }
 
         /// <summary>Markierte Spiele mit ähnlichem Namen so übernehmen, wie sie in der Liste stehen.</summary>
         void Confirm()
@@ -703,9 +764,9 @@ namespace EasyAmigaHdf
 
         void ShowRows()
         {
-            Func<Spiele.Row, string[]> cells = r => new[] { "", r.Title, r.Genre, r.Year > 0 ? r.Year.ToString() : "", r.Players > 0 ? r.Players.ToString() : "", r.Chipset, r.State, r.File };
-            var l = rows.Where(r => !cMiss.Checked && !cLike.Checked && !cFav.Checked || cFav.Checked && r.Fav || cMiss.Checked && r.Bad || cLike.Checked && r.Like).Select(r => new { r, c = cells(r) }).ToList();
-            var o = lvSort == 4 ? l.OrderBy(q => q.r.Players) : lvSort == 0 ? l.OrderBy(q => q.r.Fav ? 0 : 1).ThenBy(q => q.r.Title, StringComparer.CurrentCultureIgnoreCase) : l.OrderBy(q => q.c[lvSort] ?? "", StringComparer.CurrentCultureIgnoreCase); l = (lvDown ? o.Reverse() : o).ToList();
+            Func<Spiele.Row, string[]> cells = r => new[] { "", r.Title, r.Genre, r.Year > 0 ? r.Year.ToString() : "", r.Players > 0 ? r.Players.ToString() : "", r.Chipset, NewPage.Day(r.Bought), r.State, r.File };
+            var l = rows.Where(r => !cMiss.Checked && !cLike.Checked && !cFav.Checked && !cBought.Checked || cBought.Checked && r.Bought != "" || cFav.Checked && r.Fav || cMiss.Checked && r.Bad || cLike.Checked && r.Like).Select(r => new { r, c = cells(r) }).ToList();
+            var o = lvSort == 4 ? l.OrderBy(q => q.r.Players) : lvSort == 6 ? l.OrderByDescending(q => q.r.Bought).ThenBy(q => q.r.Title, StringComparer.CurrentCultureIgnoreCase) : lvSort == 0 ? l.OrderBy(q => q.r.Fav ? 0 : 1).ThenBy(q => q.r.Title, StringComparer.CurrentCultureIgnoreCase) : l.OrderBy(q => q.c[lvSort] ?? "", StringComparer.CurrentCultureIgnoreCase); l = (lvDown ? o.Reverse() : o).ToList();
             lv.BeginUpdate(); lv.Items.Clear(); lv.Items.AddRange(l.Select(q => new ListViewItem(q.c.Select(z => z ?? "").ToArray()) { Tag = q.r, ImageIndex = q.r.Fav ? 0 : -1, ForeColor = q.r.Bad ? Red : q.r.Like ? Amber : lv.ForeColor }).ToArray()); lv.EndUpdate(); FineText();
         }
 
@@ -729,7 +790,8 @@ namespace EasyAmigaHdf
             lAga.Text = no ? "Zurzeit abgeschaltet. Am Amiga 600 mit Pi Zero 2 W startet der Amiga danach mit Fehlern." : found != null ? "Gefunden" + (f == "" || Directory.Exists(f) ? ": " + Path.GetFileName(found) : ".") + (on ? " Kommt nach Work." + (emu.Version == 1 ? " Braucht Emu68 26.0, eingestellt ist 1.0.7." : "") : " Oben noch anhaken.") : f != "" ? "Die Datei gibt es nicht." : on ? "Bitte die heruntergeladene Datei wählen." : "Für AGA-Spiele auf Amiga 500 und 600 mit PiStorm.";
         }
 
-        readonly TextBox tIb = new TextBox(); readonly Button bIb = new Button(), bIbX = new Button(); readonly ComboBox cQuit = new ComboBox(); readonly CheckBox cSave = new CheckBox(); readonly TextBox tSave = new TextBox(); readonly Label lQuit = new Label(), lInfo = new Label(); GroupBox gi;
+        readonly TextBox tIb = new TextBox(); readonly Button bIb = new Button(), bIbX = new Button(); readonly ComboBox cQuit = new ComboBox(); readonly CheckBox cSave = new CheckBox(); readonly TextBox tSave = new TextBox(); readonly Label lQuit = new Label(), lInfo = new Label(); readonly Panel gi = new Panel(); readonly Label lInfoT = new Label();
+        readonly CheckBox cPlay = new CheckBox { Checked = true }; readonly Label lUse = new Label(); readonly Button bFit = new Button();
 
         void QuitText()
         {
@@ -748,6 +810,7 @@ namespace EasyAmigaHdf
             { "copyicon", "Befehl für die Shell. Gibt einer Datei oder Schublade das Bild von einem anderen Icon." },
             { "govd", "Mehrere Workbench-Oberflächen, zwischen denen du umschaltest. Einstellungen in Prefs/GoVD-conf." },
             { "noclick", "Das Diskettenlaufwerk klickt nicht mehr, wenn keine Diskette drin ist. Klickt es trotzdem weiter, lass NoClick weg, sonst kann das Laufwerk Schaden nehmen." },
+            { "cfcard", "Für eine CF-Karte im PCMCIA-Schacht an der Seite, nicht für die eingebaute. Sie muss mit FAT32 formatiert sein und erscheint dann auf der Workbench. Nur A600 und A1200." },
             { "ibrowse", "Browser fürs Internet. MUI, AmiSSL 6 (für https) und OpenURL kommen mit. Braucht WLAN oder ein anderes Netzwerk. Ohne Key läuft er als Demo." },
             { "wlan", "Bringt den Amiga über das WLAN vom Raspberry Pi ins Netz." }, { "smb", "Öffnet einen freigegebenen Ordner vom PC oder NAS als Laufwerk auf der Workbench. Braucht WLAN." },
             { "picasso96", "Grafiktreiber: Programme laufen in hoher Auflösung über den HDMI-Anschluss vom Raspberry Pi." }, { "fat32", "Der Amiga liest und beschreibt damit die SD-Karte im Raspberry Pi, gut zum Übertragen von Dateien." },
@@ -756,8 +819,7 @@ namespace EasyAmigaHdf
         void InfoText(string key)
         {
             string t; if (running != null || !Infos.TryGetValue(key, out t)) return;
-            if (!gi.Visible) { var end = log.Bottom; var top = gi.Bottom + 6; log.SetBounds(log.Left, top, log.Width, end - top); gi.Visible = true; }
-            gi.Text = "Wofür ist das?  " + Name_(key); lInfo.ForeColor = Color.Black; lInfo.Text = t;
+            lInfoT.Text = "Wofür ist das?  " + Name_(key); lInfo.Text = t;
         }
         string Name_(string key) { var a = Addon.All.FirstOrDefault(q => q.Key == key); return a != null ? a.Name : key == "opus" ? "Directory Opus" : key == "lha" ? "LHA-Entpacker" : "WHDLoad"; }
 
@@ -809,7 +871,7 @@ namespace EasyAmigaHdf
             var j = new HdfJob
             {
                 Target = tTarget.Text.Trim(), SizeMb = (long)nSize.Value, SystemMb = cOne.Checked ? 0 : (long)nSys.Value,
-                InstallOs = rOs.Checked, AdfFolder = tAdf.Text.Trim(), GlowIcons = cDesk.SelectedIndex == 1, ClassicWb = Cwb, ExtraFolder = tExtra.Text.Trim(), GamesFolder = tGames.Text.Trim(), DemosFolder = tDemos.Text.Trim(), GamesDb = cDb.Checked, IbKey = tIb.Text.Trim(), QuitKey = Extras.QuitCodes[cQuit.SelectedIndex], SavePath = cSave.Checked ? tSave.Text.Trim() : "",
+                InstallOs = rOs.Checked, AdfFolder = tAdf.Text.Trim(), GlowIcons = cDesk.SelectedIndex == 1, ClassicWb = Cwb, ExtraFolder = tExtra.Text.Trim(), GamesFolder = cPlay.Checked ? tGames.Text.Trim() : "", DemosFolder = cPlay.Checked ? tDemos.Text.Trim() : "", GamesDb = cDb.Checked, IbKey = tIb.Text.Trim(), QuitKey = Extras.QuitCodes[cQuit.SelectedIndex], SavePath = cSave.Checked ? tSave.Text.Trim() : "",
                 ToolsFolder = tTools.Text.Trim(), Opus = cOpus.Checked,
                 Lha = cLha.Checked, Whdload = cWhd.Checked, KickFolder = tKick.Text.Trim(), Addons = AddKeys(), For = Dev, Stack = cStack.SelectedIndex, RoadshowPath = tRoad.Text.Trim(), Ssid = tSsid.Text.Trim(), WlanKey = tKey.Text, Share = smb, Screen = cScreen.SelectedIndex, AgaStormPath = aga ? emu.FindAga() : null, OldEmu68 = emu.Version == 1
             };
@@ -828,7 +890,7 @@ namespace EasyAmigaHdf
             Save(); Downloads.Load();
             running = new CancellationTokenSource();
             foreach (var c in inputs) c.Enabled = false;
-            bGo.Text = "Abbrechen"; if (gi.Visible) { log.SetBounds(gi.Left, gi.Top, gi.Width, log.Bottom - gi.Top); gi.Visible = false; } log.Clear(); bar.Value = 0;
+            bGo.Text = "Abbrechen"; log.Clear(); bar.Value = 0;
             if (reading != null && !reading.IsCompleted) { Say("Warte auf die Spieleliste ..."); if (reader != null) reader.Cancel(); await reading; }   // sonst laden beide zugleich die Datenbank
             string error = null; var stopped = false;
             try
@@ -880,7 +942,7 @@ namespace EasyAmigaHdf
             var l = new List<KeyValuePair<string, string>>();
             Action<string, object> add = (k, v) => l.Add(new KeyValuePair<string, string>(k, v is bool ? ((bool)v ? "ja" : "nein") : Convert.ToString(v, System.Globalization.CultureInfo.InvariantCulture)));
             add("modell", Target.Models[Dev.Model]); add("prozessor", Target.Cpus[Dev.Cpu]); add("kickstart_version", Target.Kicks[Dev.Kick]);
-            add("amigaos_installieren", rOs.Checked); add("adf_ordner", tAdf.Text); add("workbench", Desks[cDesk.SelectedIndex]); add("work_ordner", tExtra.Text); add("spiele_ordner", tGames.Text); add("demos_ordner", tDemos.Text); add("spiele_datenbank", cDb.Checked); bool wr; add("whdloadwrapper", adds["whdwrapper"].Checked || locked.Contains("whdwrapper") && before.TryGetValue("whdwrapper", out wr) && wr); add("quittaste", Extras.QuitValues[cQuit.SelectedIndex]); add("ibrowse_key", tIb.Text.Trim()); add("spielstaende", cSave.Checked); add("spielstaende_ordner", tSave.Text.Trim());
+            add("amigaos_installieren", rOs.Checked); add("adf_ordner", tAdf.Text); add("workbench", Desks[cDesk.SelectedIndex]); add("work_ordner", tExtra.Text); add("spiele_ordner", tGames.Text); add("demos_ordner", tDemos.Text); add("spiele_auf_karte", cPlay.Checked); add("spiele_datenbank", cDb.Checked); bool wr, wc; add("whdloadwrapper", adds["whdwrapper"].Checked || locked.Contains("whdwrapper") && before.TryGetValue("whdwrapper", out wr) && wr); add("cf_karte", adds["cfcard"].Checked || locked.Contains("cfcard") && before.TryGetValue("cfcard", out wc) && wc); add("quittaste", Extras.QuitValues[cQuit.SelectedIndex]); add("ibrowse_key", tIb.Text.Trim()); add("spielstaende", cSave.Checked); add("spielstaende_ordner", tSave.Text.Trim());
             add("groesse_mb", (long)nSize.Value); add("workbench_mb", (long)nSys.Value); add("eine_partition", cOne.Checked); add("ziel", tTarget.Text);
             add("directory_opus", cOpus.Checked); add("whdload", cWhd.Checked); add("lha", cLha.Checked); add("programme", string.Join(",", AddKeys())); add("workbench_monitor", Picasso.Screens[cScreen.SelectedIndex]);
             add("emu68_pistorm", Emu68.Boards[emu.Board]); add("emu68_kickstart", emu.RomPath); add("aga_storm_datei", emu.AgaPath); add("sd_ordner", emu.OwnPath); add("netzwerk", Netz.Stacks[cStack.SelectedIndex]); add("roadshow_ordner", tRoad.Text.Trim()); add("wlan_name", tSsid.Text.Trim()); add("wlan_passwort", Netz.Hide(tKey.Text)); var sh = Share; add("smb_adresse", sh.Host); add("smb_freigabe", sh.Share); add("smb_nutzer", sh.User); add("smb_passwort", Netz.Hide(tPass.Text));
@@ -892,8 +954,8 @@ namespace EasyAmigaHdf
 
         void Apply(IEnumerable<KeyValuePair<string, string>> values)
         {
-            applying = true; var wrap = true;   // steht nichts da, ist der WHDLoadWrapper an, auch bei Profilen aus älteren Versionen
-            tGames.Text = tDemos.Text = ""; cDb.Checked = true;
+            applying = true; var cf = true; var wrap = true;   // steht nichts da, ist der WHDLoadWrapper an, auch bei Profilen aus älteren Versionen
+            tGames.Text = tDemos.Text = ""; cDb.Checked = cPlay.Checked = true;
             cModel.SelectedIndex = 0; cCpu.SelectedIndex = 1; cKick.SelectedIndex = 0;   // Profile bis Version 1.5 waren für den NanoMig
             var pic = new Picture(); emu.Version = 0; cScreen.SelectedIndex = Picasso.Standard;
             foreach (var z in values)
@@ -931,10 +993,12 @@ namespace EasyAmigaHdf
                     case "adf_ordner": case "adf": tAdf.Text = v; break;
                     case "work_ordner": case "eigene": tExtra.Text = v; break;
                     case "spiele_ordner": tGames.Text = v; break;
+                    case "spiele_auf_karte": cPlay.Checked = on; break;
                     case "demos_ordner": tDemos.Text = v; break;
                     case "spielstaende": cSave.Checked = on; break;
                     case "spielstaende_ordner": tSave.Text = v; break;
                     case "whdloadwrapper": wrap = on; break;
+                    case "cf_karte": cf = on; break;
                     case "ibrowse_key": tIb.Text = v; break;
                     case "quittaste": cQuit.SelectedIndex = Math.Max(0, Array.IndexOf(Extras.QuitValues, v)); break;
                     case "spiele_datenbank": cDb.Checked = on; break;
@@ -959,7 +1023,7 @@ namespace EasyAmigaHdf
                     case "profil": cProf.Text = v; break;
                 }
             }
-            adds["whdwrapper"].Checked = wrap && cWhd.Checked;
+            adds["whdwrapper"].Checked = wrap && cWhd.Checked; adds["cfcard"].Checked = cf;   // auch bei Profilen aus älteren Versionen an
             foreach (var k in locked) before[k] = boxes[k].Checked;   // sonst kommen beim Entsperren die Haken von vorher zurück
             emu.Pic = pic; applying = false;
             Device();
@@ -1047,7 +1111,7 @@ namespace EasyAmigaHdf
         [STAThread]
         static int Main(string[] a)
         {
-            if (a.Length >= 6 && a[0] == "--build" || a.Length == 3 && a[0] == "--karte-datei" || a.Length >= 4 && a[0] == "--emu68-datei") return Cli.Run(a);
+            if (a.Length >= 6 && a[0] == "--build" || a.Length >= 4 && a[0] == "--paket" || a.Length == 3 && a[0] == "--karte-datei" || a.Length >= 4 && a[0] == "--emu68-datei") return Cli.Run(a);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             if (a.Length == 2 && a[0] == "--karte") return CardForm.Start(a[1], a[1]);

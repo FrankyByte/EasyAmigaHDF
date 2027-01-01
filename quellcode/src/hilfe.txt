@@ -201,9 +201,14 @@ Adressen
 
 Zieht ein Programm im Netz um, änderst du seine Adresse über "Adressen ...". Das öffnet die Datei Downloads.ini. Die Adresse muss direkt auf das Archiv zeigen. Danach speichern und auf "Neu laden" klicken. Löschst du die Datei, legt das Tool sie mit den ursprünglichen Adressen neu an.
 
+Wie groß muss die Festplatte sein?
+
+Unter "Wie groß?" steht, was ungefähr gebraucht wird: die Workbench mit deinen Programmen und auf Work die Spiele, Tools und eigenen Dateien. Archive zählen dabei so viel, wie sie ausgepackt brauchen. Grün heißt, es passt. "Passend" stellt die kleinste Kartengröße ein, in die alles passt.
+Nimmst du im ersten Tab den Haken "Spiele auf Karte" weg, bleiben Spiele und Demos weg. Die Ordner im Tab GAMES bleiben eingestellt.
+
 Tools-Ordner
 
-Nur für deine eigenen Programme, die nicht in der Liste stehen. Leg LHA- oder LZX-Archive oder fertige Programmordner hinein. Das Tool entpackt sie und legt sie auf der Workbench in die Schublade Programs. Braucht ein Programm mehr als das, zum Beispiel Dateien in Libs, musst du sein Installationsprogramm am Amiga selbst starten. Spiele gehören nicht hierhin, dafür ist der Ordner für Work da. Der Tools-Ordner kann leer bleiben.
+Nur für deine eigenen Programme, die nicht in der Liste stehen. Leg LHA- oder LZX-Archive oder fertige Programmordner hinein. Das Tool entpackt sie und legt sie auf Work in die Schublade Tools. Braucht ein Programm mehr als das, zum Beispiel Dateien in Libs, musst du sein Installationsprogramm am Amiga selbst starten. Spiele gehören nicht hierhin, dafür ist der Ordner für Work da. Der Tools-Ordner kann leer bleiben.
 
 ClassicWB
 
@@ -223,6 +228,21 @@ Demos: Der zweite Ordner im Tab GAMES kommt nach Work:Demos (bei nur einer Parti
 
 Favoriten: Im Tab GAMES ein Spiel oder eine Demo markieren und auf "Favorit" klicken oder die Leertaste drücken. Am Amiga stehen sie in AGLaunch auf der ersten Seite. In iGame klickst du links oben auf den Knopf vor "zeige alles", dann kommen die Favoriten. Gespeichert sind sie in Spiele.ini neben dem Programm.
 
+Neue Spiele am PC: ADD NEW Games
+
+In diesem Tab bereitest du neue Spiele vor, zum Beispiel frisch gekaufte von itch.io. Hol sie mit "Ordner" oder "Archive" oder zieh sie ins Fenster. Die Originale bleiben, wo sie sind. Der Haken vorn sagt, was mitkommt. Mit einem Doppelklick änderst du Titel, Genre und Jahr. "Favorit" und "Gekauft" gelten für die markierten Zeilen, bei "Gekauft" merkt sich das Tool das Datum. Alles steht in Spiele.ini.
+Es geht mit WHDLoad-Spielen (LHA, LZX, ZIP oder Ordner) und mit Spielen, die einfach als Programm starten. Bei denen legt das Tool eine igame.data mit dem Namen vom Programm dazu. Reine Disketten (ADF) gehen nicht, die starten nicht von der Festplatte.
+"In den Spiele-Ordner kopieren" legt sie in den Ordner aus dem Tab GAMES, auf Wunsch in einen Unterordner wie _Gekaufte Games. Beim nächsten Erstellen sind sie dabei. Was es dort schon gibt, bleibt unverändert.
+"Als LHA exportieren" macht daraus ein Paket für EasyAddGames am Amiga. Der Unterordner gilt auch dort.
+Im Tab GAMES zeigt der Filter "Gekauft" alle gekauften Spiele. Ein Klick auf die Spalte Gekauft sortiert nach Datum. Für ältere Käufe: Spiele markieren und auf "Gekauft" klicken.
+
+Neue Spiele am Amiga: EasyAddGames
+
+Kommen später Spiele dazu, musst du die Platte nicht neu erstellen. Im Menü Games steht EasyAddGames, das Programm liegt in Programs/EasyAddGames. Oben wählst du das Paket vom PC (die LHA aus dem Tab ADD NEW Games), zum Beispiel auf dem Netzlaufwerk, der SD-Karte oder einer zweiten CF-Karte. Entpacken musst du es nicht. EasyAddGames prüft beim Kopieren jede Datei, ein Spiel mit Fehlern löscht es wieder. Die Spiele kommen nach Work:Games und stehen danach in iGame und AGLaunch, Favoriten auch.
+Eine Schublade mit entpackten Spielen geht auch. Andere LHA-Archive überspringt es. Die entpackst du vorher am Amiga oder machst am PC ein Paket daraus.
+
+Liegen Spiele schon auf der Platte und fehlen nur in der Liste, wählst du oben dieselbe Schublade wie unten. Titel, Genre und Jahr kommen dann aus der Datei Spiele.db, die das Tool am PC aus der Spiele-Datenbank macht. Von jeder geänderten Liste bleibt die alte als .bak. iGame vorher beenden, sonst überschreibt es die neue Liste. Das Programm ist dabei, wenn WHDLoad und dazu iGame oder ClassicWB angehakt sind.
+
 Directory Opus
 
 Kommt nach Tools, mit deutschen Texten. Das Tool nimmt Version 4.17pre21. Ist die nicht erreichbar, nimmt es 4.16. Braucht einen 68020, mit einem 68000 startet er nicht.
@@ -236,6 +256,8 @@ MUI 3.8: Oberfläche, die viele Programme brauchen. Es ist die freie Version, ei
 SysInfo: zeigt Prozessor, Speicher und Tempo.
 ToolsDaemon: eigene Menüs in der Workbench: Tools, Network, Games und Prefs. Es steht nur drin, was du installiert hast. Sie funktionieren auch, wenn ARexx nicht läuft, nur SyncTime und die Onlinesuche brauchen es. Ändern kannst du sie mit Prefs/ToolsPrefs.
 IBrowse: Browser fürs Internet, auch für https-Seiten. Braucht einen 68020 und ein Netzwerk, mit PiStorm also WLAN aus dem Tab Config. MUI, NList, AmiSSL 6 und OpenURL installiert das Tool mit. Hast du IBrowse gekauft, wähl unter "IBrowse-Key" deine Datei IBrowse3Key aus, sie kommt neben das Programm. Ohne Key läuft IBrowse als Demo. Am Amiga steht er im Menü Network.
+CF-Karte PCMCIA: Für eine CF-Karte mit Adapter im PCMCIA-Schacht vom Amiga 600 und 1200. Die Karte muss mit FAT32 oder FAT16 formatiert sein, sie erscheint beim Einstecken auf der Workbench (Laufwerk CF0:). Der Adapter muss 16 Bit können, reine CardBus-Adapter gehen nicht. Steckt mehr als 4 MB Zorro-II-Speicher im Amiga, zum Beispiel eine 8-MB-Karte, ist der Schacht blockiert. Erscheint nichts: Karte neu einstecken, dann Programs/CF-Karte/CF-Info starten.
+
 NoClick: Das Diskettenlaufwerk klickt nicht mehr, wenn keine Diskette drin ist. Startet bei jedem Einschalten mit. Nur für echte Amigas. Klickt das Laufwerk danach immer noch, erstell die HDF ohne NoClick, sonst kann die Mechanik Schaden nehmen.
 CopyIcon 44: Befehl für die Shell, kopiert das Bild eines Icons auf andere.
 GoVD: vier virtuelle Workbench-Oberflächen zum Umschalten, unten in der Mitte. Einstellungen in Prefs/GoVD-conf.
@@ -263,7 +285,7 @@ pfs3aio 19.2, Copyright (c) Michiel Pelt, bearbeitet von Toni Wilen
 Reihenfolge und Prüfsummen der Disketten: Amiga Imager (Thomas Luebker, Apache 2.0) und Emu68 Hatcher (rootrootde, MIT)
 ClassicWB von Bloodwych, Pakete von Henrik Nørfjand Stengaard (werden geladen, sind nicht enthalten)
 Emu68 und VideoCore.card von Michal Schulz (werden geladen, sind nicht enthalten)
-Picasso96 von Alexander Kneer und Tobias Abt, fat95 von Torsten Jager (werden geladen, sind nicht enthalten)
+Picasso96 von Alexander Kneer und Tobias Abt, fat95 von Torsten Jager, compactflash.device von Torsten Jager, Paul Carter und Jaroslav Pulchart (werden geladen, sind nicht enthalten)
 AGA-STORM von Astair86 (GPL 2, lädst du selbst)
 WLAN-Treiber von Michal Schulz, WirelessManager von Neil Cafferkey, WaitUntilConnected von Philippe Carpentier, AmiTCP_NG von Andy Taylor (GPL 2), Roadshow von Olaf Barthel (werden geladen, sind nicht enthalten)
 CPU-Bibliotheken von Thomas Richter (werden geladen, sind nicht enthalten)

@@ -19,6 +19,9 @@ namespace EasyAmigaHdf
         public static readonly Package Card13 = new Package { Key = "VideoCore_13", Name = "VideoCore.card 1.3 (Emu68-tools)", Files = new[] { "Emu68-tools-1.1.zip" }, DefaultUrl = "https://github.com/michalsc/Emu68-tools/releases/download/v1.1/Emu68-tools.zip", Zip = true, Ok = n => CardOf(n) != null };
         public static readonly Package Fat95 = new Package { Key = "fat95", Name = "fat95", Files = new[] { "fat95.lha" }, DefaultUrl = "https://aminet.net/disk/misc/fat95.lha", Ok = n => n.Find("fat95/l/fat95") != null };
 
+        // Aminet löscht ältere Fassungen mit Datum im Namen, die bei GitHub bleiben
+        public static readonly Package Cfd = new Package { Key = "cfd", Name = "compactflash.device 3.0", Files = new[] { "cfd.v20261127.lha" }, DefaultUrl = "https://github.com/pulchart/cfd/releases/download/v20261127/cfd.v20261127.lha", Ok = n => n.Find("cfd/small/68020/devs/compactflash.device") != null && n.Find("cfd/small/68000/devs/compactflash.device") != null };
+
         static Node CardOf(Node n)
         {
             var c = n.Find("VideoCore/VideoCore.card") ?? n.Children.Values.FirstOrDefault(x => !x.IsDir && x.Name.EndsWith(".card", StringComparison.OrdinalIgnoreCase));
@@ -47,6 +50,19 @@ namespace EasyAmigaHdf
             c.Sys.MakeDir("Prefs/Env-Archive/Picasso96").Put(new Node { Name = "DisableAmigaBlitter", Data = Encoding.ASCII.GetBytes("YES") });
             // 0x303 in der Modusnummer: 32 Bit BGRA
             if (c.Screen > 0) c.Sys.MakeDir("Prefs/Env-Archive/Sys").Put(new Node { Name = "screenmode.prefs", Data = ScreenPrefs(Id(Screens[c.Screen]) | 0x303) });
+        }
+
+        /// <summary>CF-Karte im PCMCIA-Schacht von A600 und A1200: Treiber, fat95 und das Laufwerk CF0. Ohne das Automount vom Treiber, das müsste bei jedem Kaltstart einmal neu starten.</summary>
+        public static void InstallCf(AddonContext c)
+        {
+            var p = c.Open(Cfd).Find("cfd"); c.Sys.MakeDir("Devs").Put(p.Find("small/" + (c.Plain ? "68000" : "68020") + "/devs/compactflash.device")); c.Sys.MakeDir("L").Put(c.Open(Fat95).Find("fat95/l/fat95"));
+            var to = c.Sys.MakeDir("Devs/DOSDrivers");
+            to.PutText("CF0", "/* CF-Karte im PCMCIA-Schacht, FAT16 oder FAT32 */\nFileSystem     = L:fat95\nDevice         = compactflash.device\nUnit           = 0\nFlags          = 0\nControl        = \"-d-D\"\nSurfaces       = 1\nBlocksPerTrack = 1\nBlockSize      = 512\nReserved       = 0\nLowCyl         = 0\nHighCyl        = 0\nBuffers        = 50\nBufMemType     = 1\nBootPri        = 0\nStackSize      = 8192\nPriority       = 5\nGlobVec        = -1\nDosType        = 0x46415401\nActivate       = 1\n");
+            var i = p.Find("Storage/DOSDrivers/CF0.info"); if (i != null) { to.Put(i); AddonContext.FreePosition(to.Find("CF0.info")); }
+            i = p.Find("def_CF0.info"); if (i != null) c.Sys.MakeDir("Prefs/Env-Archive/Sys").Put(i);
+            c.Sys.MakeDir("C").Put(p.Find("c/CFInfo"));
+            c.Script("CF-Karte", "CF-Info", "FailAt 21\nC:CFInfo\nIf WARN\n  Echo \"Keine Karte erkannt. Zieh sie heraus und steck sie wieder ein.\"\n  Echo \"Mehr als 4 MB Zorro-II-Speicher blockieren den Schacht.\"\nEndIf");
+            AddonContext.Icon(c.Sys, c.Programs(), "CF-Karte");
         }
 
         /// <summary>fat95 und zwei Laufwerke für die FAT32-Karte im Pi. Beim Start wird angemeldet, was zum Pi passt.</summary>

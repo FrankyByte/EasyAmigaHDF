@@ -12,8 +12,9 @@ namespace EasyAmigaHdf
     {
         readonly Dictionary<string, SpieleDb.Game> all = new Dictionary<string, SpieleDb.Game>(StringComparer.OrdinalIgnoreCase);
         readonly HashSet<string> favs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        readonly Dictionary<string, string> bought = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);   // gekauft, mit Datum
         public static string FilePath { get { return Ini.Locate("Spiele.ini"); } }
-        public const string Head = "EasyAmigaHDF by FrankyByte: Spiele, die du im Tab GAMES selbst zugeordnet oder als Favorit markiert hast.\nIn eckigen Klammern steht der Name vom Archiv oder vom Spieleordner.";
+        public const string Head = "EasyAmigaHDF by FrankyByte: Spiele, die du im Tab GAMES selbst zugeordnet oder als Favorit oder gekauft markiert hast.\nIn eckigen Klammern steht der Name vom Archiv oder vom Spieleordner.";
 
         public static SpieleEigene Load()
         {
@@ -21,7 +22,7 @@ namespace EasyAmigaHdf
             foreach (var s in Ini.Read(FilePath).Sections)
             {
                 Func<string, string> v = k => s.Value.Where(q => q.Key.Equals(k, StringComparison.OrdinalIgnoreCase)).Select(q => q.Value).LastOrDefault() ?? ""; int y, p;
-                int.TryParse(v("jahr"), out y); int.TryParse(v("spieler"), out p); if (v("favorit") == "ja") r.favs.Add(s.Key); if (v("titel") == "") continue;
+                int.TryParse(v("jahr"), out y); int.TryParse(v("spieler"), out p); if (v("favorit") == "ja") r.favs.Add(s.Key); if (v("gekauft") != "") r.bought[s.Key] = v("gekauft"); if (v("titel") == "") continue;
                 r.all[s.Key] = new SpieleDb.Game { Title = v("titel"), Genre = v("genre"), Chipset = v("chipsatz"), Year = y, Players = p, By = v("von"), Lemon = v("lemon"), Hol = v("hol"), Pouet = v("pouet") };
             }
             return r;
@@ -31,6 +32,17 @@ namespace EasyAmigaHdf
 
         public bool Fav(string key) { return key != null && favs.Contains(key); }
         public void Fav(IEnumerable<string> keys, bool on) { foreach (var k in keys) if (on) favs.Add(k); else favs.Remove(k); Save(); }
+
+        /// <summary>Kaufdatum als 2027-01-31, leer: nicht gekauft.</summary>
+        public string Bought(string key) { string d; return key != null && bought.TryGetValue(key, out d) ? d : ""; }
+        public void Bought(IEnumerable<string> keys, bool on) { foreach (var k in keys) if (!on) bought.Remove(k); else if (!bought.ContainsKey(k)) bought[k] = DateTime.Now.ToString("yyyy-MM-dd"); Save(); }
+
+        /// <summary>Alles, was zu einem Archiv gemerkt ist, auch für den entpackten Ordner merken.</summary>
+        public void Copy(string from, string to)
+        {
+            if (from.Equals(to, StringComparison.OrdinalIgnoreCase)) return; SpieleDb.Game g; string d;
+            if (all.TryGetValue(from, out g)) all[to] = g; if (favs.Contains(from)) favs.Add(to); if (bought.TryGetValue(from, out d)) bought[to] = d; Save();
+        }
 
         public void Set(string key, SpieleDb.Game g) { Set(new[] { new KeyValuePair<string, SpieleDb.Game>(key, g) }); }
         public void Set(IEnumerable<KeyValuePair<string, SpieleDb.Game>> news)
@@ -42,9 +54,9 @@ namespace EasyAmigaHdf
         void Save()
         {
             var i = new Ini(); Action<List<KeyValuePair<string, string>>, string, string> add = (l, k, v) => { if (!string.IsNullOrEmpty(v) && v != "0") l.Add(new KeyValuePair<string, string>(k, v)); };
-            foreach (var key in all.Keys.Union(favs, StringComparer.OrdinalIgnoreCase).OrderBy(q => q, StringComparer.OrdinalIgnoreCase))
+            foreach (var key in all.Keys.Union(favs, StringComparer.OrdinalIgnoreCase).Union(bought.Keys, StringComparer.OrdinalIgnoreCase).OrderBy(q => q, StringComparer.OrdinalIgnoreCase))
             {
-                var l = new List<KeyValuePair<string, string>>(); SpieleDb.Game x; if (favs.Contains(key)) add(l, "favorit", "ja");
+                var l = new List<KeyValuePair<string, string>>(); SpieleDb.Game x; if (favs.Contains(key)) add(l, "favorit", "ja"); add(l, "gekauft", Bought(key));
                 if (all.TryGetValue(key, out x)) { add(l, "titel", x.Title); add(l, "genre", x.Genre); add(l, "jahr", x.Year.ToString()); add(l, "spieler", x.Players.ToString()); add(l, "chipsatz", x.Chipset); add(l, "von", x.By); add(l, "lemon", x.Lemon); add(l, "hol", x.Hol); add(l, "pouet", x.Pouet); }
                 i.Set(key, l);
             }
@@ -70,6 +82,7 @@ namespace EasyAmigaHdf
             lab(db == null ? "Die Datenbank ist nicht geladen. Du kannst die Angaben hier selbst eintragen." : "Ein Spiel anklicken übernimmt die Angaben nach unten. Dort kannst du alles ändern oder ganz selbst eintragen.", 14, 326);
             lab("Titel in iGame:", 14, 359); at(title, 110, 356, 420, 23); lab("Genre:", 550, 359); at(genre, 606, 356, 200, 23);
             lab("Jahr:", 14, 393); at(year, 110, 390, 70, 23); lab("Spieler:", 200, 393); at(players, 254, 390, 50, 23); lab("Chipsatz:", 330, 393); at(chip, 396, 390, 134, 23);
+            var itch = new LinkLabel { Text = "Meine Sammlung bei itch.io öffnen", AutoSize = true, Location = new Point(550, 393) }; Controls.Add(itch); itch.LinkClicked += (s, e) => NewPage.Itch();
             genre.Items.AddRange(SpieleDb.Genres); chip.Items.AddRange(new[] { "", "OCS", "ECS", "AGA" });
             var ok = new Button { Text = "Übernehmen", UseVisualStyleBackColor = true }; var no = new Button { Text = "Abbrechen", DialogResult = DialogResult.Cancel, UseVisualStyleBackColor = true }; at(ok, 590, 450, 110, 34); at(no, 706, 450, 100, 34);
             if (own) { var del = new Button { Text = "Meine Zuordnung löschen", UseVisualStyleBackColor = true }; at(del, 14, 450, 180, 34); del.Click += (s, e) => { Forget = true; DialogResult = DialogResult.OK; }; }
@@ -83,7 +96,8 @@ namespace EasyAmigaHdf
             lv.SelectedIndexChanged += (s, e) => { if (lv.SelectedItems.Count > 0) Fill((SpieleDb.Game)lv.SelectedItems[0].Tag); };
             lv.DoubleClick += (s, e) => { if (lv.SelectedItems.Count > 0) ok.PerformClick(); };
             find.Enabled = lv.Enabled = db != null; wait.Tick += (s, e) => { wait.Stop(); Search(); }; find.TextChanged += (s, e) => { wait.Stop(); wait.Start(); };
-            var leaf = r.File.Substring(r.File.LastIndexOf('/') + 1); find.Text = SpieleDb.Words(Path.GetExtension(leaf).Length == 4 ? Path.GetFileNameWithoutExtension(leaf) : leaf); wait.Stop(); Search();
+            var leaf = r.File.Substring(r.File.LastIndexOf('/') + 1); leaf = Path.GetExtension(leaf).Length == 4 ? Path.GetFileNameWithoutExtension(leaf) : leaf;
+            find.Text = SpieleDb.Words(Spiele.Bare(leaf)); wait.Stop(); Search();
         }
 
         void Fill(SpieleDb.Game g)

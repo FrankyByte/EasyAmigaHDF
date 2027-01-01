@@ -49,6 +49,7 @@ namespace EasyAmigaHdf
             if (!Real || Cpu != 2) r["picasso96"] = r["fat32"] = r["wlan"] = r["smb"] = r["whdwrapper"] = r["emucontrol"] = false;
             if (!Real) r["ibrowse"] = false;   // der NanoMig hat kein Netzwerk
             if (!Real) r["noclick"] = false;   // der NanoMig hat kein echtes Laufwerk
+            if (Model < 2) r["cfcard"] = false;   // nur A600 und A1200 haben PCMCIA
             r["agastorm"] = false;   // abgeschaltet: Der Kern baut auf Emu68 1.1 auf, damit fehlen am A600 mit Zero 2 W beim Start Bibliotheken
             return r;
         }

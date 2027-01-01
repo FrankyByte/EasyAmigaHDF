@@ -14,6 +14,13 @@ namespace EasyAmigaHdf
                 catch (UserException e) { Console.WriteLine("FEHLER: " + e.Message); return 1; }
             }
             Downloads.Load();
+            if (a[0] == "--paket") // Paket für EasyAddGames: ziel.lha, Unterordner oder -, dann Ordner und Archive
+            {
+                try { var db = SpieleDb.Load(Package.Places(null), Console.WriteLine).GetAwaiter().GetResult(); var own = SpieleEigene.Load(); var rows = Spiele.PreviewNew(System.Linq.Enumerable.Skip(a, 3), db, own, System.Threading.CancellationToken.None).GetAwaiter().GetResult();
+                    foreach (var r in rows) Console.WriteLine((r.Broken ? "- " : "+ ") + r.Title + " | " + r.Genre + " | " + r.State + " | " + r.File);
+                    Console.WriteLine(NewPage.Pack(System.Linq.Enumerable.ToList(System.Linq.Enumerable.Distinct(System.Linq.Enumerable.Select(System.Linq.Enumerable.Where(rows, r => !r.Broken), r => r.Path))), a[2] == "-" ? "" : a[2], a[1], db, own, System.Threading.CancellationToken.None, p => { }).GetAwaiter().GetResult() + " Spiele gepackt"); return 0; }
+                catch (UserException e) { Console.WriteLine("FEHLER: " + e.Message); return 1; }
+            }
             if (a[0] == "--emu68-datei") // Test ohne echte Karte: Kartendatei, Gerät (0 bis 3), Kickstart, dazu Version (0, 1), HDMI (0 bis 10), Framethrower (aus, ein, c790, ganz)
             {
                 try

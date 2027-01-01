@@ -158,8 +158,16 @@ namespace EasyAmigaHdf
                     if (dev == "DH1" || dev == "WORK") (extra = extra ?? Node.Dir("Work")).MakeDir(save.Substring(at + 1)); else if (dev == "DH0" || dev == "SYS" || dev == "WORKBENCH") os.MakeDir(save.Substring(at + 1));
                 }
                 var own = OwnTools.Find(j.ToolsFolder);
-                if (own.Count > 0) await OwnTools.Install(os, own, Log, Cancel);
+                if (own.Count > 0)
+                {
+                    extra = extra ?? Node.Dir("Work"); var one = j.SystemMb == 0; var top = one ? extra.MakeDir("FrankyByte") : extra;
+                    if (one && extra.Find("FrankyByte.info") == null) extra.Put(new Node { Name = "FrankyByte.info", Data = Resource("FrankyByte.info") });
+                    await OwnTools.Install(os, top.MakeDir("Tools"), (one ? "FrankyByte" : "Work:").Replace(":", "") + "/Tools", own, Log, Cancel); AddonContext.Icon(os, top, "Tools");
+                }
+                if (Extras.AddGames(os)) Extras.InstallAddGames(os, await Db(j), Log);
                 AddonContext.Menus(os);
+                // Leere Schublade für eigene Sachen in der Workbench-Partition (Wunsch von Franky)
+                os.MakeDir("Franky"); os.Put(new Node { Name = "Franky.info", Data = Resource("FrankyByte.info") }); AddonContext.FreePosition(os.Find("Franky.info"));
                 Cancel.ThrowIfCancellationRequested();
             }
             if (!string.IsNullOrEmpty(j.ExtraFolder))
@@ -196,6 +204,9 @@ namespace EasyAmigaHdf
             Log("Fertig: " + j.Target);
         }
 
+        SpieleDb db; bool dbTried;
+        async Task<SpieleDb> Db(HdfJob j) { if (!dbTried && j.GamesDb) { dbTried = true; db = await SpieleDb.Load(Package.Places(j.ToolsFolder), Log); } return db; }
+
         /// <summary>Spiele nach Work:Games und Demos nach Work:Demos, bei nur einer Partition nach FrankyByte/Games und FrankyByte/Demos (ClassicWB hat selbst eine Schublade Games).</summary>
         private async Task Games(HdfJob j, Node os, Node extra, string tmp)
         {
@@ -210,7 +221,7 @@ namespace EasyAmigaHdf
                 await s.Read(from, d, file, room); return d;
             };
             var g = await read(j.GamesFolder, "Games", tmp); var q = await read(j.DemosFolder, "Demos", tmp + "2");
-            var db = j.GamesDb ? await SpieleDb.Load(Package.Places(j.ToolsFolder), Log) : null; if (g != null) s.Describe(g, db); if (q != null) s.Describe(q, db);
+            var db = await Db(j); if (g != null) s.Describe(g, db); if (q != null) s.Describe(q, db);
             if (db != null) Log("  " + s.Known + " in der Datenbank erkannt" + (s.Like > 0 ? ", davon " + s.Like + " über einen ähnlichen Namen" : ""));
             if (s.Mine > 0) Log("  " + s.Mine + " von dir zugeordnet");
             int n; string gp = root + "Games", dp = root + "Demos"; var list = s.List(g, gp, q, dp, out n);

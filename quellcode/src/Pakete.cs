@@ -49,6 +49,7 @@ namespace EasyAmigaHdf
             new Addon { Key = "whdwrapper", Name = "WHDLoadWrapper", Tip = "Stellt Emu68 vor jedem WHDLoad-Spiel passend ein, zum Beispiel langsamer, wenn ein Spiel das braucht. Die Einstellungen stehen in einer Liste.\nBraucht WHDLoad und Emu68 ab 1.0. Das Spiel sollte aus der Retroplay-Sammlung sein, sonst erkennt er es vielleicht nicht.", Packages = new[] { Wrapper }, Install = InstallWrapper },
             new Addon { Key = "emucontrol", Name = "EmuControl", Tip = "Fenster mit den Reglern von Emu68, dazu Tempo normal, gebremst und langsam im Menü Tools.\nGut für Spiele von Diskette und Demos, denen der PiStorm zu schnell ist. MUI kommt automatisch mit.", Needs = new[] { "mui" }, Packages = new[] { Netz.Driver }, Install = InstallEmuControl },
             new Addon { Key = "noclick", Name = "NoClick", Tip = "Das Diskettenlaufwerk klickt nicht mehr, wenn keine Diskette drin ist. Startet bei jedem Einschalten mit.\nKlickt es danach immer noch, nimm den Haken wieder weg, sonst kann das Laufwerk Schaden nehmen.", Packages = new[] { NoClick }, Install = c => { c.Sys.MakeDir("C").Put(c.Open(NoClick).Find("NoClick/NoClick")); c.Startup("NoClick", "C:NoClick >NIL:\n"); } },
+            new Addon { Key = "cfcard", Name = "CF-Karte PCMCIA", Tip = "Der Amiga 600 und 1200 lesen und beschreiben damit eine CF-Karte im PCMCIA-Schacht an der Seite, gut zum Übertragen von Dateien vom PC.\nDie Karte muss mit FAT32 oder FAT16 formatiert sein. Treiber: compactflash.device und fat95.", Packages = new[] { Picasso.Cfd, Picasso.Fat95 }, Install = Picasso.InstallCf },
             new Addon { Key = "ibrowse", Name = "IBrowse 3.1", Tip = "Browser fürs Internet, auch für https-Seiten. MUI, AmiSSL und OpenURL kommen automatisch mit.\nBraucht ein Netzwerk, mit PiStorm also WLAN aus dem Tab Config. Ohne Key-Datei läuft er als Demo.", Needs = new[] { "mui" }, Packages = new[] { IBrowse.Prog, IBrowse.Ssl, IBrowse.Url, NList }, Install = IBrowse.Install },
             new Addon { Key = "agastorm", Name = "AGA-STORM", Tip = "Bereitet die Platte für AGA-STORM vor: Picasso96, WHDLoad und Zugriff auf die SD-Karte im Raspberry Pi.\nDie SD-Karte dazu machst du im Tab EMU68 Turbokarte. Nur für Amiga 500 und 600.", Needs = new[] { "picasso96", "fat32" }, Packages = new Package[0], Install = c => { } },
  };
@@ -127,7 +128,7 @@ exit 0
 
         public static async Task InstallAll(Node sys, List<Addon> addons, List<string> places, string gamesPath, HdfJob j, Action<string> log, CancellationToken cancel)
         {
-            var c = new AddonContext { Sys = sys, GamesPath = gamesPath, Addons = addons, ClassicWb = j.ClassicWb, Screen = j.Screen, OldEmu68 = j.OldEmu68, PiStorm = j.For.Real && j.For.Cpu == 2, Uae = j.Uae, Stack = j.Stack, IbKey = j.IbKey ?? "", Share = j.Share, Ssid = j.Ssid, WlanKey = j.WlanKey };
+            var c = new AddonContext { Sys = sys, GamesPath = gamesPath, Addons = addons, ClassicWb = j.ClassicWb, Screen = j.Screen, OldEmu68 = j.OldEmu68, PiStorm = j.For.Real && j.For.Cpu == 2, Plain = j.For.Cpu == 0, Uae = j.Uae, Stack = j.Stack, IbKey = j.IbKey ?? "", Share = j.Share, Ssid = j.Ssid, WlanKey = j.WlanKey };
             // Erst alles laden, damit ein fehlendes Archiv nichts halb Installiertes hinterlässt
             foreach (var p in addons.SelectMany(a => a.Packages).Where(q => q != (j.OldEmu68 ? Picasso.Card15 : Picasso.Card13) && !Netz.Skip(q, j.Stack))) { cancel.ThrowIfCancellationRequested(); c.Opened[p] = await p.Open(places, log); }
             if (j.Stack == 2 && addons.Any(a => a.Key == "wlan")) { var f = Netz.FindBought(j.RoadshowPath, places); c.Opened[Netz.Roadshow] = await Netz.ReadBought(f); log("Roadshow (gekauft): " + f); }
@@ -201,7 +202,7 @@ exit 0
 
     public class AddonContext
     {
-        public Node Sys; public string GamesPath, ClassicWb; public int Screen, Stack; public string Ssid, WlanKey, IbKey = ""; public Freigabe Share; public bool OldEmu68, Uae, PiStorm; public List<Addon> Addons;
+        public Node Sys; public string GamesPath, ClassicWb; public int Screen, Stack; public string Ssid, WlanKey, IbKey = ""; public Freigabe Share; public bool OldEmu68, Uae, PiStorm, Plain /* 68000 */; public List<Addon> Addons;
         public readonly Dictionary<Package, Node> Opened = new Dictionary<Package, Node>();
         public Node Open(Package p) { return Opened[p]; }
 
@@ -256,7 +257,7 @@ exit 0
             new[] { "IBrowse", "Programs/IBrowse/IBrowse" },
             new[] { "WLAN - Verbinden", "Programs/WLAN/Verbinden" }, new[] { "WLAN - Trennen", "Programs/WLAN/Trennen" }, new[] { "WLAN - Status", "Programs/WLAN/Status" },
             new[] { "Netzlaufwerk", "Programs/WLAN/Netzlaufwerk" }, new[] { "SyncTime", "Utilities/SyncTime" } };
-        static readonly string[][] Games = { new[] { "iGame", "Programs/iGame/iGame" }, new[] { "WHDLoad Prefs", "Prefs/WHDPrefs" }, new[] { "Onlinesuche ein", "Programs/WHDLoadWrapper/OnlineEin" }, new[] { "Onlinesuche aus", "Programs/WHDLoadWrapper/OnlineAus" } };
+        static readonly string[][] Games = { new[] { "iGame", "Programs/iGame/iGame" }, new[] { "EasyAddGames", "Programs/EasyAddGames/EasyAddGames" }, new[] { "WHDLoad Prefs", "Prefs/WHDPrefs" }, new[] { "Onlinesuche ein", "Programs/WHDLoadWrapper/OnlineEin" }, new[] { "Onlinesuche aus", "Programs/WHDLoadWrapper/OnlineAus" } };
         static readonly string[][] Tempo = { new[] { "EmuControl", "Programs/EmuControl/EmuControl" }, new[] { "Tempo normal", "Programs/EmuControl/TempoNormal" }, new[] { "Tempo gebremst", "Programs/EmuControl/TempoGebremst" }, new[] { "Tempo langsam", "Programs/EmuControl/TempoLangsam" } };
         static readonly string[][] Sd = { new[] { "SDPI3", "Storage/DOSDrivers/SDPI3" } };
 
@@ -315,7 +316,7 @@ exit 0
         }
     }
 
-    /// <summary>Was der Nutzer selbst in den Tools-Ordner gelegt hat: Archive und Programmordner, die das Tool nicht kennt. Kommt nach SYS:Programs.</summary>
+    /// <summary>Was der Nutzer selbst in den Tools-Ordner gelegt hat: Archive und Programmordner, die das Tool nicht kennt. Kommt nach Work:Tools (Wunsch von Franky).</summary>
     public static class OwnTools
     {
         public static List<string> Find(string folder)
@@ -345,9 +346,8 @@ exit 0
             using (var s = File.OpenRead(f)) return s.ReadByte() == 0 && s.ReadByte() == 0 && s.ReadByte() == 3 && s.ReadByte() == 0xF3;
         }
 
-        public static async Task Install(Node sys, List<string> items, Action<string> log, CancellationToken cancel)
+        public static async Task Install(Node sys, Node p, string place, List<string> items, Action<string> log, CancellationToken cancel)
         {
-            var p = AddonContext.Drawer(sys);
             foreach (var f in items)
             {
                 cancel.ThrowIfCancellationRequested();
@@ -367,7 +367,7 @@ exit 0
                     else p.MakeDir(name).Merge(a);
                     AddonContext.Icon(sys, p, name);
                 }
-                log("Eigenes Programm: " + Path.GetFileName(f) + " nach Programs/" + name);
+                log("Eigenes Programm: " + Path.GetFileName(f) + " nach " + place + "/" + name);
             }
         }
 

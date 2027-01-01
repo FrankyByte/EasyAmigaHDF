@@ -14,7 +14,7 @@ namespace EasyAmigaHdf
         public const string Page = "https://github.com/MrV2K/WHDLoad-Database";
         public static readonly Package Source = new Package { Key = "WHDLoad_Database", Name = "Spiele-Datenbank", Files = new[] { "WHDLoad_Database.csv" }, DefaultUrl = "https://raw.githubusercontent.com/MrV2K/WHDLoad-Database/main/WHDLoad_Database.csv", Raw = true, Optional = true, Ok = n => n.Children.Count > 0 };
 
-        public class Game { public string Title, Genre, By, Chipset, Lemon, Hol, Pouet, Full, Brief, File, Folder; public int Year, Players; public bool Real, Like; }   // Like: nur über einen ähnlichen Namen gefunden
+        public class Game { public string Title, Genre, By, Chipset, Lemon, Hol, Pouet, Full, Brief, File, Folder, Slave; public int Year, Players; public bool Real, Like; }   // Like: nur über einen ähnlichen Namen gefunden
 
         readonly Dictionary<string, Game> archives = new Dictionary<string, Game>(StringComparer.OrdinalIgnoreCase), slaves = new Dictionary<string, Game>(StringComparer.OrdinalIgnoreCase), dirs = new Dictionary<string, Game>(StringComparer.OrdinalIgnoreCase);
         readonly List<Game> list = new List<Game>(); readonly Dictionary<string, List<Game>> keys = new Dictionary<string, List<Game>>();
@@ -44,9 +44,23 @@ namespace EasyAmigaHdf
             {
                 var r = line.TrimEnd('\r').Split(';'); if (r.Length < 30 || r[20].IndexOf('.') < 0 || r[16] == "") continue;
                 int y, p; int.TryParse(r[8], out y); int.TryParse(r[10], out p);
-                var g = new Game { Title = Title(r[0], r[1]), Genre = Genre(r[4]), By = r[5], Chipset = r[11], Year = y, Players = p, Hol = Id(r[26]), Lemon = Id(r[28]), Pouet = Id(r[29]), Full = r[0], Brief = r[1] != "" ? r[1] : r[0], File = r[20], Folder = r[14], Real = r[2] == "Game" }; Count++; Index(g);
+                var g = new Game { Title = Title(r[0], r[1]), Genre = Genre(r[4]), By = r[5], Chipset = r[11], Year = y, Players = p, Hol = Id(r[26]), Lemon = Id(r[28]), Pouet = Id(r[29]), Full = r[0], Brief = r[1] != "" ? r[1] : r[0], File = r[20], Folder = r[14], Slave = r[16], Real = r[2] == "Game" }; Count++; Index(g);
                 Put(archives, r[20], g); Put(slaves, r[14] + "/" + r[16], g); Put(slaves, r[16], g); Put(dirs, r[14], g);
             }
+        }
+
+        /// <summary>Dieselben Angaben klein für EasyAddGames am Amiga. Eine Zeile pro Spiel, getrennt durch Tabulator, Aufbau steht in EasyAddGames.c.</summary>
+        public byte[] Small()
+        {
+            Func<string, string> c = s => (s ?? "").Replace('\t', ' ').Trim();
+            Func<string, string> key = s => new string(s.Replace("&", " and ").Normalize(NormalizationForm.FormD).ToLowerInvariant().Where(x => x >= 'a' && x <= 'z' || x >= '0' && x <= '9').Take(60).ToArray());
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase); var b = new StringBuilder();
+            foreach (var g in list.OrderBy(q => (q.Real ? 0 : 10) + Regex.Matches(q.Full, @"\(([^)]*)\)").Cast<Match>().Sum(m => m.Groups[1].Value == "Files" || m.Groups[1].Value == "Image" ? 1 : 2)))   // Spiele vor Demos und die einfachste Fassung zuerst, beim Vergleich zählt der erste Treffer
+            {
+                if (!seen.Add(g.Folder + "/" + g.Slave)) continue;
+                var l = string.Join("\t", new[] { g.Folder, g.Slave, key(g.Brief), g.Title, g.Genre, g.By, g.Year > 0 ? g.Year.ToString() : "", g.Players > 0 ? g.Players.ToString() : "", g.Chipset, g.Lemon, g.Hol, g.Pouet }.Select(c)); if (l.Length < 500) b.Append(l).Append('\n');
+            }
+            return Encoding.GetEncoding(28591).GetBytes(b.ToString());
         }
 
         static void Put(Dictionary<string, Game> d, string k, Game g) { if (k != "" && !d.ContainsKey(k)) d[k] = g; }
