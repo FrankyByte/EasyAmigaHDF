@@ -1,6 +1,6 @@
 # EasyAmigaHDF by FrankyByte
 
-Version 27/01/b5 · Windows program for original Amigas, PiStorm and NanoMig on the Tang Nano 20K · [Download from Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
+Version 27/01/b10 · Windows program for original Amigas, PiStorm and NanoMig on the Tang Nano 20K · [Download from Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
 
 *[Deutsche Version](README.md)*
 
@@ -19,6 +19,22 @@ The program is in English, choose the language at the top right next to the tabs
 **Contents:** [What's new](#whats-new) · [Requirements](#what-you-need) · [Windows warning](#windows-warns-on-first-start) · [How to](#how-to-use-it) · [Writing the card](#writing-the-card) · [NanoMig](#on-nanomig) · [PiStorm](#pistorm-the-sd-card-with-emu68) · [WLAN and network drive](#wlan-and-network-drive) · [Games](#games) · [Demos](#demos) · [Favourites](#favourites) · [New games: EasyAddGames](#adding-games-later-with-easyaddgames) · [CF card](#cf-card-in-the-pcmcia-slot) · [AGLaunch](#aglaunch) · [Programs](#the-programs) · [ClassicWB](#classicwb) · [Backup and profiles](#backup-and-profiles) · [Problems](#if-something-goes-wrong)
 
 ## What's new
+
+New in 27/01/b10:
+
+- On the Amiga, games and demos are in drawers 0-9 and A to Z. The check box is in the tab "GAMES". Folders starting with `_` and your own collection folders stay next to them.
+- EasyAddGames 1.3 sorts new games the same way and, with ClassicWB, also adds them to the "RUN" menu.
+- ClassicWB shows your own games and demos on the screen. The "RUN" menu lists all of them under "Games" and "Demos", your favourites are under "FrankyGames".
+- ClassicWB view in the tab "Config": "Classic" with all icons or "Minimal" with just the drives, Games and Demos.
+- Games in German get a flag in the list, with a filter and a button.
+- "Workbench 1.3" look in blue and orange, switch at the top right.
+- Directory Opus in ClassicWB has the drives DF0, DH0, DH1, SMB0 and EMU68 at the top.
+- The windows for WLAN and the network drive are small and close by themselves.
+- The German keymap is set once more at startup. On my Amiga with ClassicWB, Y and Z were swapped.
+
+![EasyAmigaHDF with the Workbench 1.3 look](bilder/ethdf_42_en_workbench13.png)
+
+*The same window with the "Workbench 1.3" look.*
 
 New in 27/01/b5:
 
@@ -133,7 +149,7 @@ Only download the tool from the [Releases](https://github.com/FrankyByte/EasyAmi
 
 ## How to use it
 
-1. Download `EasyAmigaHDF_27-01-b5.zip` from the [Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) and unpack it into its own folder. The tool puts its files there.
+1. Download `EasyAmigaHDF_27-01-b10.zip` from the [Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) and unpack it into its own folder. The tool puts its files there.
 2. Start `EasyAmigaHDF.exe` and confirm the Windows messages [as shown above](#windows-warns-on-first-start).
 3. Set model, processor and Kickstart at the top. If the Amiga has an accelerator, its processor counts. For a PiStorm choose "PiStorm with Emu68".
 4. At "ADF disks" choose the folder with your disks. Subfolders are searched too, file names don't matter. Missing disks are shown in red, "List ..." shows all of them.
@@ -239,7 +255,7 @@ The router needs WPA2 with AES, preferably on 2.4 GHz. Mixed WPA/WPA2 mode does 
 
 ![Network menu](bilder/ethdf_13_network.png)
 
-*Verbinden (connect), Trennen (disconnect) and Status are in the "Network" menu. "Verbinden" shows the IP address and then closes.*
+*Verbinden (connect), Trennen (disconnect) and Status are in the "Network" menu. "Verbinden" and "Status" show the IP address. The windows close by themselves after a few seconds.*
 
 ![Ping on the Amiga 600](bilder/foto_1_ping.jpg)
 
@@ -266,6 +282,10 @@ Tick IBrowse in the first tab. MUI, AmiSSL 6 for https pages and OpenURL are add
 *The games and demos in the pictures are empty test folders. The tool does not come with any.*
 
 Choose the folder with your WHDLoad games. The tool unpacks archives (LHA, LZX, ZIP) and copies ready game folders. Everything goes to `Work:Games`.
+
+With "Drawers 0-9 and A to Z" ticked, every game is in the drawer with its first letter, Dune for example in `Work:Games/D/Dune`. Folders starting with `_` and folders with different games stay as they are. A folder with several versions of the same game, for example Xenon2 on one and on two disks, goes to its letter as a whole. Nothing changes on the PC.
+
+Games in German have a flag next to the star. The tool finds them by the database, by the archive name or because they are in a folder `_Deutsch`. You can also mark them yourself with the button "German".
 
 Title, genre, year and number of players come from the [WHDLoad database by MrV2K](https://github.com/MrV2K/WHDLoad-Database). Red means not recognised, orange means found by a similar name. If an orange game is right, select it and click "Correct". Double-click a game to search the database yourself or to enter everything by hand.
 
@@ -372,7 +392,7 @@ EmuControl is for slowing down by hand, for games from floppy disk for example. 
 
 ## Adding games later with EasyAddGames
 
-If you get new games, you do not have to create the disk again. EasyAmigaHDF prepares the games on the PC and puts them into an LHA file. EasyAddGames is the other half on the Amiga: it reads the package, copies the games to `Work:Games` and adds them to iGame and AGLaunch.
+If you get new games, you do not have to create the disk again. EasyAmigaHDF prepares the games on the PC and puts them into an LHA file. EasyAddGames is the other half on the Amiga: it reads the package, copies the games to `Work:Games` and adds them to iGame, AGLaunch and, with ClassicWB, the "RUN" menu.
 
 The work is split because the PC does the heavy part quickly. It recognises the games, gets title, genre and year from the database and unpacks the archives. Everything in the package is ready, so the Amiga only has to copy and check.
 
@@ -395,7 +415,7 @@ The work is split because the PC does the heavy part quickly. It recognises the 
 2. Set the check marks. Ticked games are included. Red entries do not work, the reason is in the column "Details".
 3. Check the details. Double-click a game to change title, genre, year and number of players.
 4. If you like, click "Favourite" and "Bought" for the selected rows. Favourites are marked as favourites on the Amiga straight away. "Bought" stores today's date and is only for you on the PC.
-5. Choose the subfolder. `_Gekaufte Games` (bought games) is suggested. The drawer on the Amiga gets the same name. Leave the field empty to put the games directly into `Work:Games`.
+5. Choose the subfolder. `_Gekaufte Games` (bought games) is suggested. The drawer on the Amiga gets the same name. Leave the field empty and the games go to their letter in `Work:Games`. On older disks without letters they are put directly there.
 6. Click "Export as LHA ..." and save the package.
 
 ![Assigning a game](bilder/ethdf_37_en_assign.png)
@@ -438,7 +458,7 @@ You do not have to unpack the package.
 
 *Done. The games now say "schon da".*
 
-The games are now in iGame with title, genre and year. With ClassicWB they are in AGLaunch too.
+The games are now in iGame with title, genre and year. With ClassicWB they are in AGLaunch and in the "RUN" menu under "Games" too.
 
 ![The new games in iGame](bilder/ethdf_28_igame_neue_spiele.png)
 
@@ -452,6 +472,7 @@ The games are now in iGame with title, genre and year. With ClassicWB they are i
 
 - If a file in the package is damaged, EasyAddGames deletes the incomplete game and tells you. The same happens when you cancel.
 - It does not touch games that are already there.
+- Only games with an icon are added to the "RUN" menu. New favourites appear there under "FrankyGames" if there was already a favourite when the disk was created.
 - It keeps the old version of every list it changes as `.bak`.
 - You can also choose a drawer with unpacked games. Drawers inside it are searched too.
 - If games are already in `Work:Games` and only missing from the list, choose the same drawer at the top and at the bottom.
@@ -460,7 +481,7 @@ The games are now in iGame with title, genre and year. With ClassicWB they are i
 
 ### Do you already have a disk?
 
-New disks include EasyAddGames if you tick WHDLoad and either iGame or ClassicWB. For a disk made with an older version there is `EasyAddGames_1.1.zip` in the [Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest). Copy the drawer `EasyAddGames` with all its files to `SYS:Programs`. `Spiele.db` holds the titles and genres and has to stay next to the program.
+New disks include EasyAddGames if you tick WHDLoad and either iGame or ClassicWB. For a disk made with an older version there is `EasyAddGames_1.3.zip` in the [Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest). Copy the drawer `EasyAddGames` with all its files to `SYS:Programs`. `Spiele.db` holds the titles and genres and has to stay next to the program.
 
 The source code is [here](quellcode/eag).
 
@@ -509,6 +530,12 @@ LITE also runs on an Amiga 1200 without extra memory. On an Amiga 600 with Kicks
 
 The AmigaOS menus and the keyboard stay German, the programs and menus of ClassicWB are in English. The tool updates ToolsDaemon to version 2.2 and moves MagicMenu to `Storage/WBStartup`. Otherwise nothing starts from the menus under AmigaOS 3.2.
 
+### View and RUN menu
+
+Choose the view in the tab "Config". "Classic" keeps all icons as ClassicWB brings them. With "Minimal" only the drives are on the screen, with Games and Demos on the right, and the rest is in the drawers. This works without a PiStorm too.
+
+Games and Demos on the screen open your own games on Work. They are in the "RUN" menu as well: "Games" and "Demos" list all of them, "FrankyGames" lists your favourites. Games without an icon are missing in this menu, but they are in AGLaunch.
+
 ![A drawer in ClassicWB](bilder/ethdf_09_classicwb_schublade.png)
 
 *The dock at the bottom opens the drawers for games, demos and programs.*
@@ -530,7 +557,7 @@ Tick what you want, the tool does the rest. Anything a program needs is added au
 | GoVD | four virtual Workbench desktops | `WBStartup`, `Prefs/GoVD-conf` |
 | NoClick | stops the empty floppy drive from clicking, original Amigas only | `C:` |
 | CF-Karte PCMCIA | reads and writes a CF card in the PCMCIA slot, Amiga 600 and 1200 only | `Devs/DOSDrivers`, `Programs/CF-Karte` |
-| EasyAddGames 1.1 | copies new games to the disk and adds them to the lists, comes with WHDLoad and iGame or ClassicWB | `Programs/EasyAddGames` |
+| EasyAddGames 1.3 | copies new games to the disk and adds them to the lists, comes with WHDLoad and iGame or ClassicWB | `Programs/EasyAddGames` |
 | IBrowse 3.1 | web browser, needs a 68020 and a network | `Programs/IBrowse` |
 
 > NoClick: If the drive still clicks, create the HDF without NoClick. Otherwise the drive can be damaged.
@@ -585,6 +612,7 @@ The Amiga screenshots are from an emulator, the photos show my own Amigas.
 - The Amiga says "Required V47+ ROM modules not found": The module disk was missing. Add it and create the HDF again.
 - Directory Opus says "Need a 68020 or higher CPU": The Amiga has a 68000. On the Tang, use the Amiga 1200 core.
 - WLAN does not connect: Check name and password, then the router (WPA2 with AES, 2.4 GHz).
+- Y and Z are swapped: type `EasyKeymap` in the Shell. The program sets the keymap and shows what was active before.
 - Network drive says LOGON_FAILURE: User or password is wrong. BAD_NETWORK_NAME means the share does not exist.
 - WHDLoad does not find a Kickstart: Check that it is listed below "Kickstarts" in the tool.
 - A game is missing in AGLaunch: Add new games with EasyAddGames.

@@ -1,6 +1,6 @@
 # EasyAmigaHDF by FrankyByte
 
-Version 27/01/b5 · Windows-Programm für original Amigas, PiStorm und den NanoMig auf dem Tang Nano 20K · [Download im Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
+Version 27/01/b10 · Windows-Programm für original Amigas, PiStorm und den NanoMig auf dem Tang Nano 20K · [Download im Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
 
 *[English version](README_EN.md)*
 
@@ -17,6 +17,22 @@ Das Tool schreibt die Festplatte auch gleich auf die CF-Karte und macht für ein
 **Inhalt:** [Was ist neu](#was-ist-neu) · [Voraussetzungen](#was-du-brauchst) · [Windows warnt beim Start](#windows-warnt-beim-ersten-start) · [Anleitung](#so-gehts) · [Karte schreiben](#auf-karte-schreiben) · [NanoMig](#auf-dem-nanomig) · [PiStorm](#pistorm-die-sd-karte-mit-emu68) · [WLAN und Netzlaufwerk](#wlan-und-netzlaufwerk) · [Spiele](#spiele) · [Demos](#demos) · [Favoriten](#favoriten) · [Neue Spiele: EasyAddGames](#neue-spiele-nachlegen-mit-easyaddgames) · [CF-Karte](#cf-karte-im-pcmcia-schacht) · [AGLaunch](#aglaunch) · [Programme](#die-programme) · [ClassicWB](#classicwb) · [Sicherung und Profile](#sicherung-und-profile) · [Probleme](#wenn-etwas-nicht-klappt)
 
 ## Was ist neu
+
+Neu in 27/01/b10:
+
+- Spiele und Demos liegen am Amiga in Schubladen 0-9 und A bis Z. Den Haken dafür findest du im Tab "GAMES". Ordner, die mit `_` anfangen, und eigene Sammelordner bleiben daneben stehen.
+- EasyAddGames 1.3 sortiert neue Spiele genauso ein und trägt sie bei ClassicWB auch ins Menü "RUN" ein.
+- ClassicWB zeigt auf dem Bildschirm deine eigenen Spiele und Demos. Im Menü "RUN" stehen alle unter "Games" und "Demos", deine Favoriten unter "FrankyGames".
+- Ansicht für ClassicWB im Tab "Config": "Classic" mit allen Icons oder "Minimal" nur mit den Laufwerken, Games und Demos.
+- Deutsche Spiele bekommen in der Liste eine Flagge, mit Filter und eigenem Knopf.
+- Aussehen "Workbench 1.3" in Blau und Orange, umschalten kannst du oben rechts.
+- Directory Opus in ClassicWB hat die Laufwerke DF0, DH0, DH1, SMB0 und EMU68 gleich oben.
+- Die Fenster für WLAN und Netzlaufwerk sind klein und schließen von selbst.
+- Die deutsche Tastatur wird beim Start noch einmal eingestellt. Auf meinem Amiga waren mit ClassicWB Y und Z vertauscht. Sagt dir `EasyKeymap` in der Shell etwas anderes als "d", schreib mir.
+
+![EasyAmigaHDF im Aussehen der Workbench 1.3](bilder/ethdf_41_workbench13.png)
+
+*Dasselbe Fenster mit dem Aussehen "Workbench 1.3".*
 
 Neu in 27/01/b5:
 
@@ -135,7 +151,7 @@ Lade das Tool nur hier aus dem [Release](https://github.com/FrankyByte/EasyAmiga
 
 ## So geht's
 
-1. Im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAmigaHDF_27-01-b5.zip` herunterladen und in einen eigenen Ordner entpacken. Das Tool legt dort seine Dateien an.
+1. Im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAmigaHDF_27-01-b10.zip` herunterladen und in einen eigenen Ordner entpacken. Das Tool legt dort seine Dateien an.
 2. `EasyAmigaHDF.exe` starten und die Windows-Meldungen [wie oben](#windows-warnt-beim-ersten-start) bestätigen.
 3. Oben Modell, Prozessor und Kickstart einstellen. Steckt eine Turbokarte im Amiga, zählt der Prozessor auf der Turbokarte. Für einen PiStorm nimmst du "PiStorm mit Emu68".
 4. Bei "ADF-Disketten" den Ordner mit deinen Disketten wählen. Unterordner werden mit durchsucht, die Dateinamen sind egal. Fehlt eine Diskette, steht es rot darunter, und "Liste ..." zeigt alle im Einzelnen.
@@ -241,7 +257,7 @@ Der Router braucht WPA2 mit AES, am besten auf 2,4 GHz. Mit dem Mischbetrieb WPA
 
 ![Menü Network](bilder/ethdf_13_network.png)
 
-*Verbinden, Trennen und Status stehen im Menü "Network". "Verbinden" zeigt die IP-Adresse und schließt sich dann.*
+*Verbinden, Trennen und Status stehen im Menü "Network". "Verbinden" und "Status" zeigen die IP-Adresse. Die Fenster schließen nach ein paar Sekunden von selbst.*
 
 ![Ping auf dem Amiga 600](bilder/foto_1_ping.jpg)
 
@@ -269,7 +285,11 @@ IBrowse hakst du im ersten Tab an. MUI, AmiSSL 6 für https-Seiten und OpenURL k
 
 Wähl den Ordner mit deinen WHDLoad-Spielen. Archive (LHA, LZX, ZIP) entpackt das Tool, fertige Spieleordner kopiert es. Alles kommt nach `Work:Games`.
 
+Mit dem Haken "Schubladen 0-9 und A bis Z" liegt jedes Spiel in der Schublade mit seinem Anfangsbuchstaben, Dune zum Beispiel in `Work:Games/D/Dune`. Ordner mit `_` am Anfang (etwa `_Deutsch`) und Ordner mit verschiedenen Spielen bleiben, wie sie sind. Ein Ordner mit mehreren Fassungen vom selben Spiel, zum Beispiel Xenon2 auf einer und auf zwei Disketten, kommt als Ganzes zum Buchstaben. Am PC ändert sich nichts.
+
 Titel, Genre, Jahr und Spielerzahl holt das Tool aus der [WHDLoad-Database von MrV2K](https://github.com/MrV2K/WHDLoad-Database). Rot heißt nicht erkannt, Orange über einen ähnlichen Namen gefunden. Stimmt ein oranges Spiel, markierst du es und klickst auf "Stimmt so". Mit einem Doppelklick suchst du es selbst in der Datenbank oder trägst alles von Hand ein.
+
+Spiele auf Deutsch haben neben dem Stern eine Flagge. Das Tool erkennt sie an der Datenbank, am Namen des Archivs oder daran, dass sie in einem Ordner `_Deutsch` liegen. Mit dem Knopf "Deutsch" markierst du sie selbst.
 
 ![iGame](bilder/ethdf_07_igame.png)
 
@@ -374,7 +394,7 @@ EmuControl ist zum Bremsen von Hand, zum Beispiel für Spiele von Diskette. Es b
 
 ## Neue Spiele nachlegen mit EasyAddGames
 
-Kommen später Spiele dazu, musst du die Platte nicht neu erstellen. EasyAmigaHDF bereitet die Spiele am PC vor und packt sie in eine LHA-Datei. EasyAddGames ist das Gegenstück am Amiga: Es liest das Paket, kopiert die Spiele nach `Work:Games` und trägt sie in iGame und AGLaunch ein.
+Kommen später Spiele dazu, musst du die Platte nicht neu erstellen. EasyAmigaHDF bereitet die Spiele am PC vor und packt sie in eine LHA-Datei. EasyAddGames ist das Gegenstück am Amiga: Es liest das Paket, kopiert die Spiele nach `Work:Games` und trägt sie in iGame, AGLaunch und bei ClassicWB ins Menü "RUN" ein.
 
 Die Arbeit ist so geteilt, weil der PC das Schwere schnell erledigt. Er erkennt die Spiele, holt Titel, Genre und Jahr aus der Datenbank und entpackt die Archive. Im Paket liegt dann alles fertig, der Amiga muss nur noch kopieren und prüfen.
 
@@ -397,7 +417,7 @@ Die Arbeit ist so geteilt, weil der PC das Schwere schnell erledigt. Er erkennt 
 2. Haken setzen. Was angehakt ist, kommt mit. Rot sind Einträge, die nicht gehen, der Grund steht unter "Angaben".
 3. Angaben prüfen. Mit einem Doppelklick änderst du Titel, Genre, Jahr und Spielerzahl.
 4. Auf Wunsch "Favorit" und "Gekauft" anklicken, das gilt für die markierten Zeilen. Favoriten stehen am Amiga gleich als Favorit in der Liste. "Gekauft" merkt sich das heutige Datum und ist nur für dich am PC.
-5. Unterordner wählen. Vorgeschlagen ist `_Gekaufte Games`. So heißt dann auch die Schublade am Amiga. Lässt du das Feld leer, liegen die Spiele direkt in `Work:Games`.
+5. Unterordner wählen. Vorgeschlagen ist `_Gekaufte Games`. So heißt dann auch die Schublade am Amiga. Lässt du das Feld leer, kommen die Spiele in `Work:Games` zu ihrem Buchstaben. Auf älteren Platten ohne Buchstaben liegen sie direkt dort.
 6. Auf "Als LHA exportieren ..." klicken und das Paket speichern.
 
 ![Spiel zuordnen](bilder/ethdf_22_spiel_zuordnen.png)
@@ -440,7 +460,7 @@ Entpacken musst du das Paket nicht.
 
 *Fertig. Danach stehen die Spiele auf "schon da".*
 
-Die Spiele sind jetzt in iGame, mit Titel, Genre und Jahr. Bei ClassicWB stehen sie auch in AGLaunch.
+Die Spiele sind jetzt in iGame, mit Titel, Genre und Jahr. Bei ClassicWB stehen sie auch in AGLaunch und im Menü "RUN" unter "Games".
 
 ![Die neuen Spiele in iGame](bilder/ethdf_28_igame_neue_spiele.png)
 
@@ -454,6 +474,7 @@ Die Spiele sind jetzt in iGame, mit Titel, Genre und Jahr. Bei ClassicWB stehen 
 
 - Ist eine Datei im Paket beschädigt, löscht EasyAddGames das halbe Spiel wieder und sagt Bescheid. Das gilt auch beim Abbrechen.
 - Spiele, die schon da sind, fasst es nicht an.
+- Ins Menü "RUN" kommen nur Spiele mit Icon. Neue Favoriten stehen dort unter "FrankyGames", wenn beim Erstellen der Platte schon ein Favorit dabei war.
 - Von jeder Liste, die es ändert, bleibt die alte als `.bak` liegen.
 - Statt eines Pakets kannst du auch eine Schublade mit entpackten Spielen wählen. Unterschubladen werden mit durchsucht.
 - Liegen Spiele schon in `Work:Games` und fehlen nur in der Liste, wählst du oben dieselbe Schublade wie unten.
@@ -462,7 +483,7 @@ Die Spiele sind jetzt in iGame, mit Titel, Genre und Jahr. Bei ClassicWB stehen 
 
 ### Hast du schon eine Platte?
 
-Bei neuen Platten ist EasyAddGames dabei, wenn WHDLoad und dazu iGame oder ClassicWB angehakt ist. Für eine Platte, die du mit einer älteren Version erstellt hast, gibt es im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAddGames_1.1.zip`. Kopier die Schublade `EasyAddGames` mit allen Dateien nach `SYS:Programs`. In `Spiele.db` stehen die Titel und Genres, sie muss neben dem Programm liegen.
+Bei neuen Platten ist EasyAddGames dabei, wenn WHDLoad und dazu iGame oder ClassicWB angehakt ist. Für eine Platte, die du mit einer älteren Version erstellt hast, gibt es im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAddGames_1.3.zip`. Kopier die Schublade `EasyAddGames` mit allen Dateien nach `SYS:Programs`. In `Spiele.db` stehen die Titel und Genres, sie muss neben dem Programm liegen.
 
 Den Quellcode findest du [hier](quellcode/eag).
 
@@ -511,6 +532,12 @@ LITE läuft auch auf einem Amiga 1200 ohne Speichererweiterung. 68K braucht auf 
 
 Die Menüs von AmigaOS und die Tastatur bleiben deutsch, die Programme und Menüs von ClassicWB sind englisch. ToolsDaemon bringt das Tool auf Version 2.2, und MagicMenu liegt in `Storage/WBStartup`. Sonst startet unter AmigaOS 3.2 nichts aus den Menüs.
 
+### Ansicht und Menü RUN
+
+Im Tab "Config" wählst du die Ansicht. "Classic" lässt alle Icons so, wie ClassicWB sie mitbringt. Bei "Minimal" liegen nur die Laufwerke und rechts Games und Demos auf dem Bildschirm, der Rest ist in den Schubladen. Das geht auch ohne PiStorm.
+
+Games und Demos auf dem Bildschirm öffnen deine eigenen Spiele auf Work. Im Menü "RUN" stehen sie auch: "Games" und "Demos" zeigen alle, "FrankyGames" zeigt deine Favoriten. Spiele ohne Icon fehlen in diesem Menü, in AGLaunch stehen sie trotzdem.
+
 ![Eine Schublade in ClassicWB](bilder/ethdf_09_classicwb_schublade.png)
 
 *Die Leiste unten öffnet die Schubladen für Spiele, Demos und Programme.*
@@ -532,7 +559,7 @@ Haken setzen, den Rest macht das Tool. Was ein Programm noch braucht, kommt auto
 | GoVD | vier virtuelle Workbench-Oberflächen zum Umschalten | `WBStartup`, `Prefs/GoVD-conf` |
 | NoClick | das leere Diskettenlaufwerk klickt nicht mehr, nur für original Amigas | `C:` |
 | CF-Karte PCMCIA | CF-Karte im PCMCIA-Schacht lesen und beschreiben, nur Amiga 600 und 1200 | `Devs/DOSDrivers`, `Programs/CF-Karte` |
-| EasyAddGames 1.1 | kopiert neue Spiele auf die Platte und trägt sie ein, kommt mit WHDLoad und iGame oder ClassicWB | `Programs/EasyAddGames` |
+| EasyAddGames 1.3 | kopiert neue Spiele auf die Platte und trägt sie ein, kommt mit WHDLoad und iGame oder ClassicWB | `Programs/EasyAddGames` |
 | IBrowse 3.1 | Browser fürs Internet, braucht einen 68020 und ein Netzwerk | `Programs/IBrowse` |
 
 > NoClick: Klickt das Laufwerk danach weiter, erstell die HDF ohne NoClick. Sonst kann die Mechanik Schaden nehmen.
@@ -589,6 +616,7 @@ Die Bildschirmfotos vom Amiga sind aus einem Emulator, die Fotos zeigen meine ei
 - Der Amiga meldet "Required V47+ ROM modules not found": Die Modul-Diskette fehlte beim Erstellen. Dazulegen und die HDF neu erstellen.
 - Directory Opus meldet "Need a 68020 or higher CPU": Der Amiga hat einen 68000. Im Tang den Amiga-1200-Kern nehmen.
 - WLAN verbindet sich nicht: Name und Passwort prüfen, dann den Router (WPA2 mit AES, 2,4 GHz).
+- Y und Z sind vertauscht: In der Shell `EasyKeymap` eintippen. Das Programm stellt die Tastatur ein und zeigt, was vorher galt.
 - Netzlaufwerk meldet LOGON_FAILURE: Nutzer oder Passwort stimmt nicht. BAD_NETWORK_NAME heißt, die Freigabe gibt es nicht.
 - WHDLoad findet ein Kickstart nicht: Im Tool prüfen, ob es bei "Kickstarts" unter "Gefunden" steht.
 - Ein Spiel steht nicht in AGLaunch: Neue Spiele mit EasyAddGames eintragen.
