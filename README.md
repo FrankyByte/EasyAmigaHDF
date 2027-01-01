@@ -1,6 +1,6 @@
 # EasyAmigaHDF by FrankyByte
 
-Version 27/01/b4 · Windows-Programm für original Amigas, PiStorm und den NanoMig auf dem Tang Nano 20K · [Download im Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
+Version 27/01/b5 · Windows-Programm für original Amigas, PiStorm und den NanoMig auf dem Tang Nano 20K · [Download im Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
 
 *[English version](README_EN.md)*
 
@@ -17,6 +17,14 @@ Das Tool schreibt die Festplatte auch gleich auf die CF-Karte und macht für ein
 **Inhalt:** [Was ist neu](#was-ist-neu) · [Voraussetzungen](#was-du-brauchst) · [Windows warnt beim Start](#windows-warnt-beim-ersten-start) · [Anleitung](#so-gehts) · [Karte schreiben](#auf-karte-schreiben) · [NanoMig](#auf-dem-nanomig) · [PiStorm](#pistorm-die-sd-karte-mit-emu68) · [WLAN und Netzlaufwerk](#wlan-und-netzlaufwerk) · [Spiele](#spiele) · [Demos](#demos) · [Favoriten](#favoriten) · [Neue Spiele: EasyAddGames](#neue-spiele-nachlegen-mit-easyaddgames) · [CF-Karte](#cf-karte-im-pcmcia-schacht) · [AGLaunch](#aglaunch) · [Programme](#die-programme) · [ClassicWB](#classicwb) · [Sicherung und Profile](#sicherung-und-profile) · [Probleme](#wenn-etwas-nicht-klappt)
 
 ## Was ist neu
+
+Neu in 27/01/b5:
+
+- Das Tool gibt es jetzt auch auf Englisch und auf Plattdeutsch. Umschalten kannst du oben rechts neben den Tabs, das Tool startet dabei einmal neu. Das AmigaOS auf der Festplatte und die Amiga-Programme bleiben deutsch.
+
+![EasyAmigaHDF auf Platt](bilder/ethdf_40_platt.png)
+
+*Plattdüütsch ist ein Spaß von der Küste, funktioniert aber genauso.*
 
 Neu in 27/01/b4:
 
@@ -127,7 +135,7 @@ Lade das Tool nur hier aus dem [Release](https://github.com/FrankyByte/EasyAmiga
 
 ## So geht's
 
-1. Im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAmigaHDF_27-01-b4.zip` herunterladen und in einen eigenen Ordner entpacken. Das Tool legt dort seine Dateien an.
+1. Im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAmigaHDF_27-01-b5.zip` herunterladen und in einen eigenen Ordner entpacken. Das Tool legt dort seine Dateien an.
 2. `EasyAmigaHDF.exe` starten und die Windows-Meldungen [wie oben](#windows-warnt-beim-ersten-start) bestätigen.
 3. Oben Modell, Prozessor und Kickstart einstellen. Steckt eine Turbokarte im Amiga, zählt der Prozessor auf der Turbokarte. Für einen PiStorm nimmst du "PiStorm mit Emu68".
 4. Bei "ADF-Disketten" den Ordner mit deinen Disketten wählen. Unterordner werden mit durchsucht, die Dateinamen sind egal. Fehlt eine Diskette, steht es rot darunter, und "Liste ..." zeigt alle im Einzelnen.

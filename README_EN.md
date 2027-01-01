@@ -1,16 +1,16 @@
 # EasyAmigaHDF by FrankyByte
 
-Version 27/01/b4 · Windows program for original Amigas, PiStorm and NanoMig on the Tang Nano 20K · [Download from Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
+Version 27/01/b5 · Windows program for original Amigas, PiStorm and NanoMig on the Tang Nano 20K · [Download from Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
 
 *[Deutsche Version](README.md)*
 
-EasyAmigaHDF creates a ready-to-use Amiga hard disk as an HDF file. Point it to your ADFs of AmigaOS 3.2 and 3.2.3, tick the programs you want and click "HDF erstellen" (create HDF). The Amiga then boots straight from it.
+EasyAmigaHDF creates a ready-to-use Amiga hard disk as an HDF file. Point it to your ADFs of AmigaOS 3.2 and 3.2.3, tick the programs you want and click "Create HDF". The Amiga then boots straight from it.
 
 The tool can also write the disk to the CF card and make the SD card with Emu68 for a PiStorm. Your WHDLoad games and demos are copied too and are already listed in iGame on the first start, with ClassicWB also in AGLaunch. If the Amiga has a PiStorm, the tool also sets up WLAN, a network drive to your PC and the browser IBrowse.
 
-The program and the installed system are in German. You can switch Workbench to English in Prefs/Locale and pick another keymap from Storage/Keymaps.
+The program is in English, choose the language at the top right next to the tabs. The installed AmigaOS is in German. You can switch Workbench to English in Prefs/Locale and pick another keymap from Storage/Keymaps.
 
-![The EasyAmigaHDF window](bilder/ethdf_01_fenster.png)
+![The EasyAmigaHDF window](bilder/ethdf_33_en_window.png)
 
 *Disks, size and target on the left, programs and your own files on the right.*
 
@@ -20,14 +20,18 @@ The program and the installed system are in German. You can switch Workbench to 
 
 ## What's new
 
+New in 27/01/b5:
+
+- The tool is now available in English, and in Low German just for fun. Switch at the top right next to the tabs, the tool restarts once. If your Windows is not in German, it starts in English. AmigaOS on the hard disk and the Amiga programs stay in German.
+
 New in 27/01/b4:
 
 - EasyAddGames: a new Amiga program that copies new games to an existing disk and adds them to iGame and AGLaunch. [How it works](#adding-games-later-with-easyaddgames).
 - Tab "ADD NEW Games": choose new games on the PC, change title and genre, copy them to your games folder or save them as a package for EasyAddGames. Games without WHDLoad work now too.
-- "Gekauft" (bought) in the tab "GAMES": remembers which games you bought and when, with a filter and its own column.
+- "Bought" in the tab "GAMES": remembers which games you bought and when, with a filter and its own column.
 - CF card in the PCMCIA slot of the Amiga 600 and 1200 for moving files. The driver is added automatically.
-- "Wie groß?" shows roughly how much space you need. "Passend" picks the smallest card that fits.
-- Untick "Spiele auf Karte" to leave out games and demos without removing the folders.
+- "How big?" shows roughly how much space you need. "Best fit" picks the smallest card that fits.
+- Untick "Games on card" to leave out games and demos without removing the folders.
 - The contents of the tools folder now go to the drawer `Tools` on Work instead of `Programs`. The Workbench partition has an empty drawer `Franky` for your own things.
 - The explanation of each program is right below the check boxes.
 - Tested on a real Amiga 1200, on the internal IDE port and on an ACA1234.
@@ -47,8 +51,8 @@ New in 27/01/b4:
 From this version on, releases are named after year and month.
 
 - Choose between Amiga 500, 600, 1200 and NanoMig, with processor and Kickstart. Anything that does not work on that machine is locked.
-- "Auf Karte schreiben" writes the HDF straight to the CF or SD card and compares it afterwards.
-- Tab "EMU68 Turbokarte": makes the SD card for the PiStorm, with Framethrower if you have one.
+- "Write to card" writes the HDF straight to the CF or SD card and compares it afterwards.
+- Tab "EMU68 accelerator": makes the SD card for the PiStorm, with Framethrower if you have one.
 - Tab "Config": WLAN, network drive (SMB), Picasso96 and access to the SD card in the Raspberry Pi.
 - Tab "GAMES": choose your games folder, title, genre and year come from the WHDLoad database.
 - WHDLoadWrapper sets up Emu68 for each game and is switched on from the start when you use a PiStorm.
@@ -129,15 +133,15 @@ Only download the tool from the [Releases](https://github.com/FrankyByte/EasyAmi
 
 ## How to use it
 
-1. Download `EasyAmigaHDF_27-01-b4.zip` from the [Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) and unpack it into its own folder. The tool puts its files there.
+1. Download `EasyAmigaHDF_27-01-b5.zip` from the [Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) and unpack it into its own folder. The tool puts its files there.
 2. Start `EasyAmigaHDF.exe` and confirm the Windows messages [as shown above](#windows-warns-on-first-start).
-3. Set model ("Modell"), processor ("Prozessor") and Kickstart at the top. If the Amiga has an accelerator, its processor counts. For a PiStorm choose "PiStorm mit Emu68".
-4. At "ADF-Disketten" choose the folder with your disks. Subfolders are searched too, file names don't matter. Missing disks are shown in red, "Liste ..." shows all of them.
+3. Set model, processor and Kickstart at the top. If the Amiga has an accelerator, its processor counts. For a PiStorm choose "PiStorm with Emu68".
+4. At "ADF disks" choose the folder with your disks. Subfolders are searched too, file names don't matter. Missing disks are shown in red, "List ..." shows all of them.
 5. Tick the programs on the right. Move the mouse over a program to read what it is for. For WHDLoad choose the folder with your Kickstarts.
-6. Choose the size. "4 GB" makes an HDF that fits on a 4 GB card. DH0 gets Workbench, the rest becomes DH1 with the name Work. Below that you see roughly how much space Workbench, games, tools and your own files need. Green means it fits. If it is red, click "Passend" and the tool picks the smallest card that fits.
+6. Choose the size. "4 GB" makes an HDF that fits on a 4 GB card. DH0 gets Workbench, the rest becomes DH1 with the name Work. Below that you see roughly how much space Workbench, games, tools and your own files need. Green means it fits. If it is red, click "Best fit" and the tool picks the smallest card that fits.
 7. With a PiStorm: enter WLAN and network drive in the tab "Config".
 8. With games or demos: choose the folders in the tab "GAMES" and mark your favourites.
-9. Choose where to save it and click "HDF erstellen". The first time takes longer because the tool downloads the programs.
+9. Choose where to save it and click "Create HDF". The first time takes longer because the tool downloads the programs.
 10. [Write](#writing-the-card) the HDF to the card, or [copy](#on-nanomig) it as a file for NanoMig.
 
 ![Finished HDF](bilder/ethdf_02_fertig.png)
@@ -149,9 +153,9 @@ Only download the tool from the [Releases](https://github.com/FrankyByte/EasyAmi
 For an original Amiga the HDF is written block by block to a CF or SD card. If you copy it as a file, the Amiga will not find it.
 
 1. Put the card into the card reader.
-2. Click "Auf Karte schreiben ...". Windows asks for administrator rights, it does not work without them.
+2. Click "Write to card ...". Windows asks for administrator rights, it does not work without them.
 3. Select the card in the list. Size, drive letter and name help you to recognise it. USB sticks are listed too, so unplug what you don't need.
-4. Click "Karte schreiben" and read the question carefully.
+4. Click "Write card" and read the question carefully.
 5. The tool writes the card, compares it and can eject it. If Windows asks to format the card, click "Cancel".
 6. Connect the card to the IDE port of the Amiga with the adapter and switch it on.
 
@@ -199,15 +203,15 @@ Optional: Backdrops3.2, GlowIcons3.2 (for the colourful icons) and the three 3.2
 
 ## PiStorm: the SD card with Emu68
 
-![Tab EMU68 Turbokarte](bilder/ethdf_12_emu68.png)
+![Tab EMU68 accelerator](bilder/ethdf_39_en_emu68.png)
 
 The PiStorm works as an accelerator here. The SD card in the Raspberry Pi gets Emu68 and your Kickstart, and the Amiga boots from the CF card on its own IDE port.
 
-1. Choose your PiStorm in the tab "EMU68 Turbokarte". A card for the PiStorm32-lite does not work in the small PiStorm and vice versa.
+1. Choose your PiStorm in the tab "EMU68 accelerator". A card for the PiStorm32-lite does not work in the small PiStorm and vice versa.
 2. Choose the Emu68 version. My Amiga 600 with Pi Zero 2 W runs with 1.0.7. With 26.0 some libraries could not be opened there.
 3. Choose your Kickstart file, 3.2.3 for your model is best.
 4. If you have a Framethrower, switch it on here. It sends the normal Amiga picture to HDMI through the Raspberry Pi.
-5. Insert the SD card, click "Neu suchen" (search again), select the card and click "SD-Karte erstellen". This erases everything on the card.
+5. Insert the SD card, click "Search again", select the card and click "Create SD card". This erases everything on the card.
 
 The card works in Raspberry Pi Zero 2 W, 3 and 4. There is a separate entry for a Pi 5 on the PiStorm32-lite.
 
@@ -215,11 +219,11 @@ The card works in Raspberry Pi Zero 2 W, 3 and 4. There is a separate entry for 
 
 Both are in the tab "Config". With Picasso96, programs can run in high resolution on the HDMI port of the Raspberry Pi. Workbench stays on the Amiga monitor unless you switch it to HDMI.
 
-With "Zugriff auf die SD-Karte (FAT32)" the Amiga sees the SD card in the Raspberry Pi as the drive EMU68, so you can move files from the PC. If it does not appear, choose SDPI3 in the menu Hilfsmittel (Tools if you use ToolsDaemon).
+With "Access to the SD card (FAT32)" the Amiga sees the SD card in the Raspberry Pi as the drive EMU68, so you can move files from the PC. If it does not appear, choose SDPI3 in the menu Hilfsmittel (Tools if you use ToolsDaemon).
 
 ## WLAN and network drive
 
-![Tab Config](bilder/ethdf_10_config.png)
+![Tab Config](bilder/ethdf_34_en_config.png)
 
 This needs a PiStorm and a Raspberry Pi with WLAN (Zero 2 W, 3, 4).
 
@@ -257,19 +261,19 @@ Tick IBrowse in the first tab. MUI, AmiSSL 6 for https pages and OpenURL are add
 
 ## Games
 
-![Tab GAMES](bilder/ethdf_11_games.png)
+![Tab GAMES](bilder/ethdf_35_en_games.png)
 
 *The games and demos in the pictures are empty test folders. The tool does not come with any.*
 
 Choose the folder with your WHDLoad games. The tool unpacks archives (LHA, LZX, ZIP) and copies ready game folders. Everything goes to `Work:Games`.
 
-Title, genre, year and number of players come from the [WHDLoad database by MrV2K](https://github.com/MrV2K/WHDLoad-Database). Red means not recognised, orange means found by a similar name. If an orange game is right, select it and click "Stimmt so". Double-click a game to search the database yourself or to enter everything by hand.
+Title, genre, year and number of players come from the [WHDLoad database by MrV2K](https://github.com/MrV2K/WHDLoad-Database). Red means not recognised, orange means found by a similar name. If an orange game is right, select it and click "Correct". Double-click a game to search the database yourself or to enter everything by hand.
 
 ![iGame](bilder/ethdf_07_igame.png)
 
 *The list is ready when you start iGame for the first time.*
 
-Untick "Spiele auf Karte" (games on card) in the first tab to leave out games and demos. The folders stay set.
+Untick "Games on card" in the first tab to leave out games and demos. The folders stay set.
 
 To add games later, use [EasyAddGames](#adding-games-later-with-easyaddgames).
 
@@ -277,18 +281,18 @@ To add games later, use [EasyAddGames](#adding-games-later-with-easyaddgames).
 
 ![Filter Gekauft](bilder/ethdf_32_gekauft.png)
 
-*The filter "Gekauft" shows only the games you bought.*
+*The filter "Bought" shows only the games you bought.*
 
-Select games in the list and click "Gekauft" (bought). The tool stores today's date. Click the column "Gekauft" to sort by it, newest first. This is kept in `Spiele.ini` and stays on the PC.
+Select games in the list and click "Bought". The tool stores today's date. Click the column "Bought" to sort by it, newest first. This is kept in `Spiele.ini` and stays on the PC.
 
 ### Demos
 
-The tab "GAMES" has a second folder for demos ("Ordner mit Demos"). Its contents go to `Work:Demos`. With a single partition, both drawers are in `FrankyByte` on the Workbench partition.
+The tab "GAMES" has a second folder for demos ("Folder with demos"). Its contents go to `Work:Demos`. With a single partition, both drawers are in `FrankyByte` on the Workbench partition.
 
 Two kinds work:
 
 - Demos for WHDLoad. Title and year come from the same database as the games.
-- Demos that simply start as a program. The list then says "startet ohne WHDLoad" (starts without WHDLoad). If a drawer holds several programs, the tool takes those with an icon. If none has an icon, it takes the program with the same name as the drawer.
+- Demos that simply start as a program. The list then says "starts without WHDLoad". If a drawer holds several programs, the tool takes those with an icon. If none has an icon, it takes the program with the same name as the drawer.
 
 Disk images (ADF, DMS) are copied too, but the tool cannot start them.
 
@@ -298,10 +302,10 @@ In iGame you find demos under the genre "Demo", in AGLaunch on their own page.
 
 ![Favourites in the tab GAMES](bilder/ethdf_20_games_favoriten.png)
 
-*Tick "Favoriten" to show only these.*
+*Tick "Favourites" to show only these.*
 
 1. In the tab "GAMES", click a game or demo in the list. Use Ctrl or Shift to select several.
-2. Click "Favorit" or press the space bar. A star appears in front. Do it again to remove it.
+2. Click "Favourite" or press the space bar. A star appears in front. Do it again to remove it.
 3. Create the HDF. The favourites are then set on the Amiga.
 
 The tool stores favourites in `Spiele.ini` next to the EXE. They are part of the backup too.
@@ -383,26 +387,26 @@ The work is split because the PC does the heavy part quickly. It recognises the 
 
 ### On the PC: making the package
 
-![Tab ADD NEW Games](bilder/ethdf_21_add_new_games.png)
+![Tab ADD NEW Games](bilder/ethdf_36_en_add_new_games.png)
 
 *The tab "ADD NEW Games". "Mega Jumper" and "Pixel Run" are made-up test games.*
 
-1. In the tab "ADD NEW Games" click "Ordner ..." (folder) or "Archive ...", or drag the files into the window. You can do this several times, everything goes into the same list.
-2. Set the check marks. Ticked games are included. Red entries do not work, the reason is in the column "Angaben".
+1. In the tab "ADD NEW Games" click "Folder ..." or "Archives ...", or drag the files into the window. You can do this several times, everything goes into the same list.
+2. Set the check marks. Ticked games are included. Red entries do not work, the reason is in the column "Details".
 3. Check the details. Double-click a game to change title, genre, year and number of players.
-4. If you like, click "Favorit" (favourite) and "Gekauft" (bought) for the selected rows. Favourites are marked as favourites on the Amiga straight away. "Gekauft" stores today's date and is only for you on the PC.
-5. Choose the subfolder ("Unterordner"). `_Gekaufte Games` (bought games) is suggested. The drawer on the Amiga gets the same name. Leave the field empty to put the games directly into `Work:Games`.
-6. Click "Als LHA exportieren ..." and save the package.
+4. If you like, click "Favourite" and "Bought" for the selected rows. Favourites are marked as favourites on the Amiga straight away. "Bought" stores today's date and is only for you on the PC.
+5. Choose the subfolder. `_Gekaufte Games` (bought games) is suggested. The drawer on the Amiga gets the same name. Leave the field empty to put the games directly into `Work:Games`.
+6. Click "Export as LHA ..." and save the package.
 
-![Assigning a game](bilder/ethdf_22_spiel_zuordnen.png)
+![Assigning a game](bilder/ethdf_37_en_assign.png)
 
 *Double-click a game: take the details from the database at the top or enter them below. The link opens your itch.io collection.*
 
-![The package is ready](bilder/ethdf_23_lha_export.png)
+![The package is ready](bilder/ethdf_38_en_export.png)
 
 *The package is ready. Your original files stay where they are.*
 
-The button "In den Spiele-Ordner kopieren" is for next time: it puts the games into your folder from the tab "GAMES". When you create a new HDF later, they are included. Anything already there is left alone.
+The button "Copy to the games folder" is for next time: it puts the games into your folder from the tab "GAMES". When you create a new HDF later, they are included. Anything already there is left alone.
 
 ### Getting the package to the Amiga
 
@@ -468,7 +472,7 @@ The Amiga 600 and 1200 have a slot for PCMCIA cards on the left. With an adapter
 
 *The card appears on Workbench, here with a package for EasyAddGames.*
 
-1. Leave "CF-Karte PCMCIA" ticked in the first tab. It is already ticked for the Amiga 600 and 1200.
+1. Leave "CF card PCMCIA" ticked in the first tab. It is already ticked for the Amiga 600 and 1200.
 2. Format the card on the PC with FAT32 or FAT16 and copy your files to it.
 3. Put the card with its adapter into the Amiga. It appears under its name, in the Shell the drive is `CF0:`.
 
@@ -499,7 +503,7 @@ At "Workbench" you can also choose [ClassicWB](https://classicwb.abime.net). It 
 | does not work | GoVD, NoClick | GoVD, NoClick, iGame |
 | optional | WHDLoad, CopyIcon, iGame, IBrowse | WHDLoad, CopyIcon, MUI, IBrowse |
 
-Included programs ("dabei") and those that do not work ("geht nicht") are greyed out and cannot be ticked. Switch back to "normal" and your old check marks return.
+Included programs ("included") and those that do not work ("not possible") are greyed out and cannot be ticked. Switch back to "normal" and your old check marks return.
 
 LITE also runs on an Amiga 1200 without extra memory. On an Amiga 600 with Kickstart 3.1, 68K needs at least 1 MB on top of the 2 MB chip RAM. DH0 must be at least 150 MB, and the tool downloads about 20 MB the first time.
 
@@ -547,21 +551,21 @@ AGA-STORM is visible in the tool but switched off. On my Amiga 600 libraries wer
 
 ## Your own files
 
-The content of the folder for Work ("Ordner für Work") goes to `Work:FrankyByte` on the Amiga. With a single partition the drawer is on the Workbench partition. LHA archives are copied but not unpacked.
+The content of the "Folder for Work" goes to `Work:FrankyByte` on the Amiga. With a single partition the drawer is on the Workbench partition. LHA archives are copied but not unpacked.
 
-The tools folder ("Tools-Ordner") is for your own programs that are not in the list, as LHA, LZX or a ready program folder. They go to the drawer `Tools` on Work. If a program needs more than its drawer, run its installer on the Amiga.
+The tools folder is for your own programs that are not in the list, as LHA, LZX or a ready program folder. They go to the drawer `Tools` on Work. If a program needs more than its drawer, run its installer on the Amiga.
 
 ## Backup and profiles
 
-Type a name at "Profil" and click "Speichern" (save). The profile remembers machine, folders, sizes and check marks. Select it from the list to load it. Profiles are stored in `Profile.ini` next to the EXE.
+Type a name at "Profile" and click "Save". The profile remembers machine, folders, sizes and check marks. Select it from the list to load it. Profiles are stored in `Profile.ini` next to the EXE.
 
 When you close the tool, it backs up your profiles, game assignments and favourites if something has changed. One copy goes to `%APPDATA%\EasyAmigaHDF\Sicherung`, one to the folder `Sicherung` next to the EXE.
 
-To update, unpack the new version into a new folder. On the first start it offers you the latest backup. If you come from 1.5 or older, click "Sicherung ...", then "Aus altem Ordner ..." and choose the folder with the old EXE. This also copies the archives you already downloaded.
+To update, unpack the new version into a new folder. On the first start it offers you the latest backup. If you come from 1.5 or older, click "Backup ...", then "From old folder ..." and choose the folder with the old EXE. This also copies the archives you already downloaded.
 
 ### Changing download addresses
 
-If a program moves to another address, "Adressen ..." opens the file `Downloads.ini`. Enter the new address and click "Neu laden" (reload). The address must point directly to the archive. If you delete the file, the tool creates it again with the original addresses.
+If a program moves to another address, "Addresses ..." opens the file `Downloads.ini`. Enter the new address and click "Reload". The address must point directly to the archive. If you delete the file, the tool creates it again with the original addresses.
 
 ## Language and keyboard
 
@@ -573,10 +577,10 @@ The Amiga screenshots are from an emulator, the photos show my own Amigas.
 
 ## If something goes wrong
 
-- "Es fehlen Disketten" (disks missing): "Liste ..." shows which ones. Copy them into the folder and click "Neu laden".
-- A program "ließ sich nicht laden" (could not be downloaded): Download the archive in your browser and put it into the folder `Pakete` under the name shown, or remove the check mark. Aminet is slow at times, so a second try often helps.
+- "Missing disks": "List ..." shows which ones. Copy them into the folder and click "Reload".
+- A program "could not be downloaded": Download the archive in your browser and put it into the folder `Pakete` under the name shown, or remove the check mark. Aminet is slow at times, so a second try often helps.
 - The card is not in the list: The window below it tells you why.
-- The Amiga does not find the disk: The HDF has to be written with "Auf Karte schreiben". With a PiStorm the Kickstart on the SD card must match the model too, otherwise the IDE driver is missing.
+- The Amiga does not find the disk: The HDF has to be written with "Write to card". With a PiStorm the Kickstart on the SD card must match the model too, otherwise the IDE driver is missing.
 - "Cannot open mathieeedoubbas.library" at startup with a PiStorm: Create the SD card again with Emu68 1.0.7.
 - The Amiga says "Required V47+ ROM modules not found": The module disk was missing. Add it and create the HDF again.
 - Directory Opus says "Need a 68020 or higher CPU": The Amiga has a 68000. On the Tang, use the Amiga 1200 core.
