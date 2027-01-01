@@ -7,6 +7,10 @@ Language
 
 Choose the language of the tool at the top right: Deutsch, English or Plattdüütsch (Low German, just for fun). The tool restarts once, your settings stay. AmigaOS on the hard disk is always installed in German, with a German keyboard layout. You can change that on the Amiga in Prefs/Locale and Prefs/Input. The menus and scripts the tool adds on the Amiga are in German too, for example "Netzlaufwerk" (network drive), "Verbinden" (connect) and "Trennen" (disconnect).
 
+Look
+
+To the left of the language you can switch the window to the colours of Workbench 1.3: blue, white, black and orange. The tool restarts once for this, nothing changes in the HDF. Errors are then shown in black on orange, a tick in front of the text means it is fine. In the list in the tab GAMES, orange means not recognised or broken and blue means found by a similar name.
+
 How it works
 
 1. At the top, set which Amiga the hard disk is for.
@@ -115,7 +119,7 @@ Roadshow demo: the tool downloads it. It runs for 15 minutes, then you have to r
 
 Roadshow (purchased): choose the folder with your Roadshow file (.lha). Leave it packed. This version connects by itself at startup.
 
-Programs/WLAN has four icons: Verbinden (connect), Trennen (disconnect), Status and Einstellen (settings). After connecting, Status shows the address of the Amiga.
+Programs/WLAN has four icons: Verbinden (connect), Trennen (disconnect), Status and Einstellen (settings). After connecting, Status shows the address of the Amiga. The windows are small and close by themselves after a few seconds.
 
 The Amiga disk does not hold your password, only the key calculated from it (Prefs/Env-Archive/Sys/Wireless.prefs). That key is enough to get into your Wi-Fi, so do not simply pass on the card or the HDF. On the PC the tool stores the password encrypted with your Windows account. On a different PC the field is empty.
 
@@ -188,7 +192,7 @@ The installation works best with Kickstart 3.2.3. With 3.1 and 3.2 the Amiga als
 
 What is installed
 
-AmigaOS 3.2 and update 3.2.3, in the same way as the original installers do it. Language, country and keyboard are set to German, the PAL monitor is active. Printers and other keyboard layouts are in Storage.
+AmigaOS 3.2 and update 3.2.3, in the same way as the original installers do it. Language, country and keyboard are set to German, the PAL monitor is active. Printers and other keyboard layouts are in Storage. You change the keyboard with Prefs/Input. If it is still wrong on the Amiga, type EasyKeymap in the shell, it tells you which layout is active.
 
 Reload
 
@@ -219,7 +223,7 @@ ClassicWB
 
 Under "What goes on the hard disk?" you can also choose ClassicWB for "Workbench". It is a ready-made Workbench by Bloodwych with a launch bar, its own icons and many programs. Your AmigaOS 3.2.3 is still underneath.
 
-LITE needs a 68020 and shows 16 colours. 68K also runs on the 68000 and shows 8 colours. The AmigaOS menus and the keyboard stay German, the programs and menus of ClassicWB are in English. DH0 must be at least 150 MB. LITE also runs on an Amiga 1200 without extra memory. On an Amiga 600 with Kickstart 3.1, 68K needs at least 1 MB more than the 2 MB chip RAM, otherwise the RAM Disk is full at once. The first time, the tool downloads about 20 MB.
+LITE needs a 68020 and shows 16 colours. 68K also runs on the 68000 and shows 8 colours. The AmigaOS menus and the keyboard stay German, the programs and menus of ClassicWB are in English. DH0 must be at least 150 MB. LITE also runs on an Amiga 1200 without extra memory. On an Amiga 600 with Kickstart 3.1, 68K needs at least 1 MB more than the 2 MB chip RAM, otherwise the RAM Disk is full at once. The first time, the tool downloads about 20 MB. Directory Opus has the drives DF0, DH0, DH1, SMB0 (with network drive) and EMU68 (with SD card) at the top of its list.
 
 Some programs are then grey and cannot be ticked. "included" means ClassicWB already has them: Directory Opus, LhA, SysInfo, ToolsDaemon, and MUI in LITE. "not possible" means they do not work with it: GoVD clashes with the launch bar, iGame needs a 68020 and is therefore missing in 68K. If you switch back to the normal Workbench, your ticks return.
 
@@ -228,6 +232,16 @@ In LITE, iGame is in the menu "Games". AGLaunch is in the menu "Games" and under
 AGLaunch, demos and favourites
 
 AGLaunch is part of ClassicWB and starts games from a text page with buttons. Its own list is fixed and only matches one particular collection. If you have chosen a folder in the GAMES tab, the tool rewrites the list with your games only. A-Games: then points to Work:Games, and the ClassicWB examples in SYS:Games are still found. In 68K, AGLaunch replaces iGame, which does not run there. To add games later, use EasyAddGames.
+
+RUN menu: with ClassicWB your favourites are also under RUN, "FrankyGames" (it used to say "Other"). "Games" and "Demos" in the same menu list all your games and demos. They show the name of the icon. Games without an icon are missing there, but they are in AGLaunch. Games you add later with EasyAddGames (1.3 or newer) go into these lists too, into FrankyGames only if there was already a favourite when the disk was created.
+
+The drawers Games and Demos on the ClassicWB screen open your own games and demos if you have chosen folders in the GAMES tab.
+
+Alphabet: with "Drawers 0-9 and A to Z" in the GAMES tab, every game and demo on the Amiga is in the drawer with its first letter, for example Work:Games/D/Dune. Digits are in 0_9. Only letters that are needed are created. Folders starting with _ and folders with several games stay next to them as they are, and so do single program files directly in the demos folder. EasyAddGames puts new games into the same drawers. Nothing changes on the PC. A folder with several versions of the same game, for example Xenon2 with Xenon21Disk and Xenon22Disk, goes to its letter as a whole. Icons without a game are left out. EasyAddGames 1.3 and newer does the same and also adds new games to the RUN menu of ClassicWB (Games, favourites also under FrankyGames).
+
+View: in the tab Config you can tidy up the ClassicWB screen. "Minimal" puts MyFiles, Files, Temp, Icons, CXHdler, Shell, Help, ClearRAM and Run back into their drawers. Games and Demos are then on the right. Nothing is deleted. "Classic" leaves everything the way ClassicWB comes.
+
+German games: in the GAMES tab, games in German have a flag and are marked in the column Language. The tool recognises them by the archive name (_De), from the database, or because they are in a folder called _Deutsch. If one is missing, select it and click "German".
 
 Demos: the second folder in the GAMES tab goes to Work:Demos (with a single partition to FrankyByte/Demos), A-Demos: points there. In AGLaunch demos have their own page, in iGame they are listed under the genre Demo. Demos without WHDLoad work too if they simply start as a program. If a drawer holds several programs, the tool takes the one with an icon or the one named like the drawer. Disk images (ADF, DMS) are only copied.
 

@@ -151,24 +151,25 @@ Sommer: PROCEDURE
 
             var auto = c.Stack == 0 ? AmiTcpNg(c) : RoadshowIn(c);
             sys.MakeDir("S").PutText("WLAN-Start",
-                "; WLAN vom Raspberry Pi verbinden (EasyAmigaHDF)\nFailAt 30\nStack 32768\n" + Up + "If WARN\n  Echo \"Verbinde mit dem WLAN, das kann eine Minute dauern ...\"\n" +
+                "; WLAN vom Raspberry Pi verbinden (EasyAmigaHDF)\nFailAt 30\nStack 32768\n" + Up + "If WARN\n  Echo \"Verbinde mit dem WLAN, bis zu 1 Minute ...\"\n" +
                 // immer C:Status, sonst nimmt die Shell das Icon "Status" aus derselben Schublade
                 // WaitUntilConnected wartet auf das Anmelden selbst. Steht das WLAN schon, kommt das nie, dann bricht es nach einer Minute ab. Also nur nach einem frischen Start warten.
                 "  C:Status >NIL: COM=C:WirelessManager\n  If WARN\n    Run >NIL: <NIL: C:WirelessManager DEVICE=\"wifipi.device\" UNIT=0 CONFIG=\"ENVARC:Sys/Wireless.prefs\"\n" +
                 "    C:WaitUntilConnected DEVICE=\"DEVS:Networks/wifipi.device\" UNIT=0 DELAY=100\n  Else\n    Wait 5\n  EndIf\nEndIf\n" +
                 Up + "If WARN\n  C:AddNetInterface DEVS:NetInterfaces/wifipi TIMEOUT=50\nEndIf\n" +
-                Up + "If WARN\n  Echo \"Keine Verbindung. Name, Passwort und Router pruefen:\"\n  Echo \"nur WPA2 mit AES, am besten 2,4 GHz.\"\n" +
-                // nur im Fenster von Verbinden, sonst wartet beim Start niemand auf die Taste
-                "  If \"$wlanfenster\" EQ \"1\"\n    Ask \"Weiter mit der Eingabetaste\"\n  EndIf\n  Quit 5\nEndIf\n" +
+                Up + "If WARN\n  Echo \"Keine Verbindung. Name, Passwort und\"\n  Echo \"Router pruefen: nur WPA2 mit AES, 2,4 GHz.\"\n" +
+                // nur im Fenster, beim Start vom Amiga soll nichts warten. Quit beendet auch das Skript, das dieses hier aufruft, deshalb hier warten
+                "  If \"$wlanfenster\" EQ \"1\"\n    Wait 10\n  EndIf\n  Quit 5\nEndIf\n" +
                 "C:ShowNetStatus >T:WLAN.txt\nSYS:Rexxc/RX >T:WLAN-IP.txt S:WLAN-IP.rexx\nIf WARN\n  Echo \"Verbunden.\"\nElse\n  Type T:WLAN-IP.txt\nEndIf\n");
             sys.Find("S").PutText("WLAN-IP.rexx", IpScript.Replace("\r", ""));
-            sys.Find("S").PutText("WLAN-Stop", "; WLAN trennen (EasyAmigaHDF)\nFailAt 30\nC:NetShutdown\nC:Status >NIL: COM=C:WirelessManager\nIf NOT WARN\n  C:Break `C:Status COM=C:WirelessManager` C\nEndIf\nEcho \"Getrennt.\"\n");
+            sys.Find("S").PutText("WLAN-Stop", "; WLAN trennen (EasyAmigaHDF)\nFailAt 30\nC:NetShutdown >NIL:\nC:Status >NIL: COM=C:WirelessManager\nIf NOT WARN\n  C:Break `C:Status COM=C:WirelessManager` C\nEndIf\nEcho \"Getrennt.\"\n");
 
             var p = c.Programs().MakeDir("WLAN"); AddonContext.Icon(sys, c.Programs(), "WLAN");
-            c.Script("WLAN", "Verbinden", "FailAt 30\nSet wlanfenster 1\nExecute S:WLAN-Start\nWait 5", null, false); c.Script("WLAN", "Trennen", "Execute S:WLAN-Stop"); c.Script("WLAN", "Status", "FailAt 30\nC:ShowNetStatus");
+            c.Script("WLAN", "Verbinden", "FailAt 30\nSet wlanfenster 1\nExecute S:WLAN-Start\nWait 5", null, false); c.Script("WLAN", "Trennen", "Execute S:WLAN-Stop\nWait 4", null, false);
+            c.Script("WLAN", "Status", "FailAt 30\n" + Up + "If WARN\n  Echo \"Nicht verbunden.\"\nElse\n  C:ShowNetStatus >T:WLAN.txt\n  SYS:Rexxc/RX >T:WLAN-IP.txt S:WLAN-IP.rexx\n  If WARN\n    Echo \"Verbunden.\"\n  Else\n    Type T:WLAN-IP.txt\n  EndIf\nEndIf\nWait 6", null, false);
             sys.MakeDir("C").Put(c.Open(Sntp).Find("sntp/sntp"), "sntp"); sys.Find("S").PutText("SyncTime.rexx", TimeScript.Replace("\r", ""));
-            c.Script(sys.MakeDir("Utilities"), "SyncTime", "FailAt 30\nSYS:Rexxc/RX S:SyncTime.rexx", "Uhr.info");
-            c.Script("WLAN", "Einstellen", "Ed ENVARC:Sys/Wireless.prefs");
+            c.Script(sys.MakeDir("Utilities"), "SyncTime", "FailAt 30\nSYS:Rexxc/RX S:SyncTime.rexx\nWait 5", "Uhr.info", false);
+            c.Script("WLAN", "Einstellen", "Ed ENVARC:Sys/Wireless.prefs", null, false);
             if (auto) c.Startup("WLAN", "Run >NIL: <NIL: Execute S:WLAN-Start\n");
         }
 

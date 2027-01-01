@@ -157,7 +157,8 @@ namespace EasyAmigaHdf
             var science = z.Find("T/Science"); z.Children.Remove("T");
             foreach (var n in new[] { "Startup-Sequence", "User-Startup" }) { var f = z.Find("S/" + n); if (f != null) { z.Remove("S/" + n); z.Find("S").Put(f, n + ".CWB"); } }
             if (science != null) z.Find("S").Put(science, "Startup-Sequence.CWB");
-            foreach (var n in new[] { "locale.prefs", "input.prefs" }) z.Remove("Prefs/Env-Archive/Sys/" + n); // Sprache und Tastatur bleiben deutsch
+            foreach (var n in new[] { "locale.prefs", "input.prefs" }) { z.Remove("Prefs/Env-Archive/Sys/" + n); z.Remove("S/Env-Archive/Sys/" + n); } // Sprache und Tastatur bleiben deutsch
+            foreach (var n in new[] { "gb", "gb.info" }) z.Remove("Devs/Keymaps/" + n);   // liegt bei AmigaOS 3.2 in Storage
 
             Merge(sys, z, "");
             sys.MakeDir("S").Merge(repo.Find("package/Patches/SystemDir/S"));
@@ -177,6 +178,39 @@ namespace EasyAmigaHdf
             var m = sys.Find("S/ToolsDaemon.menu"); if (m == null) return;
             var t = Latin.GetString(m.Data); if (!t.Contains("TITLE Software\n") || !t.Contains("TITLE Workbench\n")) return;
             sys.Find("S").PutText("ToolsDaemon.menu", t.Replace("TITLE RUN ->\n", "TITLE RUN\n").Replace("TITLE Software\n", "TITLE WB\n").Replace("TITLE Workbench\n", "\tITEMBAR\n"));
+        }
+
+        /// <summary>Namen für Profile.ini: alle Icons wie von ClassicWB oder aufgeräumt.</summary>
+        public static readonly string[] Views = { "classic", "minimal" };
+        static readonly string[] Away = { "MyFiles", "Files", "Temp", "Icons", "CXHdler", "Shell", "Help", "ClearRAM", "Run" };
+
+        /// <summary>
+        /// Was auf dem Bildschirm der Workbench liegt, steht je Laufwerk in .backdrop. Minimal nimmt Zeilen heraus, das ist dasselbe wie "Zurücklegen", die Dateien bleiben.
+        /// Games und Demos von ClassicWB sind leer bis auf die Beispiele. Gibt es eigene auf Work, kommen die an dieselbe Stelle.
+        /// </summary>
+        public static void Desktop(Node sys, Node extra, bool one, bool minimal, bool games, bool demos)
+        {
+            var o = sys.Find(".backdrop"); if (o == null) return;
+            var l = Latin.GetString(o.Data).Replace("\r", "").Split('\n').Where(x => x != "").ToList(); Func<string, string> leaf = x => x.Substring(Math.Max(x.LastIndexOf('/'), x.LastIndexOf(':')) + 1);
+            if (minimal) l.RemoveAll(x => Away.Contains(leaf(x), StringComparer.OrdinalIgnoreCase));
+            var work = new List<string>(); var top = one ? extra == null ? null : extra.Find("FrankyByte") : extra;
+            foreach (var n in new[] { games ? "Games" : null, demos ? "Demos" : null }.Where(x => x != null))
+            {
+                var at = l.FindIndex(x => x.Equals(":" + n, StringComparison.OrdinalIgnoreCase)); var i = sys.Find(n + ".info"); if (at < 0 || i == null || top == null || top.Find(n) == null) continue;
+                top.Put(i, n + ".info"); if (one) l[at] = ":FrankyByte/" + n; else { l.RemoveAt(at); work.Add(":" + n); }   // das Icon samt Platz von ClassicWB
+            }
+            if (minimal)
+            {
+                // Games und Demos untereinander an den rechten Rand, da war vorher Help. Bei 640 Punkten sind im Fenster etwa 610 nutzbar
+                var y = 4; foreach (var n in new[] { "Games", "Demos" }) { if (l.Contains(":" + n, StringComparer.OrdinalIgnoreCase)) Move(sys, n, 552, y); else if (top != null) Move(top, n, 552, y); y += 38; }
+            }
+            if (l.Count > 0) sys.PutText(".backdrop", string.Concat(l.Select(x => x + "\n"))); else sys.Remove(".backdrop"); if (work.Count > 0) extra.PutText(".backdrop", string.Concat(work.Select(x => x + "\n")));
+        }
+
+        static void Move(Node dir, string name, int x, int y)
+        {
+            var i = dir.Find(name + ".info"); if (i == null || i.Bytes().Length < 78 || i.Bytes()[0] != 0xE3) return;
+            var d = (byte[])i.Bytes().Clone(); d[58] = d[59] = d[62] = d[63] = 0; d[60] = (byte)(x >> 8); d[61] = (byte)x; d[64] = (byte)(y >> 8); d[65] = (byte)y; dir.Put(new Node { Name = i.Name, Data = d, Bits = i.Bits, Date = i.Date, Comment = i.Comment });
         }
 
         static string Before(string t, string word, string ins)

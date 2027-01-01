@@ -280,7 +280,7 @@ namespace EasyAmigaHdf
         {
             try
             {
-                using (var p = Process.Start(new ProcessStartInfo(Application.ExecutablePath, args + " --sprache " + L.Code) { UseShellExecute = true, Verb = "runas" }))
+                using (var p = Process.Start(new ProcessStartInfo(Application.ExecutablePath, args + " --sprache " + L.Code + " --aussehen " + Look.Code) { UseShellExecute = true, Verb = "runas" }))
                 { await Task.Run(() => p.WaitForExit()); return p.ExitCode; }
             }
             catch (Win32Exception e) when (e.NativeErrorCode == 1223) { return null; }
@@ -406,7 +406,7 @@ namespace EasyAmigaHdf
     {
         readonly string hdf; readonly long size;
         readonly ListBox list = new ListBox(); readonly Button bGo = new Button(), bScan = new Button(), bClose = new Button(), bEject = new Button();
-        readonly ProgressBar bar = new ProgressBar(); readonly Label state = new Label();
+        readonly ProgressBar bar = new LookBar(); readonly Label state = new Label();
         List<CardInfo> cards = new List<CardInfo>(); CancellationTokenSource running; CardWriter writer;
 
         public CardForm(string hdf, string shown)
@@ -414,14 +414,14 @@ namespace EasyAmigaHdf
             this.hdf = hdf; size = new FileInfo(hdf).Length;
             SuspendLayout();
             AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi; Font = new Font("Segoe UI", 9f);
-            Text = L.T("EasyAmigaHDF: auf Karte schreiben"); BackColor = Color.FromArgb(217, 217, 217); ClientSize = new Size(700, 340);
+            Text = L.T("EasyAmigaHDF: auf Karte schreiben"); BackColor = Look.Grey; ClientSize = new Size(700, 340);
             FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false; StartPosition = FormStartPosition.CenterScreen;
             var icon = new Label { Text = L.T("Für original Amiga"), Font = new Font("Segoe UI", 13f, FontStyle.Bold), AutoSize = true, Location = new Point(12, 10) }; Controls.Add(icon);
             Controls.Add(new Label { Text = "HDF: " + shown + "  (" + (size / 1048576).ToString("N0") + L.T(" MB, vom ") + File.GetLastWriteTime(hdf).ToString("dd.MM.yyyy HH:mm") + ")", AutoEllipsis = true, Bounds = new Rectangle(14, 42, 672, 20) });
             Controls.Add(new Label { Text = L.T("Auf welche Karte? Es stehen nur Wechseldatenträger in der Liste."), AutoSize = true, Location = new Point(14, 70) });
             list.SetBounds(14, 92, 574, 94); list.IntegralHeight = false; list.HorizontalScrollbar = true; Controls.Add(list);
             Add(bScan, L.T("Neu suchen"), 596, 92, 90, 28);
-            Controls.Add(new Label { Text = L.T("Achtung: Auf der gewählten Karte wird alles gelöscht."), ForeColor = Color.FromArgb(163, 32, 26), Font = new Font("Segoe UI", 9.5f, FontStyle.Bold), AutoSize = true, Location = new Point(14, 194) });
+            Controls.Add(new Label { Text = L.T("Achtung: Auf der gewählten Karte wird alles gelöscht."), ForeColor = Look.Red, Font = new Font("Segoe UI", 9.5f, FontStyle.Bold), AutoSize = true, Location = new Point(14, 194) });
             bar.SetBounds(14, 222, 672, 20); Controls.Add(bar);
             state.SetBounds(14, 248, 672, 36); Controls.Add(state);
             Add(bGo, L.T("Karte schreiben"), 14, 292, 180, 36); bGo.Font = new Font("Segoe UI", 10.5f, FontStyle.Bold); Add(bClose, L.T("Schließen"), 596, 292, 90, 36); Add(bEject, L.T("Sicher auswerfen"), 456, 292, 130, 36); bEject.Enabled = false; bEject.Click += async (s, e) => await Eject();
@@ -433,16 +433,16 @@ namespace EasyAmigaHdf
                 e.Cancel = true;
                 if (MessageBox.Show(this, writer != null && writer.Written ? L.T("Die Karte ist fertig geschrieben und wird gerade verglichen. Vergleich abbrechen? Die Karte ist benutzbar, nur eben nicht geprüft.") : L.T("Die Karte wird gerade beschrieben. Abbrechen? Sie ist dann nicht benutzbar, bis du sie neu schreibst."), Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes && running != null) running.Cancel();
             };
-            ResumeLayout(false); PerformLayout();
+            Look.Apply(this); ResumeLayout(false); PerformLayout();
             Shown += async (s, e) => { Activate(); await Scan(); };
         }
 
-        void Add(Button b, string t, int x, int y, int w, int h) { b.Text = t; b.BackColor = Color.FromArgb(240, 240, 240); b.FlatStyle = FlatStyle.Flat; b.FlatAppearance.BorderColor = Color.FromArgb(150, 150, 150); b.SetBounds(x, y, w, h); Controls.Add(b); }
+        void Add(Button b, string t, int x, int y, int w, int h) { b.Text = t; b.BackColor = Look.Button; b.FlatStyle = FlatStyle.Flat; b.FlatAppearance.BorderColor = Color.FromArgb(150, 150, 150); b.SetBounds(x, y, w, h); Controls.Add(b); }
 
         async Task Scan()
         {
             if (!bScan.Enabled) return;
-            bScan.Enabled = bGo.Enabled = bEject.Enabled = list.Enabled = false; state.ForeColor = Color.Black; state.Text = L.T("Suche Karten ...");
+            bScan.Enabled = bGo.Enabled = bEject.Enabled = list.Enabled = false; state.ForeColor = Look.Text; state.Text = L.T("Suche Karten ...");
             var f = await Win.Search(hdf); if (IsDisposed) return;
             bScan.Enabled = list.Enabled = true; cards = f.Cards; var hidden = f.Hidden;
             list.Items.Clear(); foreach (var c in cards) list.Items.Add(c.ToString());
@@ -454,7 +454,7 @@ namespace EasyAmigaHdf
         {
             var c = list.SelectedIndex < 0 ? null : cards[list.SelectedIndex];
             bGo.Enabled = c != null && c.Size >= size; bEject.Enabled = c != null;
-            state.ForeColor = c != null && c.Size < size ? Color.FromArgb(163, 32, 26) : Color.Black;
+            state.ForeColor = c != null && c.Size < size ? Look.Red : Look.Text;
             state.Text = c == null ? L.T("Karte in der Liste anklicken.") : c.Size < size ? L.T("Die HDF passt nicht auf diese Karte. Erstell sie neu mit höchstens ") + c.Size / 1048576 / 10 * 10 + " MB." : L.T("Passt.");
         }
 
@@ -462,12 +462,12 @@ namespace EasyAmigaHdf
         {
             if (running != null || list.SelectedIndex < 0) return;
             var c = cards[list.SelectedIndex]; string text = null, error = null;
-            bGo.Enabled = bScan.Enabled = bEject.Enabled = list.Enabled = false; state.ForeColor = Color.Black; state.Text = L.T("Werfe die Karte aus ...");
+            bGo.Enabled = bScan.Enabled = bEject.Enabled = list.Enabled = false; state.ForeColor = Look.Text; state.Text = L.T("Werfe die Karte aus ...");
             try { text = await Task.Run(() => Win.Eject(c)) ? Win.Out : Win.Flushed; }
             catch (UserException e) { error = e.Message; } catch (UnauthorizedAccessException) { error = L.T("Windows lässt das Auswerfen nicht zu."); }
             if (IsDisposed) return;
             bScan.Enabled = true; await Scan(); if (IsDisposed) return;
-            state.ForeColor = error != null ? Color.FromArgb(163, 32, 26) : Color.FromArgb(24, 130, 60); state.Text = error ?? text;
+            state.ForeColor = error != null ? Look.Red : Look.Green; state.Text = error ?? text;
         }
 
         async Task Go()
@@ -479,7 +479,7 @@ namespace EasyAmigaHdf
             // Zwischendurch könnte jemand die Karte gewechselt haben
             bGo.Enabled = bScan.Enabled = bEject.Enabled = list.Enabled = false; var now = await Win.Search(hdf); if (IsDisposed) return; bGo.Enabled = bScan.Enabled = bEject.Enabled = list.Enabled = true;
             if (!now.Cards.Any(c.SameAs)) { await Scan(); MessageBox.Show(this, L.T("Die Karte hat sich geändert. Bitte noch einmal auswählen."), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
-            running = new CancellationTokenSource(); list.Enabled = bScan.Enabled = bClose.Enabled = bEject.Enabled = false; bGo.Text = L.T("Abbrechen"); state.ForeColor = Color.Black;
+            running = new CancellationTokenSource(); list.Enabled = bScan.Enabled = bClose.Enabled = bEject.Enabled = false; bGo.Text = L.T("Abbrechen"); state.ForeColor = Look.Text;
             string error = null; var stopped = false; var watch = Stopwatch.StartNew(); long last = -1000;
             var w = new CardWriter
             {
@@ -494,12 +494,12 @@ namespace EasyAmigaHdf
             running = null; list.Enabled = bScan.Enabled = bClose.Enabled = bEject.Enabled = true; bGo.Text = L.T("Karte schreiben");
             if (stopped && w.Written)
             {
-                state.ForeColor = Color.FromArgb(150, 100, 0); state.Text = L.T("Fertig geschrieben, aber nicht zu Ende verglichen. Die Karte ist benutzbar. Macht der Amiga damit Fehler, schreib sie noch einmal mit Vergleich.");
+                state.ForeColor = (Look.Wb ? Look.Amber : Color.FromArgb(150, 100, 0)); state.Text = L.T("Fertig geschrieben, aber nicht zu Ende verglichen. Die Karte ist benutzbar. Macht der Amiga damit Fehler, schreib sie noch einmal mit Vergleich.");
                 return;
             }
             if (error != null || stopped)
             {
-                bar.Value = 0; state.ForeColor = Color.FromArgb(163, 32, 26); state.Text = stopped ? L.T("Abgebrochen. Die Karte ist jetzt nicht benutzbar, schreib sie noch einmal.") : L.T("Nicht fertig geworden.");
+                bar.Value = 0; state.ForeColor = Look.Red; state.Text = stopped ? L.T("Abgebrochen. Die Karte ist jetzt nicht benutzbar, schreib sie noch einmal.") : L.T("Nicht fertig geworden.");
                 if (error != null) MessageBox.Show(this, error, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }

@@ -271,7 +271,7 @@ Das lässt sich nicht speichern:\n	This cannot be saved:\n	Dat lett sik nich spi
 Im ersten Tab ist \"Leere Festplatte\" gewählt. Dann kommt hiervon nichts auf die Platte.	\"Empty hard disk\" is selected in the first tab. Nothing from here goes onto the disk then.	In'n eersten Tab is \"Leddige Fastplaat\" utsöcht. Denn kummt hiervun nix op de Plaat.
 Einstellungen für 	Settings for 	Instellungen för 
  mit PiStorm und Emu68	 with PiStorm and Emu68	 mit PiStorm un Emu68
-Geht nur mit einem PiStorm. Stell im ersten Tab dein Modell und bei Prozessor \"PiStorm mit Emu68\" ein.	Only works with a PiStorm. In the first tab set your model, and \"PiStorm with Emu68\" as the processor.	Geiht blots mit en PiStorm. Stell in'n eersten Tab dien Modell in un bi Perzesser \"PiStorm mit Emu68\".
+Bis auf die Ansicht ClassicWB geht das hier nur mit einem PiStorm. Stell im ersten Tab dein Modell und bei Prozessor \"PiStorm mit Emu68\" ein.	Apart from the ClassicWB view, this only works with a PiStorm. In the first tab set your model, and \"PiStorm with Emu68\" as the processor.	Bet op de Ansicht ClassicWB geiht dat blots mit en PiStorm. Stell in'n eersten Tab dien Modell in un bi Perzesser \"PiStorm mit Emu68\".
 WLAN	Wi-Fi	WLAN
 Netzlaufwerk	network drive	Nettloopwark
 SD-Karte	SD card	SD-Kaart
@@ -855,3 +855,23 @@ Sicher\nauswerfen	Eject\nsafely	Seker\nrutsmieten
 B-Wert:	B value:	B-Weert:
 C-Wert:	C value:	C-Weert:
 Sicherung	Backup	Sekern
+Doppelklick: Titel, Genre und Jahr ändern. \"Favorit\" oder Leertaste: als Favorit markieren. \"Gekauft\": mit Datum merken. Alles steht in Spiele.ini.\nOrange heißt nicht erkannt oder kaputt, Blau über einen ähnlichen Namen gefunden. Stimmt ein blaues Spiel, markieren und auf \"Stimmt so\" klicken.	Double-click: change title, genre and year. \"Favourite\" or space bar: mark as favourite. \"Bought\": remember with date. Everything is stored in Spiele.ini.\nOrange means not recognised or broken, blue means found by a similar name. If a blue game is right, select it and click \"Correct\".	Dubbelklick: Titel, Genre un Johr ännern. \"Favorit\" oder Leddigtast: as Favorit marken. \"Köfft\": mit Datum marken. Allens steiht in Spiele.ini.\nOrange heet nich kennt oder twei, Blau över en lieken Naam funnen. Stimmt en blauet Speel, utsöken un op \"Passt so\" klicken.
+Bestätigt die markierten blauen Spiele, sie gelten danach als geprüft.\nMehrere markieren: mit Strg oder Umschalt anklicken, alle mit Strg+A.	Confirms the selected blue games, they then count as checked.\nSelect several: click with Ctrl or Shift, all with Ctrl+A.	Seggt Jo to de utsöchten blauen Spelen, dorna gellt se as naakeken.\nMehrere utsöken: mit Strg oder Ümschalt anklicken, all mit Strg+A.
+Aussehen: normal	Look: normal	Utsehn: normal
+Aussehen vom Fenster: normal oder in den Farben der Workbench 1.3. Das Tool startet dafür kurz neu.	Look of the window: normal or in the colours of Workbench 1.3. The tool restarts briefly for this.	Utsehn vun't Finster: normal oder in de Klören vun de Workbench 1.3. Dat Tool geiht dorför eenmaal ut un wedder an.
+Deutsch	German	Hoochdüütsch
+Sprache	Language	Spraak
+ auf Deutsch	 in German	 op Hoochdüütsch
+Markiert die ausgewählten Spiele als deutsch oder nimmt das wieder weg.\nViele erkennt das Tool selbst, am Namen vom Archiv oder in der Datenbank.	Marks the selected games as German or removes the mark.\nThe tool recognises many by itself, from the archive name or the database.	Maakt de utsöchten Spelen as hoochdüütsch oder nimmt dat wedder weg.\nVeel kennt dat Tool sülvst, an'n Naam vun't Archiv oder ut de Datenbank.
+Spiele mit deutscher Fassung, in der Liste mit Flagge.	Games with a German version, shown with a flag in the list.	Spelen op Hoochdüütsch, in de List mit Flagg.
+Ansicht ClassicWB	ClassicWB view	Ansicht ClassicWB
+Classic, alle Icons	Classic, all icons	Classic, all Icons
+Minimal, aufgeräumt	Minimal, tidy	Minimal, opklaart
+Im Tab Config wählst du die Ansicht, Classic oder Minimal.	In the tab Config you choose the view, Classic or Minimal.	In'n Tab Config söchst du de Ansicht ut, Classic oder Minimal.
+Nur mit ClassicWB. Die wählst du im ersten Tab bei Workbench.	Only with ClassicWB. You choose it in the first tab under Workbench.	Blots mit ClassicWB. De söchst du in'n eersten Tab bi Workbench ut.
+Alle Icons liegen auf dem Bildschirm, so wie ClassicWB sie mitbringt.	All icons are on the screen, the way ClassicWB comes.	All Icons liggt op'n Schirm, so as ClassicWB se mitbringt.
+ ohne eigenes Icon, die fehlen im Menü RUN. In AGLaunch stehen sie.	 without an icon of their own, they are missing in the RUN menu. They are in AGLaunch.	 ahn egen Icon, de fehlt in't Menü RUN. In AGLaunch staht se.
+Nur die Laufwerke und rechts Games und Demos. Der Rest liegt in den Schubladen.	Only the drives, and Games and Demos on the right. The rest is in the drawers.	Blots de Loopwarken un rechts Games un Demos. De Rest liggt in de Schuuvladen.
+Minimal legt MyFiles, Files, Temp, Icons, CXHdler, Shell, Help, ClearRAM und Run zurück in ihre Schubladen.\nGames und Demos bleiben, sie stehen dann rechts.	Minimal puts MyFiles, Files, Temp, Icons, CXHdler, Shell, Help, ClearRAM and Run back into their drawers.\nGames and Demos stay, they are then on the right.	Minimal leggt MyFiles, Files, Temp, Icons, CXHdler, Shell, Help, ClearRAM un Run trüch in ehr Schuuvladen.\nGames un Demos blievt, de staht denn rechts.
+Schubladen 0-9 und A bis Z	Drawers 0-9 and A to Z	Schuuvladen 0-9 un A bet Z
+Sortiert Spiele und Demos am Amiga in Schubladen nach dem Alphabet, so wie bei ClassicWB.\nOrdner, die mit _ anfangen, und Ordner mit mehreren Spielen bleiben, wie sie sind. Am PC ändert sich nichts.	Sorts games and demos on the Amiga into drawers by letter, the way ClassicWB does.\nFolders starting with _ and folders with several games stay as they are. Nothing changes on the PC.	Sorteert Spelen un Demos op'n Amiga in Schuuvladen na't Alphabet, so as bi ClassicWB.\nOrners, de mit _ anfangt, un Orners mit mehrere Spelen blievt, as se sünd. An'n PC ännert sik nix.

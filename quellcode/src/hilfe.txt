@@ -110,7 +110,7 @@ Roadshow Demo: Das Tool lädt sie. Sie läuft 15 Minuten, danach musst du den Am
 
 Roadshow (gekauft): Wähle den Ordner, in dem deine Roadshow-Datei (.lha) liegt. Sie bleibt gepackt. Diese Fassung verbindet sich beim Start von selbst.
 
-In Programs/WLAN liegen vier Icons: Verbinden, Trennen, Status und Einstellen. Nach dem Verbinden zeigt Status die Adresse vom Amiga.
+In Programs/WLAN liegen vier Icons: Verbinden, Trennen, Status und Einstellen. Nach dem Verbinden zeigt Status die Adresse vom Amiga. Die Fenster sind klein und gehen nach ein paar Sekunden von selbst zu.
 
 Auf der Amiga-Platte steht nicht dein Passwort, nur der daraus berechnete Schlüssel (Prefs/Env-Archive/Sys/Wireless.prefs). Auch damit kommt man in dein WLAN, gib die Karte oder die HDF also nicht einfach weiter. Am PC speichert das Tool das Passwort verschlüsselt mit deinem Windows-Konto. Auf einem anderen PC ist das Feld leer.
 
@@ -183,7 +183,7 @@ Am besten läuft die Installation mit Kickstart 3.2.3. Mit 3.1 und 3.2 braucht d
 
 Was installiert wird
 
-AmigaOS 3.2 und das Update 3.2.3, so wie es die Original-Installer machen. Sprache, Land und Tastatur stehen auf Deutsch, der PAL-Monitor ist aktiv. Drucker und weitere Tastaturen liegen in Storage.
+AmigaOS 3.2 und das Update 3.2.3, so wie es die Original-Installer machen. Sprache, Land und Tastatur stehen auf Deutsch, der PAL-Monitor ist aktiv. Drucker und weitere Tastaturen liegen in Storage. Die Tastatur stellst du mit Prefs/Input um. Ist sie am Amiga trotzdem falsch, tippe in der Shell EasyKeymap ein, dann steht da, welche Belegung gilt.
 
 Neu laden
 
@@ -214,7 +214,7 @@ ClassicWB
 
 Unter "Was soll auf die Festplatte?" kannst du bei "Workbench" auch ClassicWB wählen. Das ist eine fertig eingerichtete Workbench von Bloodwych mit Startleiste, eigenen Icons und vielen Programmen. Darunter liegt weiter dein AmigaOS 3.2.3.
 
-LITE braucht einen 68020 und zeigt 16 Farben. 68K läuft auch mit dem 68000 und zeigt 8 Farben. Die Menüs von AmigaOS und die Tastatur bleiben deutsch, die Programme und Menüs von ClassicWB sind englisch. DH0 muss mindestens 150 MB haben. LITE läuft auch auf einem Amiga 1200 ohne Speichererweiterung. 68K braucht auf einem Amiga 600 mit Kickstart 3.1 mindestens 1 MB mehr als die 2 MB Chip-RAM, sonst ist die RAM Disk gleich voll. Beim ersten Mal lädt das Tool etwa 20 MB.
+LITE braucht einen 68020 und zeigt 16 Farben. 68K läuft auch mit dem 68000 und zeigt 8 Farben. Die Menüs von AmigaOS und die Tastatur bleiben deutsch, die Programme und Menüs von ClassicWB sind englisch. DH0 muss mindestens 150 MB haben. LITE läuft auch auf einem Amiga 1200 ohne Speichererweiterung. 68K braucht auf einem Amiga 600 mit Kickstart 3.1 mindestens 1 MB mehr als die 2 MB Chip-RAM, sonst ist die RAM Disk gleich voll. Beim ersten Mal lädt das Tool etwa 20 MB. Directory Opus hat die Laufwerke DF0, DH0, DH1, SMB0 (mit Netzlaufwerk) und EMU68 (mit SD-Karte) oben in der Liste.
 
 Manche Programme sind dann grau und lassen sich nicht anhaken. "dabei" heißt, ClassicWB bringt sie schon mit: Directory Opus, LhA, SysInfo, ToolsDaemon und bei LITE auch MUI. "geht nicht" heißt, sie passen nicht dazu: GoVD verträgt sich nicht mit der Startleiste, iGame braucht einen 68020 und fehlt deshalb bei 68K. Schaltest du zurück auf die normale Workbench, sind deine Haken wieder da.
 
@@ -227,6 +227,16 @@ AGLaunch ist bei ClassicWB dabei und startet Spiele aus einer Textseite mit Knö
 Demos: Der zweite Ordner im Tab GAMES kommt nach Work:Demos (bei nur einer Partition nach FrankyByte/Demos), A-Demos: zeigt dorthin. In AGLaunch haben Demos eine eigene Seite, in iGame stehen sie unter dem Genre Demo. Demos ohne WHDLoad gehen auch, wenn sie einfach als Programm starten. Liegen in einer Schublade mehrere Programme, nimmt das Tool die mit Icon oder das, das wie die Schublade heißt. Disketten-Images (ADF, DMS) kopiert es nur mit.
 
 Favoriten: Im Tab GAMES ein Spiel oder eine Demo markieren und auf "Favorit" klicken oder die Leertaste drücken. Am Amiga stehen sie in AGLaunch auf der ersten Seite. In iGame klickst du links oben auf den Knopf vor "zeige alles", dann kommen die Favoriten. Gespeichert sind sie in Spiele.ini neben dem Programm.
+
+Menü RUN: Bei ClassicWB stehen deine Favoriten auch unter RUN, "FrankyGames" (dort stand vorher "Other"). "Games" und "Demos" im selben Menü zeigen alle deine Spiele und Demos. Angezeigt wird der Name vom Icon. Spiele ohne Icon fehlen dort, in AGLaunch stehen sie trotzdem. Mit EasyAddGames (ab 1.3) später geholte Spiele kommen auch in diese Listen. Unter FrankyGames nur, wenn beim Erstellen der Platte schon ein Favorit dabei war.
+
+Die Schubladen Games und Demos auf dem Bildschirm von ClassicWB öffnen deine Spiele und Demos, wenn du im Tab GAMES Ordner gewählt hast.
+
+Alphabet: Mit dem Haken "Schubladen 0-9 und A bis Z" im Tab GAMES liegt jedes Spiel und jede Demo am Amiga in der Schublade mit seinem Anfangsbuchstaben, zum Beispiel Work:Games/D/Dune. Ziffern liegen in 0_9. Angelegt werden nur Buchstaben, zu denen es etwas gibt. Ordner, die mit _ anfangen (wie _Deutsch), und Ordner mit mehreren Spielen bleiben daneben stehen, wie sie sind. Einzelne Programmdateien direkt im Demo-Ordner auch. EasyAddGames legt neue Spiele in dieselben Schubladen. Am PC ändert sich nichts. Ein Ordner mit mehreren Fassungen vom selben Spiel, zum Beispiel Xenon2 mit Xenon21Disk und Xenon22Disk, kommt als Ganzes zu seinem Buchstaben. Icons ohne Spiel kommen nicht mit. Das macht EasyAddGames ab 1.3 auch so und trägt neue Spiele bei ClassicWB gleich ins Menü RUN ein (Games, Favoriten auch unter FrankyGames).
+
+Ansicht: Im Tab Config kannst du den Bildschirm von ClassicWB aufräumen. "Minimal" legt MyFiles, Files, Temp, Icons, CXHdler, Shell, Help, ClearRAM und Run zurück in ihre Schubladen. Games und Demos stehen dann rechts untereinander. Gelöscht wird nichts, am Amiga holst du ein Icon mit "Auslagern" wieder auf den Bildschirm. "Classic" lässt alles so, wie ClassicWB es mitbringt.
+
+Deutsche Spiele: Im Tab GAMES haben Spiele auf Deutsch eine Flagge und stehen in der Spalte Sprache. Das Tool erkennt sie am Namen vom Archiv (_De), in der Datenbank oder daran, dass sie in einem Ordner _Deutsch liegen. Fehlt eins, markieren und auf "Deutsch" klicken. Der Filter "Deutsch" zeigt nur diese Spiele.
 
 Neue Spiele am PC: ADD NEW Games
 
@@ -294,3 +304,7 @@ Die Lizenztexte liegen in der Datei LIZENZEN.txt.
 Sprache
 
 Oben rechts stellst du die Sprache vom Tool ein: Deutsch, English oder Plattdüütsch. Das Tool startet dafür einmal neu, deine Einstellungen bleiben. Das AmigaOS auf der Festplatte bleibt deutsch.
+
+Aussehen
+
+Links neben der Sprache kannst du das Fenster auf die Farben der Workbench 1.3 umstellen: Blau, Weiß, Schwarz und Orange. Das Tool startet dafür einmal neu, an der HDF ändert sich nichts. Fehler stehen dann schwarz auf Orange, ein Haken vor dem Text heißt, es passt. In der Liste im Tab GAMES ist Orange nicht erkannt oder kaputt und Blau über einen ähnlichen Namen gefunden.

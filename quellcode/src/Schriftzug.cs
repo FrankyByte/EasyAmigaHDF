@@ -18,7 +18,7 @@ namespace EasyAmigaHdf
         {
             // Jeder Punkt ist doppelt so hoch wie breit, so wie auf der Workbench
             float w = Width / (float)W, h = Height / 8f;
-            using (var b = new SolidBrush(Blue))
+            using (var b = new SolidBrush(Look.Logo))
                 for (var y = 0; y < 8; y++)
                     for (var x = 0; x < W; x++)
                         if ((Convert.ToInt32(Rows[y].Substring(x / 4, 1), 16) >> 3 - x % 4 & 1) != 0)

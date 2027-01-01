@@ -62,6 +62,38 @@ namespace EasyAmigaHdf
             sys.Find("S").PutText("ToolsDaemon.menu", u.Insert(p, own));
         }
 
+        // ---------- Menü RUN von ClassicWB ----------
+
+        const string Files = "System/BMenu/Files", Bench = "System/BMenu/LBench", Env = "Prefs/Env-Archive";
+        public const string FavItem = "FrankyGames", FavName = "FrankyFav";   // Menüpunkt und Programm. Der Name steckt im Programm und muss 9 Zeichen haben
+
+        /// <summary>
+        /// Games, Demos und Other im Menü RUN öffnen GamesMenu, DemosMenu und OtherMenu. Das ist dreimal dasselbe Programm (OtherMenu 1.20 von W. Pirani), ClassicWB hat nur den Namen darin getauscht.
+        /// Die Listen sind Textdateien, je Zeile ein Icon ohne .info. Aus Other wird FrankyGames mit den Favoriten. Rückgabe: wie viele kein Icon haben und deshalb fehlen.
+        /// </summary>
+        public static int RunMenu(Node sys, List<Item> items)
+        {
+            var files = sys.Find(Files); if (files == null) return 0; var miss = 0;
+            var all = items.OrderBy(g => g.Title, StringComparer.OrdinalIgnoreCase).Select(g => { var i = Icon(g.Node, g.File); if (i == null) miss++; return new { g, path = i == null ? null : (g.Demo ? "A-Demos:" : "A-Games:") + g.Dir + (g.Dir == "" ? "" : "/") + i }; }).Where(q => q.path != null).ToList();
+            Action<string, IEnumerable<string>> list = (name, l) => { var t = string.Concat(l.Distinct(StringComparer.OrdinalIgnoreCase).Select(p => p + "\n")); var d = files.Find(name); if (t != "" && d != null) d.PutText(name + ".menu", t); };
+            list("GamesMenu", all.Where(q => !q.g.Demo).Select(q => q.path)); list("DemosMenu", all.Where(q => q.g.Demo).Select(q => q.path));
+            var fav = all.Where(q => q.g.Fav).Select(q => q.path).ToList(); if (fav.Count == 0) return miss;
+            list("OtherMenu", fav);   // die Knopfleiste (Pfeil) öffnet weiter OtherMenu, dort stehen dann auch die Favoriten
+
+            // FrankyFav ist eine Kopie von OtherMenu, das Original bleibt
+            var prog = sys.Find(Bench + "/OtherMenu"); var m = sys.Find("S/ToolsDaemon.menu"); const string item = " Other\n\t(WB) SYS:" + Bench + "/OtherMenu\n"; if (prog == null || m == null) return miss;
+            var u = Latin.GetString(m.Data).Replace("\r", ""); if (u.IndexOf(item, StringComparison.Ordinal) < 0) return miss;
+            var b = Latin.GetString(prog.Data).Replace("OtherMenu", FavName); var ok = b.Length == prog.Data.Length && b.Contains("LAUNCH:" + FavName + "/" + FavName + ".menu");
+            if (ok)
+            {
+                var bench = sys.Find(Bench); bench.Put(new Node { Name = FavName, Data = Latin.GetBytes(b), Bits = prog.Bits, Date = prog.Date }); if (bench.Find("OtherMenu.info") != null) bench.Put(bench.Find("OtherMenu.info"), FavName + ".info");
+                var own = files.MakeDir(FavName); foreach (var x in new[] { ".menu", ".menu.info" }) { var o = files.Find("OtherMenu/OtherMenu" + x); if (o != null) own.Put(o, FavName + x); }
+                var i = files.Find("OtherMenu.info"); if (i != null) { files.Put(i, FavName + ".info"); AddonContext.FreePosition(files.Find(FavName + ".info")); }
+                var p = sys.Find(Env + "/OtherMenu/OtherMenu.prefs"); if (p != null) sys.MakeDir(Env + "/" + FavName).Put(p, FavName + ".prefs");
+            }
+            sys.Find("S").PutText("ToolsDaemon.menu", u.Replace(item, " " + FavItem + "\n\t(WB) SYS:" + Bench + "/" + (ok ? FavName : "OtherMenu") + "\n")); return miss;
+        }
+
         /// <summary>Am liebsten über das Icon, darin stehen die Einstellungen vom Spiel. Leerzeichen und fehlende Icons gehen nur über ein kleines Skript.</summary>
         static string Command(Node home, Item g, ref int n)
         {
@@ -99,7 +131,7 @@ namespace EasyAmigaHdf
             return null;
         }
 
-        static string Letter(string t)
+        internal static string Letter(string t)
         {
             foreach (var c in t.Normalize(NormalizationForm.FormD)) { var u = char.ToUpperInvariant(c); if (u >= 'A' && u <= 'Z') return u.ToString(); if (u >= '0' && u <= '9') return "0_9"; }
             return "0_9";

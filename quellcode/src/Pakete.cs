@@ -248,7 +248,7 @@ exit 0
         {
             p.PutText(name, lines + "\n");
             var i = image != null ? new Node { Data = HdfBuilder.Resource(image) } : Sys.Find("Prefs/Env-Archive/Sys/def_project.info") ?? Sys.Find("Utilities/Clock.info"); if (i == null) return;
-            try { p.Put(new Node { Name = name + ".info", Data = Picasso.ToolTypes(i.Data, new List<string> { "WINDOW=CON:20/40/600/140/" + name + "/AUTO/CLOSE" + (wait ? "/WAIT" : ""), wait ? "DELAY=0" : "DELAY=1" /* bei 0 wartet IconX auf Strg-C */ }, "C:IconX") }); FreePosition(p.Find(name + ".info")); }
+            try { p.Put(new Node { Name = name + ".info", Data = Picasso.ToolTypes(i.Data, new List<string> { "WINDOW=CON:" + (wait ? "20/40/600/140/" : "120/60/380/62/" /* schließt von selbst, 5 Zeilen mit 44 Zeichen */) + name + "/AUTO/CLOSE" + (wait ? "/WAIT" : ""), wait ? "DELAY=0" : "DELAY=1" /* bei 0 wartet IconX auf Strg-C */ }, "C:IconX") }); FreePosition(p.Find(name + ".info")); }
             catch (UserException) { }   // dann eben nur über die Shell
         }
 

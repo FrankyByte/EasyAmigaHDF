@@ -335,6 +335,15 @@ namespace EasyAmigaHdf
             if (save != "") { Option(sys, "SavePath", save); log(L.T("  WHDLoad: Spielstände nach ") + save); }
         }
 
+        /// <summary>
+        /// Bei Franky war die Tastatur mit ClassicWB trotz input.prefs amerikanisch. EasyKeymap stellt am Ende der User-Startup ein, was in den Voreinstellungen steht, und sieht nach 10 Sekunden noch einmal nach, falls IPrefs später kommt.
+        /// </summary>
+        public static void Keymap(Node sys)
+        {
+            sys.MakeDir("C").Put(new Node { Name = "EasyKeymap", Data = HdfBuilder.Resource("EasyKeymap") });
+            AddonContext.Startup(sys, "Tastatur", "C:EasyKeymap >NIL:\nRun >NIL: <NIL: C:EasyKeymap 10\n");
+        }
+
         /// <summary>EasyAddGames kopiert am Amiga neue Spiele auf die Platte und trägt sie in iGame und AGLaunch ein.</summary>
         public static bool AddGames(Node sys) { return sys != null && sys.Find("C/WHDLoad") != null && (sys.Find("Programs/iGame/iGame") != null || AgLaunch.In(sys)); }
         public static void InstallAddGames(Node sys, SpieleDb db, Action<string> log)

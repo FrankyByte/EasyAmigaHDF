@@ -13,8 +13,9 @@ namespace EasyAmigaHdf
         readonly Dictionary<string, SpieleDb.Game> all = new Dictionary<string, SpieleDb.Game>(StringComparer.OrdinalIgnoreCase);
         readonly HashSet<string> favs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         readonly Dictionary<string, string> bought = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);   // gekauft, mit Datum
+        readonly Dictionary<string, bool> german = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);   // vom Nutzer als deutsch markiert, false: doch nicht deutsch
         public static string FilePath { get { return Ini.Locate("Spiele.ini"); } }
-        public const string Head = "EasyAmigaHDF by FrankyByte: Spiele, die du im Tab GAMES selbst zugeordnet oder als Favorit oder gekauft markiert hast.\nIn eckigen Klammern steht der Name vom Archiv oder vom Spieleordner.";
+        public const string Head = "EasyAmigaHDF by FrankyByte: Spiele, die du im Tab GAMES selbst zugeordnet oder als Favorit, gekauft oder deutsch markiert hast.\nIn eckigen Klammern steht der Name vom Archiv oder vom Spieleordner.";
 
         public static SpieleEigene Load()
         {
@@ -22,8 +23,8 @@ namespace EasyAmigaHdf
             foreach (var s in Ini.Read(FilePath).Sections)
             {
                 Func<string, string> v = k => s.Value.Where(q => q.Key.Equals(k, StringComparison.OrdinalIgnoreCase)).Select(q => q.Value).LastOrDefault() ?? ""; int y, p;
-                int.TryParse(v("jahr"), out y); int.TryParse(v("spieler"), out p); if (v("favorit") == "ja") r.favs.Add(s.Key); if (v("gekauft") != "") r.bought[s.Key] = v("gekauft"); if (v("titel") == "") continue;
-                r.all[s.Key] = new SpieleDb.Game { Title = v("titel"), Genre = v("genre"), Chipset = v("chipsatz"), Year = y, Players = p, By = v("von"), Lemon = v("lemon"), Hol = v("hol"), Pouet = v("pouet") };
+                int.TryParse(v("jahr"), out y); int.TryParse(v("spieler"), out p); if (v("favorit") == "ja") r.favs.Add(s.Key); if (v("gekauft") != "") r.bought[s.Key] = v("gekauft"); if (v("deutsch") != "") r.german[s.Key] = v("deutsch") == "ja"; if (v("titel") == "") continue;
+                r.all[s.Key] = new SpieleDb.Game { Title = v("titel"), Genre = v("genre"), Chipset = v("chipsatz"), Year = y, Players = p, By = v("von"), Lemon = v("lemon"), Hol = v("hol"), Pouet = v("pouet"), Lang = v("sprache") };
             }
             return r;
         }
@@ -37,10 +38,14 @@ namespace EasyAmigaHdf
         public string Bought(string key) { string d; return key != null && bought.TryGetValue(key, out d) ? d : ""; }
         public void Bought(IEnumerable<string> keys, bool on) { foreach (var k in keys) if (!on) bought.Remove(k); else if (!bought.ContainsKey(k)) bought[k] = DateTime.Now.ToString("yyyy-MM-dd"); Save(); }
 
+        /// <summary>Selbst als deutsch markiert? null: nicht angefasst, dann zählt die Datenbank.</summary>
+        public bool? German(string key) { bool b; return key != null && german.TryGetValue(key, out b) ? b : (bool?)null; }
+        public void German(IEnumerable<string> keys, bool on) { foreach (var k in keys) german[k] = on; Save(); }
+
         /// <summary>Alles, was zu einem Archiv gemerkt ist, auch für den entpackten Ordner merken.</summary>
         public void Copy(string from, string to)
         {
-            if (from.Equals(to, StringComparison.OrdinalIgnoreCase)) return; SpieleDb.Game g; string d;
+            if (from.Equals(to, StringComparison.OrdinalIgnoreCase)) return; SpieleDb.Game g; string d; bool b; if (german.TryGetValue(from, out b)) german[to] = b;
             if (all.TryGetValue(from, out g)) all[to] = g; if (favs.Contains(from)) favs.Add(to); if (bought.TryGetValue(from, out d)) bought[to] = d; Save();
         }
 
@@ -54,10 +59,10 @@ namespace EasyAmigaHdf
         void Save()
         {
             var i = new Ini(); Action<List<KeyValuePair<string, string>>, string, string> add = (l, k, v) => { if (!string.IsNullOrEmpty(v) && v != "0") l.Add(new KeyValuePair<string, string>(k, v)); };
-            foreach (var key in all.Keys.Union(favs, StringComparer.OrdinalIgnoreCase).Union(bought.Keys, StringComparer.OrdinalIgnoreCase).OrderBy(q => q, StringComparer.OrdinalIgnoreCase))
+            foreach (var key in all.Keys.Union(favs, StringComparer.OrdinalIgnoreCase).Union(bought.Keys, StringComparer.OrdinalIgnoreCase).Union(german.Keys, StringComparer.OrdinalIgnoreCase).OrderBy(q => q, StringComparer.OrdinalIgnoreCase))
             {
-                var l = new List<KeyValuePair<string, string>>(); SpieleDb.Game x; if (favs.Contains(key)) add(l, "favorit", "ja"); add(l, "gekauft", Bought(key));
-                if (all.TryGetValue(key, out x)) { add(l, "titel", x.Title); add(l, "genre", x.Genre); add(l, "jahr", x.Year.ToString()); add(l, "spieler", x.Players.ToString()); add(l, "chipsatz", x.Chipset); add(l, "von", x.By); add(l, "lemon", x.Lemon); add(l, "hol", x.Hol); add(l, "pouet", x.Pouet); }
+                var l = new List<KeyValuePair<string, string>>(); SpieleDb.Game x; if (favs.Contains(key)) add(l, "favorit", "ja"); add(l, "gekauft", Bought(key)); if (german.ContainsKey(key)) add(l, "deutsch", german[key] ? "ja" : "nein");
+                if (all.TryGetValue(key, out x)) { add(l, "titel", x.Title); add(l, "genre", x.Genre); add(l, "jahr", x.Year.ToString()); add(l, "spieler", x.Players.ToString()); add(l, "chipsatz", x.Chipset); add(l, "von", x.By); add(l, "lemon", x.Lemon); add(l, "hol", x.Hol); add(l, "pouet", x.Pouet); add(l, "sprache", x.Lang); }
                 i.Set(key, l);
             }
             i.Write(FilePath, Head);
@@ -86,12 +91,12 @@ namespace EasyAmigaHdf
             genre.Items.AddRange(SpieleDb.Genres); chip.Items.AddRange(new[] { "", "OCS", "ECS", "AGA" });
             var ok = new Button { Text = L.T("Übernehmen"), UseVisualStyleBackColor = true }; var no = new Button { Text = L.T("Abbrechen"), DialogResult = DialogResult.Cancel, UseVisualStyleBackColor = true }; at(ok, 590, 450, 110, 34); at(no, 706, 450, 100, 34);
             if (own) { var del = new Button { Text = L.T("Meine Zuordnung löschen"), UseVisualStyleBackColor = true }; at(del, 14, 450, 180, 34); del.Click += (s, e) => { Forget = true; DialogResult = DialogResult.OK; }; }
-            CancelButton = no; AcceptButton = ok;
+            CancelButton = no; AcceptButton = ok; Look.Apply(this);
             Fill(new SpieleDb.Game { Title = r.Title, Genre = r.Genre, Year = r.Year, Players = r.Players, Chipset = r.Chipset }); from = null;
             ok.Click += (s, e) =>
             {
                 var t = title.Text.Trim(); if (t == "") { MessageBox.Show(this, L.T("Der Titel fehlt noch."), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
-                Result = new SpieleDb.Game { Title = t, Genre = genre.Text.Trim(), Year = (int)year.Value, Players = (int)players.Value, Chipset = chip.Text.Trim(), By = from == null ? "" : from.By, Lemon = from == null ? "" : from.Lemon, Hol = from == null ? "" : from.Hol, Pouet = from == null ? "" : from.Pouet }; DialogResult = DialogResult.OK;
+                Result = new SpieleDb.Game { Title = t, Genre = genre.Text.Trim(), Year = (int)year.Value, Players = (int)players.Value, Chipset = chip.Text.Trim(), By = from == null ? "" : from.By, Lemon = from == null ? "" : from.Lemon, Hol = from == null ? "" : from.Hol, Pouet = from == null ? "" : from.Pouet, Lang = from == null ? "" : from.Lang }; DialogResult = DialogResult.OK;
             };
             lv.SelectedIndexChanged += (s, e) => { if (lv.SelectedItems.Count > 0) Fill((SpieleDb.Game)lv.SelectedItems[0].Tag); };
             lv.DoubleClick += (s, e) => { if (lv.SelectedItems.Count > 0) ok.PerformClick(); };

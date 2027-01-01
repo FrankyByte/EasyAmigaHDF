@@ -25,9 +25,9 @@ namespace EasyAmigaHdf
     /// <summary>Tab ADD NEW Games: neue Spiele ansehen und bearbeiten, dann in den Spiele-Ordner kopieren oder als Paket für EasyAddGames speichern.</summary>
     public class NewPage : TabPage
     {
-        static readonly Color Dim = Color.FromArgb(105, 105, 105), Red = Color.FromArgb(163, 32, 26), Green = Color.FromArgb(24, 130, 60), Amber = Color.FromArgb(170, 100, 0), Grey = Color.FromArgb(217, 217, 217);
+        static readonly Color Dim = Look.Dim, Red = Look.Red, Green = Look.Green, Amber = Look.Amber, Grey = Look.Grey;
         public const string BoughtDir = "_Gekaufte Games", OldDir = "Gekaufte Games";   // der Unterstrich bringt ihn im Explorer nach oben
-        readonly CheckList lv = new CheckList(); readonly Label lState = new Label(), lDest = new Label(); readonly ComboBox cSub = new ComboBox(); readonly ProgressBar bar = new ProgressBar();
+        readonly CheckList lv = new CheckList(); readonly Label lState = new Label(), lDest = new Label(); readonly ComboBox cSub = new ComboBox(); readonly ProgressBar bar = new LookBar();
         readonly Button bDir = new Button(), bFile = new Button(), bClear = new Button(), bEdit = new Button(), bFav = new Button(), bBought = new Button(), bAll = new Button(), bNone = new Button(), bCopy = new Button(), bLha = new Button(), bBack = new Button();
         readonly List<string> sources = new List<string>(); List<Spiele.Row> rows = new List<Spiele.Row>(); readonly HashSet<string> off = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         CancellationTokenSource running; int readNo, sort; bool filling, down; SpieleDb db; string lastDir = "", lastLha = "";
@@ -104,7 +104,7 @@ namespace EasyAmigaHdf
             var i = sort; Func<Spiele.Row, string[]> cells = r => new[] { r.Title, r.Genre, r.Year > 0 ? r.Year.ToString() : "", r.Players > 0 ? r.Players.ToString() : "", r.Chipset, Day(r.Bought), r.State, r.File };
             var l = rows.Select(r => new { r, c = cells(r) }).OrderBy(q => i == 5 ? q.r.Bought ?? "" : q.c[i] ?? "", StringComparer.CurrentCultureIgnoreCase).ToList(); if (down) l.Reverse();
             filling = true; lv.BeginUpdate(); lv.Items.Clear();
-            lv.Items.AddRange(l.Select(q => new ListViewItem(q.c.Select(z => z ?? "").ToArray()) { Tag = q.r, ImageIndex = q.r.Fav ? 0 : -1, Checked = !q.r.Broken && !off.Contains(q.r.Path), ForeColor = q.r.Broken ? Red : q.r.Like || q.r.Bad ? Amber : lv.ForeColor }).ToArray());
+            lv.Items.AddRange(l.Select(q => new ListViewItem(q.c.Select(z => z ?? "").ToArray()) { Tag = q.r, ImageIndex = q.r.Fav ? 0 : -1, Checked = !q.r.Broken && !off.Contains(q.r.Path), ForeColor = q.r.Broken ? Red : q.r.Like || q.r.Bad ? Amber : lv.ForeColor, BackColor = Look.RowBack(q.r.Broken, lv.BackColor) }).ToArray());
             lv.EndUpdate(); filling = false; State_();
         }
 
@@ -266,7 +266,7 @@ namespace EasyAmigaHdf
 
         GroupBox Box(string t, int x, int y, int w, int h) { var g = new GroupBox { Text = t, Font = new Font("Segoe UI", 9.5f, FontStyle.Bold) }; g.SetBounds(x, y, w, h); Controls.Add(g); return g; }
         void Place(Control p, Control c, int x, int y, int w, int h) { c.Font = Font; c.SetBounds(x, y, w, h); p.Controls.Add(c); }
-        void Btn(Control p, Button b, string t, int x, int y, int w, int h) { b.Text = t; b.BackColor = Color.FromArgb(240, 240, 240); b.FlatStyle = FlatStyle.Flat; b.FlatAppearance.BorderColor = Color.FromArgb(150, 150, 150); Place(p, b, x, y, w, h); }
+        void Btn(Control p, Button b, string t, int x, int y, int w, int h) { b.Text = t; b.BackColor = Look.Button; b.FlatStyle = FlatStyle.Flat; b.FlatAppearance.BorderColor = Color.FromArgb(150, 150, 150); Place(p, b, x, y, w, h); }
         void Lab(Control p, string t, int x, int y) { p.Controls.Add(new Label { Text = t, Font = Font, AutoSize = true, Location = new Point(x, y) }); }
         void Note(Control p, string t, int x, int y, int w, int h) { var l = new Label { Text = t, ForeColor = Dim }; Place(p, l, x, y, w, h); }
         void Say(string t, Color c) { lState.Text = t; lState.ForeColor = c; }

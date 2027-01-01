@@ -93,21 +93,21 @@ namespace EasyAmigaHdf
 
         public SicherungForm(Font font)
         {
-            Text = L.T("Sicherung"); Font = font; AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi; ClientSize = new Size(600, 400); BackColor = Color.FromArgb(217, 217, 217);
+            Text = L.T("Sicherung"); Font = font; AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi; ClientSize = new Size(600, 400); BackColor = Look.Grey;
             FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = ShowInTaskbar = false; StartPosition = FormStartPosition.CenterParent;
             Controls.Add(new Label { Text = L.T("Beim Beenden sichert das Tool deine Spiele-Zuordnungen und Profile, wenn sich etwas geändert hat. Eine Kopie liegt im Benutzerordner, eine im Ordner Sicherung neben der EXE. Importiert wird aus dem Benutzerordner."), Bounds = new Rectangle(14, 12, 572, 50) });
             lv.View = View.Details; lv.FullRowSelect = true; lv.HideSelection = false; lv.MultiSelect = false; lv.SetBounds(14, 66, 572, 210); Controls.Add(lv);
             lv.Columns.Add(L.T("Gesichert am"), 220); lv.Columns.Add(L.T("Bearbeitete Spiele"), 160); lv.Columns.Add(L.T("Profile"), 160);
-            Controls.Add(new Label { Text = L.T("Importieren holt die Einträge aus der Sicherung zurück. Was du seitdem neu angelegt hast, bleibt. Vorher sichert das Tool den jetzigen Stand."), ForeColor = Color.FromArgb(90, 90, 90), Bounds = new Rectangle(14, 284, 572, 36) });
+            Controls.Add(new Label { Text = L.T("Importieren holt die Einträge aus der Sicherung zurück. Was du seitdem neu angelegt hast, bleibt. Vorher sichert das Tool den jetzigen Stand."), ForeColor = (Look.Wb ? Look.Dim : Color.FromArgb(90, 90, 90)), Bounds = new Rectangle(14, 284, 572, 36) });
             var imp = Btn(L.T("Importieren"), 14, 326, 130); imp.Click += (s, e) => { if (lv.SelectedItems.Count > 0) Import(((Sicherung.Entry)lv.SelectedItems[0].Tag).Dir); };
             Btn(L.T("Jetzt sichern"), 152, 326, 130).Click += (s, e) => { var ok = Sicherung.Run(); Fill(); Say(ok ? L.T("Der jetzige Stand ist gesichert.") : L.T("In einen der beiden Ordner ließ sich nicht schreiben:\n") + Sicherung.UserRoot + "\n" + Sicherung.HereRoot); };
             Btn(L.T("Aus altem Ordner ..."), 290, 326, 150).Click += (s, e) => Old();
             Btn(L.T("Ordner öffnen"), 448, 326, 138).Click += (s, e) => { try { Directory.CreateDirectory(Sicherung.UserRoot); Process.Start("explorer.exe", "\"" + Sicherung.UserRoot + "\""); } catch (Exception x) when (x is IOException || x is UnauthorizedAccessException || x is System.ComponentModel.Win32Exception) { Say(Sicherung.UserRoot); } };
             var close = Btn(L.T("Schließen"), 448, 362, 138); close.DialogResult = DialogResult.OK; CancelButton = close;
-            lv.SelectedIndexChanged += (s, e) => imp.Enabled = lv.SelectedItems.Count > 0; Fill(); imp.Enabled = lv.SelectedItems.Count > 0;
+            lv.SelectedIndexChanged += (s, e) => imp.Enabled = lv.SelectedItems.Count > 0; Fill(); imp.Enabled = lv.SelectedItems.Count > 0; Look.Apply(this);
         }
 
-        Button Btn(string t, int x, int y, int w) { var b = new Button { Text = t, FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(240, 240, 240) }; b.FlatAppearance.BorderColor = Color.FromArgb(150, 150, 150); b.SetBounds(x, y, w, 28); Controls.Add(b); return b; }
+        Button Btn(string t, int x, int y, int w) { var b = new Button { Text = t, FlatStyle = FlatStyle.Flat, BackColor = Look.Button }; b.FlatAppearance.BorderColor = Color.FromArgb(150, 150, 150); b.SetBounds(x, y, w, 28); Controls.Add(b); return b; }
         void Say(string t) { MessageBox.Show(this, t, Text, MessageBoxButtons.OK, MessageBoxIcon.Information); }
 
         void Fill()

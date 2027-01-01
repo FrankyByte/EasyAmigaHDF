@@ -35,6 +35,8 @@ namespace EasyAmigaHdf
         public int QuitKey;    // Taste zum Beenden für WHDLoad als Rawkey, 0: wie im Spiel
         public bool GlowIcons;
         public string ClassicWb;       // null, "LITE" oder "68K"
+        public bool Alphabet = true;   // Spiele und Demos in Schubladen 0_9 und A bis Z
+        public bool Minimal;           // ClassicWB mit aufgeräumtem Bildschirm
         public string ToolsFolder;     // eigene Programme, kann leer sein
         public bool Opus;
         public bool Lha, Whdload;
@@ -161,13 +163,15 @@ namespace EasyAmigaHdf
                 if (own.Count > 0)
                 {
                     extra = extra ?? Node.Dir("Work"); var one = j.SystemMb == 0; var top = one ? extra.MakeDir("FrankyByte") : extra;
-                    if (one && extra.Find("FrankyByte.info") == null) extra.Put(new Node { Name = "FrankyByte.info", Data = Resource("FrankyByte.info") });
+                    if (one) Drawer(os, extra, "FrankyByte");
                     await OwnTools.Install(os, top.MakeDir("Tools"), (one ? "FrankyByte" : "Work:").Replace(":", "") + "/Tools", own, Log, Cancel); AddonContext.Icon(os, top, "Tools");
                 }
                 if (Extras.AddGames(os)) Extras.InstallAddGames(os, await Db(j), Log);
                 AddonContext.Menus(os);
+                if (j.ClassicWb != null) EasyAmigaHdf.Opus.Drives(os);
+                Extras.Keymap(os);
                 // Leere Schublade für eigene Sachen in der Workbench-Partition (Wunsch von Franky)
-                os.MakeDir("Franky"); os.Put(new Node { Name = "Franky.info", Data = Resource("FrankyByte.info") }); AddonContext.FreePosition(os.Find("Franky.info"));
+                os.MakeDir("Franky"); Drawer(os, os, "Franky");
                 Cancel.ThrowIfCancellationRequested();
             }
             if (!string.IsNullOrEmpty(j.ExtraFolder))
@@ -175,7 +179,7 @@ namespace EasyAmigaHdf
                 extra = extra ?? Node.Dir("Work");
                 skipped = 0;
                 ReadHostDir(new DirectoryInfo(j.ExtraFolder), extra.MakeDir("FrankyByte"), 0);
-                extra.Put(new Node { Name = "FrankyByte.info", Data = Resource("FrankyByte.info") });
+                Drawer(os, extra, "FrankyByte");
                 if (skipped > 0) Log(L.T("Hinweis: ") + skipped + L.T(" Einträge übersprungen (Name passt nicht zum Amiga)."));
             }
 
@@ -190,6 +194,7 @@ namespace EasyAmigaHdf
             try
             {
                 if (!string.IsNullOrEmpty(j.GamesFolder) || !string.IsNullOrEmpty(j.DemosFolder)) { if (extra == null) extra = Node.Dir("Work"); await Games(j, os, extra, gtmp); }
+                if (os != null && j.ClassicWb != null) EasyAmigaHdf.ClassicWb.Desktop(os, extra, j.SystemMb == 0, j.Minimal, !string.IsNullOrEmpty(j.GamesFolder), !string.IsNullOrEmpty(j.DemosFolder));
                 await Write(j, tmp, os, extra);
                 if (File.Exists(j.Target)) File.Delete(j.Target);
                 File.Move(tmp, j.Target);
@@ -204,6 +209,13 @@ namespace EasyAmigaHdf
             Log(L.T("Fertig: ") + j.Target);
         }
 
+        /// <summary>Icon für eine Schublade: dasselbe Bild wie bei den anderen Schubladen der gewählten Workbench. Ohne AmigaOS gibt es keins, dann das eigene.</summary>
+        static void Drawer(Node os, Node top, string name)
+        {
+            if (os != null) AddonContext.Icon(os, top, name);
+            if (top.Find(name + ".info") == null) top.Put(new Node { Name = name + ".info", Data = Resource("FrankyByte.info") });
+        }
+
         SpieleDb db; bool dbTried;
         async Task<SpieleDb> Db(HdfJob j) { if (!dbTried && j.GamesDb) { dbTried = true; db = await SpieleDb.Load(Package.Places(j.ToolsFolder), Log); } return db; }
 
@@ -211,14 +223,13 @@ namespace EasyAmigaHdf
         private async Task Games(HdfJob j, Node os, Node extra, string tmp)
         {
             var one = j.SystemMb == 0; var top = one ? extra.MakeDir("FrankyByte") : extra; var root = one ? "SYS:FrankyByte/" : "Work:";
-            if (one && extra.Find("FrankyByte.info") == null) extra.Put(new Node { Name = "FrankyByte.info", Data = Resource("FrankyByte.info") });
+            if (one) Drawer(os, extra, "FrankyByte");
             var s = new Spiele { Log = Log, Cancel = Cancel, Own = SpieleEigene.Load() }; var room = (one ? j.SizeMb : j.SizeMb - j.SystemMb) * 1048576;
             Func<string, string, string, Task<Node>> read = async (from, name, file) =>
             {
                 if (string.IsNullOrEmpty(from)) return null; Log((name == "Games" ? L.T("Spiele: ") : "Demos: ") + from); var d = top.MakeDir(name);
-                if (os != null) AddonContext.Icon(os, top, name);
-                if (top.Find(name + ".info") == null) top.Put(new Node { Name = name + ".info", Data = Resource("FrankyByte.info") });
-                await s.Read(from, d, file, room); return d;
+                Drawer(os, top, name);
+                await s.Read(from, d, file, room); if (j.Alphabet) s.Sort(d, os, name, name == "Demos"); return d;
             };
             var g = await read(j.GamesFolder, "Games", tmp); var q = await read(j.DemosFolder, "Demos", tmp + "2");
             var db = await Db(j); if (g != null) s.Describe(g, db); if (q != null) s.Describe(q, db);
@@ -229,7 +240,7 @@ namespace EasyAmigaHdf
             if (s.Clipped > 0) Log(L.T("Hinweis: ") + s.Clipped + L.T(" Einträge stehen nicht in der Liste, ihr Pfad ist zu lang oder enthält ein Semikolon."));
             var i = os == null ? null : os.Find("Programs/iGame");
             if (i != null && n > 0) i.PutText("spiele.csv", list);   // iGame bildet den Namen aus der Sammlung "Spiele"
-            var ag = n > 0 && AgLaunch.In(os); if (ag) AgLaunch.Write(os, s.Items(gp, dp), g == null ? null : gp, q == null ? null : dp);
+            var ag = n > 0 && AgLaunch.In(os); if (ag) { var it = s.Items(gp, dp); AgLaunch.Write(os, it, g == null ? null : gp, q == null ? null : dp); var no = AgLaunch.RunMenu(os, it); if (no > 0) Log(L.T("Hinweis: ") + no + L.T(" ohne eigenes Icon, die fehlen im Menü RUN. In AGLaunch stehen sie.")); }
             int m = s.Demos, k = n - m; var what = (g != null || k > 0 ? k + (k == 1 ? L.T(" Spiel") : L.T(" Spiele")) : "") + (g != null && q != null ? L.T(" und ") : "") + (q != null ? m + (m == 1 ? L.T(" Demo") : L.T(" Demos")) : "");
             Log("  " + what + L.T(" gefunden") + (n == 0 ? "" : i != null && ag ? L.T(", stehen in den Listen von iGame und AGLaunch") : i != null ? L.T(", stehen in der Liste von iGame") : ag ? L.T(", stehen in der Liste von AGLaunch") : L.T(", iGame ist nicht mit dabei")) + (s.Favs > 0 ? ", " + s.Favs + (s.Favs == 1 ? L.T(" Favorit") : L.T(" Favoriten")) : ""));
         }

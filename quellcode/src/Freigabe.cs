@@ -10,7 +10,7 @@ namespace EasyAmigaHdf
     public class Freigabe
     {
         public string Host = "", Share = "", User = "", Key = "";
-        const string Dev = "SMB0", Ok = "Verbunden. Das Laufwerk liegt auf der Workbench.";
+        const string Dev = "SMB0", Ok = "Verbunden. Icon liegt auf der Workbench.";
 
         public static readonly Package Handler = new Package { Key = "smb2fs", Name = L.T("smb2fs (Netzlaufwerke)"), Files = new[] { "smb2fs.m68k-amigaos.lha" }, DefaultUrl = "https://aminet.net/disk/misc/smb2fs.m68k-amigaos.lha", Ok = n => n.Find("smb2fs/L/smb2-handler.020") != null };
         public static readonly Package Box = new Package { Key = "filesysbox", Name = "filesysbox.library", Files = new[] { "filesysbox.m68k-amigaos.lha" }, DefaultUrl = "https://aminet.net/util/libs/filesysbox.m68k-amigaos.lha", Ok = n => n.Find("filesysbox/Libs/filesysbox.library.020") != null && n.Find("filesysbox/C/FbxDismount") != null };
@@ -74,14 +74,14 @@ namespace EasyAmigaHdf
             if (ic == null) throw new UserException(L.T("Für das Netzlaufwerk fehlt ein Icon auf der Workbench-Diskette."));
             dd.Put(new Node { Name = Dev + ".info", Data = Picasso.ToolTypes(ic.Data, new List<string> { "STARTUP=" + f.Args() }, "C:Mount") }); AddonContext.FreePosition(dd.Find(Dev + ".info"));
             s.MakeDir("S").PutText("Netzlaufwerk-Start",
-                "; Netzlaufwerk verbinden (EasyAmigaHDF)\nFailAt 30\nC:GetNetStatus >NIL: CHECK=INTERFACES,DEFAULTROUTE\nIf WARN\n  Execute S:WLAN-Start\nEndIf\n" +
-                "Assign >NIL: \"" + f.Volume + ":\" EXISTS\nIf NOT WARN\n  Echo \"Das Netzlaufwerk ist schon da.\"\nElse\n" +
-                "Echo \"Verbinde mit " + f.Host + ", Freigabe " + f.Share + " ...\"\nC:FbxDismount >NIL: " + Dev + ":\nMount >NIL: SYS:Storage/DOSDrivers/" + Dev + "\nWait 5\n" +
+                "; Netzlaufwerk verbinden (EasyAmigaHDF)\nFailAt 30\nSet wlanfenster 1\nC:GetNetStatus >NIL: CHECK=INTERFACES,DEFAULTROUTE\nIf WARN\n  Execute S:WLAN-Start\nEndIf\n" +
+                "Assign >NIL: \"" + f.Volume + ":\" EXISTS\nIf NOT WARN\n  Echo \"Das Netzlaufwerk ist schon da.\"\n  Wait 4\nElse\n" +
+                "Echo \"Verbinde mit " + f.Host + " ...\"\nC:FbxDismount >NIL: " + Dev + ":\nMount >NIL: SYS:Storage/DOSDrivers/" + Dev + "\nWait 5\n" +
                 // EndIf setzt den Rückgabewert zurück, deshalb verschachtelt
-                "Assign >NIL: \"" + f.Volume + ":\" EXISTS\nIf NOT WARN\n  Echo \"" + Ok + "\"\nElse\n  Wait " + (f.User != "" && f.Key == "" ? 40 : 10) + "\n  Assign >NIL: \"" + f.Volume + ":\" EXISTS\n  If NOT WARN\n    Echo \"" + Ok + "\"\n  Else\n" +
-                "    Echo \"Keine Verbindung. Laeuft der PC? Stimmen Adresse, Freigabe, Nutzer und Passwort?\"\n  EndIf\nEndIf\nEndIf\n");
-            s.Find("S").PutText("Netzlaufwerk-Stop", "; Netzlaufwerk trennen (EasyAmigaHDF)\nFailAt 30\nC:FbxDismount " + Dev + ":\nIf WARN\n  Echo \"Laesst sich nicht trennen. Bitte erst alle Fenster und Dateien davon schliessen.\"\nElse\n  Echo \"Getrennt.\"\nEndIf\n");
-            c.Script("WLAN", "Netzlaufwerk", "Execute S:Netzlaufwerk-Start", "Netz.info"); c.Script("WLAN", "Netzlaufwerk trennen", "Execute S:Netzlaufwerk-Stop", "NetzAus.info");
+                "Assign >NIL: \"" + f.Volume + ":\" EXISTS\nIf NOT WARN\n  Echo \"" + Ok + "\"\n  Wait 4\nElse\n  Wait " + (f.User != "" && f.Key == "" ? 40 : 10) + "\n  Assign >NIL: \"" + f.Volume + ":\" EXISTS\n  If NOT WARN\n    Echo \"" + Ok + "\"\n    Wait 4\n  Else\n" +
+                "    Echo \"Keine Verbindung. Laeuft der PC? Stimmen\"\n    Echo \"Adresse, Freigabe, Nutzer, Passwort?\"\n    Wait 10\n  EndIf\nEndIf\nEndIf\n");
+            s.Find("S").PutText("Netzlaufwerk-Stop", "; Netzlaufwerk trennen (EasyAmigaHDF)\nFailAt 30\nC:FbxDismount >NIL: " + Dev + ":\nIf WARN\n  Echo \"Geht nicht. Erst alle Fenster und Dateien\"\n  Echo \"davon schliessen.\"\n  Wait 8\nElse\n  Echo \"Getrennt.\"\n  Wait 4\nEndIf\n");
+            c.Script("WLAN", "Netzlaufwerk", "Execute S:Netzlaufwerk-Start", "Netz.info", false); c.Script("WLAN", "Netzlaufwerk trennen", "Execute S:Netzlaufwerk-Stop", "NetzAus.info", false);
         }
     }
 }

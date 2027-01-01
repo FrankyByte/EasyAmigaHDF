@@ -137,17 +137,17 @@ namespace EasyAmigaHdf
     {
         public PictureForm(Picture p, bool old, Font font)
         {
-            AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi; Font = font; Text = L.T("Framethrower einstellen"); BackColor = Color.FromArgb(217, 217, 217);
+            AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi; Font = font; Text = L.T("Framethrower einstellen"); BackColor = Look.Grey;
             FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = ShowInTaskbar = false; StartPosition = FormStartPosition.CenterParent; ClientSize = new Size(430, 372);
             var type = Combo(L.T("Gerät:"), 16, "Framethrower", L.T("C790 (HDMI auf CSI)")); type.SelectedIndex = p.C790 && !old ? 1 : 0; type.Enabled = !old;
             var boot = new CheckBox { Text = L.T("Beim Einschalten starten"), Checked = p.Boot, Bounds = new Rectangle(150, 48, 264, 22) }; Controls.Add(boot);
             var scale = Combo(L.T("Skalierung:"), 80, L.T("weich"), L.T("nur ganze Stufen (x1, x2, x3)")); scale.SelectedIndex = p.Smooth ? 0 : 1;
             var b = Num(L.T("B-Wert:"), 112, p.B); var c = Num(L.T("C-Wert:"), 144, p.C);
             var scan = Combo("Scanlines:", 176, Picture.Lines); scan.SelectedIndex = p.Scan; var lace = Combo(L.T("bei Interlace:"), 208, Picture.Lines); lace.SelectedIndex = p.ScanLace;
-            Controls.Add(new Label { ForeColor = Color.FromArgb(105, 105, 105), Bounds = new Rectangle(16, 244, 398, 68), Text = L.T("B und C bestimmen, wie weich das Bild wird. Normal sind 200 und 400.") + (old ? L.T("\nC790 und Scanlines gehen erst mit Emu68 26.0.") : L.T("\nScanlines gehen nur mit dem Framethrower, nicht mit dem C790.")) });
+            Controls.Add(new Label { ForeColor = Look.Dim, Bounds = new Rectangle(16, 244, 398, 68), Text = L.T("B und C bestimmen, wie weich das Bild wird. Normal sind 200 und 400.") + (old ? L.T("\nC790 und Scanlines gehen erst mit Emu68 26.0.") : L.T("\nScanlines gehen nur mit dem Framethrower, nicht mit dem C790.")) });
             Action look = () => { b.Enabled = c.Enabled = scale.SelectedIndex == 0; scan.Enabled = lace.Enabled = !old && type.SelectedIndex == 0; }; look();
             type.SelectedIndexChanged += (s, e) => look(); scale.SelectedIndexChanged += (s, e) => look();
-            var reset = Button(L.T("Zurücksetzen"), 16); var ok = Button("OK", 222); var no = Button(L.T("Abbrechen"), 322); no.DialogResult = DialogResult.Cancel; CancelButton = no; AcceptButton = ok;
+            var reset = Button(L.T("Zurücksetzen"), 16); var ok = Button("OK", 222); var no = Button(L.T("Abbrechen"), 322); no.DialogResult = DialogResult.Cancel; CancelButton = no; AcceptButton = ok; Look.Apply(this);
             reset.Click += (s, e) => { if (!old) type.SelectedIndex = 0; boot.Checked = true; scale.SelectedIndex = 0; b.Value = 200; c.Value = 400; if (!old) scan.SelectedIndex = lace.SelectedIndex = 0; };
             ok.Click += (s, e) =>
             {
@@ -158,15 +158,15 @@ namespace EasyAmigaHdf
         void Lab(string t, int y) { Controls.Add(new Label { Text = t, Bounds = new Rectangle(16, y + 3, 130, 20) }); }
         ComboBox Combo(string t, int y, params string[] items) { Lab(t, y); var c = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Bounds = new Rectangle(150, y, 264, 23) }; c.Items.AddRange(items); Controls.Add(c); return c; }
         NumericUpDown Num(string t, int y, int v) { Lab(t, y); var n = new NumericUpDown { Maximum = 1000, Value = v, Increment = 10, Bounds = new Rectangle(150, y, 80, 23) }; Controls.Add(n); return n; }
-        Button Button(string t, int x) { var b = new Button { Text = t, FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(240, 240, 240), Bounds = new Rectangle(x, 326, 92, 30) }; Controls.Add(b); return b; }
+        Button Button(string t, int x) { var b = new Button { Text = t, FlatStyle = FlatStyle.Flat, BackColor = Look.Button, Bounds = new Rectangle(x, 326, 92, 30) }; Controls.Add(b); return b; }
     }
 
     /// <summary>Der zweite Tab.</summary>
     public class EmuPage : TabPage
     {
-        static readonly Color Dim = Color.FromArgb(105, 105, 105), Red = Color.FromArgb(163, 32, 26), Green = Color.FromArgb(24, 130, 60), Grey = Color.FromArgb(217, 217, 217);
+        static readonly Color Dim = Look.Dim, Red = Look.Red, Green = Look.Green, Grey = Look.Grey;
         readonly ComboBox cBoard = new ComboBox(), cVer = new ComboBox(), cHdmi = new ComboBox(); readonly CheckBox xFt = new CheckBox(); readonly Button bFt = new Button(); readonly TextBox tOwn = new TextBox(); readonly Button bOwn = new Button(), bOwnX = new Button(); readonly Label lOwn = new Label(); readonly Label lPic = new Label(), lAga = new Label(); Picture pic = new Picture(); string told = ""; readonly TextBox tRom = new TextBox(), log = new TextBox(); readonly ListBox list = new ListBox();
-        readonly Button bRom = new Button(), bScan = new Button(), bEject = new Button(), bGo = new Button(); readonly ProgressBar bar = new ProgressBar(); readonly Label lBoard = new Label(), lRom = new Label(), lCard = new Label();
+        readonly Button bRom = new Button(), bScan = new Button(), bEject = new Button(), bGo = new Button(); readonly ProgressBar bar = new LookBar(); readonly Label lBoard = new Label(), lRom = new Label(), lCard = new Label();
         List<CardInfo> cards = new List<CardInfo>(); bool busy, scanning; Emu68.Rom rom;
         public Func<List<string>> Places = () => Package.Places(null);
 
@@ -228,7 +228,7 @@ namespace EasyAmigaHdf
             var g6 = Box(L.T("Deine Dateien auf der SD-Karte"), 620, 188, 500, 104);
             Place(g6, new Label { Text = L.T("Ordner:") }, 14, 28, 54, 20); Place(g6, tOwn, 70, 25, 280, 23); Btn(g6, bOwnX, "x", 356, 23, 28, 27); Btn(g6, bOwn, L.T("Ordner ..."), 392, 23, 94, 27); Place(g6, lOwn, 14, 56, 474, 44);
             tip.SetToolTip(tOwn, L.T("Der Inhalt kommt auf der SD-Karte in den Ordner FrankyByte. So holst du dir Dateien vom PC auf den Amiga. Kann leer bleiben."));
-            log.Multiline = true; log.ReadOnly = true; log.ScrollBars = ScrollBars.Vertical; log.BackColor = Color.FromArgb(17, 17, 17); log.ForeColor = Color.FromArgb(220, 220, 220); log.BorderStyle = BorderStyle.FixedSingle;
+            log.Multiline = true; log.ReadOnly = true; log.ScrollBars = ScrollBars.Vertical; log.BackColor = Look.LogBack; log.ForeColor = Look.LogText; log.BorderStyle = BorderStyle.FixedSingle;
             log.SetBounds(620, 300, 500, 350); Controls.Add(log); log.Font = new Font("Consolas", 9f);
 
             tip.SetToolTip(bScan, L.T("Liest die eingesteckten Karten neu ein.")); tip.SetToolTip(bGo, L.T("Lädt Emu68 aus dem Netz und schreibt die Karte. Windows fragt dafür nach Administratorrechten."));
@@ -260,7 +260,7 @@ namespace EasyAmigaHdf
 
         GroupBox Box(string t, int x, int y, int w, int h) { var g = new GroupBox { Text = t, Font = new Font("Segoe UI", 9.5f, FontStyle.Bold) }; g.SetBounds(x, y, w, h); Controls.Add(g); return g; }
         void Place(Control p, Control c, int x, int y, int w, int h) { c.Font = Font; c.SetBounds(x, y, w, h); p.Controls.Add(c); }
-        void Btn(Control p, Button b, string t, int x, int y, int w, int h) { b.Text = t; b.BackColor = Color.FromArgb(240, 240, 240); b.FlatStyle = FlatStyle.Flat; b.FlatAppearance.BorderColor = Color.FromArgb(150, 150, 150); Place(p, b, x, y, w, h); }
+        void Btn(Control p, Button b, string t, int x, int y, int w, int h) { b.Text = t; b.BackColor = Look.Button; b.FlatStyle = FlatStyle.Flat; b.FlatAppearance.BorderColor = Color.FromArgb(150, 150, 150); Place(p, b, x, y, w, h); }
         void Say(string s) { if (InvokeRequired) { BeginInvoke(new Action<string>(Say), s); return; } log.AppendText(s + Environment.NewLine); }
         void Warn(string s) { MessageBox.Show(FindForm(), s, FindForm().Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
 
@@ -441,7 +441,7 @@ namespace EasyAmigaHdf
         {
             AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi; Font = new Font("Segoe UI", 9f);
             Text = L.T("EasyAmigaHDF: SD-Karte für Emu68"); ClientSize = new Size(460, 90); FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = false; StartPosition = FormStartPosition.CenterScreen;
-            var state = new Label { Text = L.T("Bereite die Karte vor ..."), Bounds = new Rectangle(16, 16, 428, 20) }; var bar = new ProgressBar { Bounds = new Rectangle(16, 44, 428, 22) }; Controls.Add(state); Controls.Add(bar);
+            var state = new Label { Text = L.T("Bereite die Karte vor ..."), Bounds = new Rectangle(16, 16, 428, 20) }; var bar = new LookBar { Bounds = new Rectangle(16, 44, 428, 22) }; Controls.Add(state); Controls.Add(bar); Look.Apply(this);
             FormClosing += (s, e) => { if (work) e.Cancel = true; };
             Shown += async (s, e) =>
             {

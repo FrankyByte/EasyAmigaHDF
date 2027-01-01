@@ -18,7 +18,7 @@ namespace EasyAmigaHdf
         public Action<string> Log = s => { };
         public CancellationToken Cancel = CancellationToken.None;
         public int Known, Like, Mine;   // in der Datenbank gefunden, davon über ähnliche Namen, vom Nutzer zugeordnet
-        public SpieleEigene Own; SpieleDb.Game last;
+        public SpieleEigene Own; SpieleDb.Game last; string lang; public bool Langs;   // lang: Sprache laut Datenbank, die braucht nur die Vorschau
         readonly Dictionary<Node, string> from = new Dictionary<Node, string>();   // Schublade aus welchem Archiv
         public int Unpacked, Bad, Skipped, Clipped;
         FileStream blob; string blobPath; long bytes, limit;
@@ -86,6 +86,50 @@ namespace EasyAmigaHdf
             }
         }
 
+        // ---------- Nach Alphabet ----------
+
+        static readonly Regex Abc = new Regex(@"^([A-Z]|0[_\-]9)$", RegexOptions.IgnoreCase);
+
+        /// <summary>
+        /// Jedes Spiel in eine Schublade 0_9 oder A bis Z, so wie SYS:Games bei ClassicWB aufgebaut ist. Es zählt der Name der Schublade.
+        /// Eigene Sammelordner bleiben, wo sie sind: alles, was mit _ anfängt, und Ordner mit mehreren Spielen. Einzelne Dateien ganz oben auch.
+        /// </summary>
+        public void Sort(Node dir, Node sys, string kind, bool demo)
+        {
+            var l = dir.Children.Values.Where(d => d.IsDir && !d.Name.StartsWith("_") && !Group(d, demo)).OrderBy(d => d.Name, StringComparer.OrdinalIgnoreCase).ToList(); var infos = new Dictionary<Node, Node>();
+            foreach (var d in l) { Node i; if (dir.Children.TryGetValue(d.Name + ".info", out i) && !i.IsDir) { infos[d] = i; dir.Children.Remove(d.Name + ".info"); } dir.Children.Remove(d.Name); }
+            foreach (var d in l)
+            {
+                var k = AgLaunch.Letter(d.Name); Node box, i; infos.TryGetValue(d, out i);
+                if (k == "0_9") { var was = dir.Children.Values.FirstOrDefault(x => x.IsDir && x.Name.Length == 3 && Abc.IsMatch(x.Name)); if (was != null) k = was.Name; }   // der eigene Ordner heißt vielleicht 0-9
+                if (dir.Children.TryGetValue(k, out box) && (!box.IsDir || box.Children.ContainsKey(d.Name))) { box = dir; if (dir.Children.ContainsKey(d.Name)) { Skipped++; continue; } } else box = dir.MakeDir(k);
+                box.Children[d.Name] = d;
+                // Die alten Plätze stammen aus vielen verschiedenen Fenstern und lägen übereinander, die Workbench verteilt neu
+                if (i != null && i.Length < 300000) { var n = new Node { Name = i.Name, Data = i.Bytes(), Bits = i.Bits, Date = i.Date, Comment = i.Comment }; AddonContext.FreePosition(n); i = n; }
+                if (i != null) box.Children[i.Name] = i; else if (sys != null) AddonContext.Icon(sys, box, d.Name);
+            }
+            // Icons ohne Spiel, zum Beispiel weil es in einem Sammelordner liegt. Auf dem Amiga führen sie ins Leere
+            foreach (var i in dir.Children.Values.Where(x => !x.IsDir && x.Name.Length > 5 && x.Name.EndsWith(".info", StringComparison.OrdinalIgnoreCase) && !dir.Children.ContainsKey(x.Name.Substring(0, x.Name.Length - 5))).ToList()) dir.Children.Remove(i.Name);
+            foreach (var b in dir.Children.Values.Where(x => x.IsDir && dir.Find(x.Name + ".info") == null).ToList())
+            {
+                Add(0); var i = sys == null ? null : sys.Find(kind + "/" + (b.Name.Length == 3 && Abc.IsMatch(b.Name) ? "0_9" : b.Name) + ".info");
+                if (i != null && Abc.IsMatch(b.Name)) dir.Put(i, b.Name + ".info"); else if (sys != null) AddonContext.Icon(sys, dir, b.Name);
+            }
+        }
+
+        /// <summary>Ein Ordner mit mehreren Spielen, kein einzelnes Spiel. Was aus einem Archiv kommt, ist immer ein Spiel.</summary>
+        bool Group(Node d, bool demo)
+        {
+            if (owner.ContainsKey(d) || d.Children.Values.Any(f => !f.IsDir && Start(f, demo))) return false;
+            if (Abc.IsMatch(d.Name)) return true;
+            // Xenon2 mit Xenon21Disk und Xenon22Disk ist ein Spiel in mehreren Fassungen
+            Func<string, string> plain = n => new string(n.Where(char.IsLetterOrDigit).ToArray()); var own = plain(d.Name);
+            var l = d.Children.Values.Where(c => c.IsDir && Within(c, demo)).ToList();
+            return l.Count > 1 && !(own != "" && l.All(c => plain(c.Name).StartsWith(own, StringComparison.OrdinalIgnoreCase)));
+        }
+        static bool Within(Node d, bool demo) { return d.Children.Values.Any(f => !f.IsDir && Start(f, demo)) || d.Children.Values.Any(c => c.IsDir && Within(c, demo)); }
+        static bool Start(Node f, bool demo) { return IsSlave(f.Name) || f.Name.Equals("igame.data", StringComparison.OrdinalIgnoreCase) || demo && !Part.IsMatch(f.Name) && f.Length > 32 && Program(f); }
+
         static bool IsArchive(FileSystemInfo f, bool game) { return !game && f is FileInfo && Archive.IsMatch(f.Name); }
         static bool Good(string s) { return s.Length > 0 && s.Length <= 100 && s.All(c => c >= 32 && c <= 255 && c != ':' && c != '/'); }
 
@@ -139,6 +183,7 @@ namespace EasyAmigaHdf
                     if (has) t = Keep(dir.Find("igame.data"), t);
                     Add(256); dir.Remove("igame.data"); dir.PutText("igame.data", t); if (mine != null) Mine++; else { Known++; if (g.Like) Like++; } last = g;
                 }
+                if (Langs) { var q = g ?? (db == null || s.Count == 0 ? null : db.Find(archive, dir.Name, s)); if (q != null && string.IsNullOrEmpty(q.Lang) && db != null && s.Count > 0) q = db.Find(archive, dir.Name, s); if (q != null) lang = q.Lang; }
             }
             foreach (var d in dir.Children.Values.Where(n => n.IsDir && n.Name != "data" && n.Name != "Data").ToList()) Describe(d, db, archive);
         }
@@ -153,7 +198,7 @@ namespace EasyAmigaHdf
 
         // ---------- Vorschau im Fenster ----------
 
-        public class Row { public string Path, Bought = ""; public bool Prog; public string Key, File, Title, Genre, Chipset, State; public int Year, Players; public SpieleDb.Game From; public bool Bad, Like, Mine, Broken, Fav, Demo; }
+        public class Row { public string Path, Bought = ""; public bool Prog; public string Key, File, Title, Genre, Chipset, State; public int Year, Players; public string Lang; public bool German; public SpieleDb.Game From; public bool Bad, Like, Mine, Broken, Fav, Demo; }
 
         /// <summary>Was später in iGame steht, ohne die Archive ganz zu entpacken.</summary>
         public static async Task<List<Row>> Preview(string folder, string demos, SpieleDb db, SpieleEigene own, CancellationToken cancel)
@@ -164,7 +209,10 @@ namespace EasyAmigaHdf
             return l.OrderBy(r => r.Title, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
-        static void Marks(List<Row> l, SpieleEigene own) { foreach (var r in l) { r.Fav = !r.Broken && own.Fav(r.Key); r.Bought = r.Broken ? "" : own.Bought(r.Key); } }
+        static void Marks(List<Row> l, SpieleEigene own) { foreach (var r in l) { r.Fav = !r.Broken && own.Fav(r.Key); r.Bought = r.Broken ? "" : own.Bought(r.Key); r.German = IsGerman(r, own); } }
+
+        /// <summary>Was der Nutzer markiert hat, geht vor. Sonst die Sprache aus der Datenbank oder der Name.</summary>
+        public static bool IsGerman(Row r, SpieleEigene own) { return !r.Broken && (own.German(r.Key) ?? (r.Lang == "German" || Regex.IsMatch(r.File ?? "", @"(^|[\\/])_?(deutsch|german)[\\/]", RegexOptions.IgnoreCase) || SpieleDb.IsGerman(r.Key) || r.Path != null && SpieleDb.IsGerman(System.IO.Path.GetFileName(r.Path)))); }
 
         /// <summary>Neue Spiele aus einzelnen Ordnern und Archiven. Auch solche ohne WHDLoad, die einfach als Programm starten.</summary>
         public static async Task<List<Row>> PreviewNew(IEnumerable<string> sources, SpieleDb db, SpieleEigene own, CancellationToken cancel)
@@ -222,7 +270,7 @@ namespace EasyAmigaHdf
         static async Task Peek(FileInfo e, string name, SpieleDb db, SpieleEigene own, List<Row> l, bool demo)
         {
                 var mine = own.Find(e.Name); var g = mine ?? (db == null ? null : db.Archive(e.Name));
-                if (g != null) { l.Add(new Row { Key = e.Name, Mine = mine != null, File = name, Title = g.Title, Genre = g.Genre, Chipset = g.Chipset, Year = g.Year, Players = g.Players, State = mine != null ? MineText : L.T("in der Datenbank") }); return; }
+                if (g != null) { l.Add(new Row { Key = e.Name, Mine = mine != null, File = name, Title = g.Title, Genre = g.Genre, Chipset = g.Chipset, Year = g.Year, Players = g.Players, State = mine != null ? MineText : L.T("in der Datenbank"), Lang = mine == null || !string.IsNullOrEmpty(g.Lang) || db == null ? g.Lang : (db.Archive(e.Name) ?? g).Lang }); return; }
                 try
                 {
                     Node a; var x = e.Extension.ToLowerInvariant();
@@ -249,9 +297,9 @@ namespace EasyAmigaHdf
 
         static bool Rows(Node n, string file, string archive, SpieleDb db, SpieleEigene own, List<Row> l, bool demo, bool genre = false)
         {
-            var s = new Spiele { limit = long.MaxValue, Own = own }; var data = Has(n); s.Describe(n, db, archive);
+            var s = new Spiele { limit = long.MaxValue, Own = own, Langs = true }; var data = Has(n); s.Describe(n, db, archive);
             var es = new List<Entry>(); s.Scan(n, "Work:Games", es, archive, demo);
-            foreach (var e in es) l.Add(demo && !IsSlave(e.File) && !data ? Alone(archive ?? n.Name, file, e.Title, own) : new Row { Key = archive ?? n.Name, File = file, Title = e.Title, Genre = e.Genre == "Unknown" ? demo || genre ? "Demo" : "" : e.Genre, Chipset = e.Chipset, Year = e.Year, Players = e.Players, From = s.last, Mine = s.Mine > 0, Like = s.Mine == 0 && s.Like > 0,
+            foreach (var e in es) l.Add(demo && !IsSlave(e.File) && !data ? Alone(archive ?? n.Name, file, e.Title, own) : new Row { Key = archive ?? n.Name, File = file, Title = e.Title, Genre = e.Genre == "Unknown" ? demo || genre ? "Demo" : "" : e.Genre, Chipset = e.Chipset, Year = e.Year, Players = e.Players, Lang = s.lang, From = s.last, Mine = s.Mine > 0, Like = s.Mine == 0 && s.Like > 0,
                 State = s.Mine > 0 ? MineText : data ? L.T("eigene igame.data") : s.Like > 0 ? L.T("ähnlicher Name") : s.Known > 0 ? L.T("in der Datenbank") : db == null ? "" : L.T("nicht in der Datenbank"), Bad = db != null && !data && s.Mine + s.Known == 0 });
             return es.Count > 0;
         }

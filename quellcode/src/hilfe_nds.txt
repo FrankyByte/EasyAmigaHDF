@@ -9,6 +9,10 @@ Spraak
 
 Baven rechts söchst du de Spraak ut: Deutsch, English oder Plattdüütsch. Dat Tool geiht dorför eenmaal ut un wedder an, dien Instellungen blievt. Dat AmigaOS op de Fastplaat snackt jümmers Hoochdüütsch, dat hett dat so lehrt.
 
+Utsehn
+
+Links blangen de Spraak kannst du dat Finster op de Klören vun de Workbench 1.3 ümstellen. Dat Tool geiht dorför eenmaal ut un wedder an. Fehlers staht denn swatt op Orange, en Haken vör den Text heet, dat passt.
+
 So geiht dat
 
 1. Baven instellen, för wat för'n Amiga de Fastplaat is.
@@ -81,7 +85,7 @@ WLAN, blots mit PiStorm
 
 In'n Tab Config Haken setten, TCP/IP-Stack utsöken, Naam un Passwoort indregen. De Router bruukt WPA2 mit AES, an'n besten 2,4 GHz. Mit 5 GHz un Mesh gifft dat faken Theater. Klappt dat nich, versöök en Gastnett blots mit 2,4 GHz un WPA2.
 AmiTCP_NG is free un verbinnt sik vun alleen. De Roadshow Demo löppt 15 Minuten, denn is Fieravend un du musst den Amiga nieg anmaken. De köffte Roadshow verbinnt sik ok vun alleen.
-In Programs/WLAN liggt Verbinden, Trennen, Status un Einstellen.
+In Programs/WLAN liggt Verbinden, Trennen, Status un Einstellen. De Finster gaht vun alleen wedder to.
 Op de Amiga-Plaat steiht nich dien Passwoort, blots de Slötel dorut. Mit den kummt een avers ok in dien WLAN, also giff de Kaart oder de HDF nich eenfach wieder.
 
 Klock
@@ -117,6 +121,8 @@ Blots Disketten (ADF) geiht nich, de loopt nich vun de Fastplaat an.
 ClassicWB
 
 En Workbench vun Bloodwych, fix un fardig inricht un mit bannig veel Programmen. LITE bruukt en 68020 un hett 16 Klören, 68K löppt ok mit den 68000 un hett 8. DH0 mutt tominnst 150 MB groot ween. "al dor" heet, ClassicWB bringt dat Programm sülvst mit. "geiht nich" heet, dat verdriggt sik nich.
+
+In't Menü RUN staht ünner "FrankyGames" dien Favoriten un ünner "Games" un "Demos" all dien Spelen un Demos. In'n Tab Config kannst du den Schirm vun ClassicWB opklaren, dor heet dat "Minimal".
 
 CF-Kaart in'n PCMCIA-Slitz
 

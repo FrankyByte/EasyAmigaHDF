@@ -14,7 +14,7 @@ namespace EasyAmigaHdf
         public const string Page = "https://github.com/MrV2K/WHDLoad-Database";
         public static readonly Package Source = new Package { Key = "WHDLoad_Database", Name = L.T("Spiele-Datenbank"), Files = new[] { "WHDLoad_Database.csv" }, DefaultUrl = "https://raw.githubusercontent.com/MrV2K/WHDLoad-Database/main/WHDLoad_Database.csv", Raw = true, Optional = true, Ok = n => n.Children.Count > 0 };
 
-        public class Game { public string Title, Genre, By, Chipset, Lemon, Hol, Pouet, Full, Brief, File, Folder, Slave; public int Year, Players; public bool Real, Like; }   // Like: nur über einen ähnlichen Namen gefunden
+        public class Game { public string Title, Genre, By, Chipset, Lemon, Hol, Pouet, Full, Brief, File, Folder, Slave, Lang; public int Year, Players; public bool Real, Like; }   // Like: nur über einen ähnlichen Namen gefunden
 
         readonly Dictionary<string, Game> archives = new Dictionary<string, Game>(StringComparer.OrdinalIgnoreCase), slaves = new Dictionary<string, Game>(StringComparer.OrdinalIgnoreCase), dirs = new Dictionary<string, Game>(StringComparer.OrdinalIgnoreCase);
         readonly List<Game> list = new List<Game>(); readonly Dictionary<string, List<Game>> keys = new Dictionary<string, List<Game>>();
@@ -44,7 +44,7 @@ namespace EasyAmigaHdf
             {
                 var r = line.TrimEnd('\r').Split(';'); if (r.Length < 30 || r[20].IndexOf('.') < 0 || r[16] == "") continue;
                 int y, p; int.TryParse(r[8], out y); int.TryParse(r[10], out p);
-                var g = new Game { Title = Title(r[0], r[1]), Genre = Genre(r[4]), By = r[5], Chipset = r[11], Year = y, Players = p, Hol = Id(r[26]), Lemon = Id(r[28]), Pouet = Id(r[29]), Full = r[0], Brief = r[1] != "" ? r[1] : r[0], File = r[20], Folder = r[14], Slave = r[16], Real = r[2] == "Game" }; Count++; Index(g);
+                var g = new Game { Title = Title(r[0], r[1]), Genre = Genre(r[4]), By = r[5], Chipset = r[11], Lang = r[9], Year = y, Players = p, Hol = Id(r[26]), Lemon = Id(r[28]), Pouet = Id(r[29]), Full = r[0], Brief = r[1] != "" ? r[1] : r[0], File = r[20], Folder = r[14], Slave = r[16], Real = r[2] == "Game" }; Count++; Index(g);
                 Put(archives, r[20], g); Put(slaves, r[14] + "/" + r[16], g); Put(slaves, r[16], g); Put(dirs, r[14], g);
             }
         }
@@ -79,6 +79,10 @@ namespace EasyAmigaHdf
             foreach (var n in new[] { dir, archive == null ? "" : Regex.Replace(Path.GetFileNameWithoutExtension(archive), @"_v\d.*$", "") }.Concat(slave.Select(s => Regex.Replace(s, @"\.slave.*$", "", RegexOptions.IgnoreCase)))) if ((g = Near(n)) != null) return g;
             return null;
         }
+
+        static readonly Regex GermanName = new Regex(@"_(?:En|Fr|It|Es)*De(?:En|Fr|It|Es)*(?=[_.&]|$)|[_ (\-](?:German|Deutsch)(?=[_. )\-]|$)");
+        /// <summary>Steht im Namen vom Archiv oder Ordner, dass es (auch) eine deutsche Fassung ist? Zum Beispiel Ambermoon_v2.3_De.lha oder Elf_v1.3_Ocean_EnFrDe_0473.lha.</summary>
+        public static bool IsGerman(string name) { return name != null && GermanName.IsMatch(name); }
 
         // ---------- Ähnliche Namen ----------
 
@@ -132,7 +136,7 @@ namespace EasyAmigaHdf
                     return hit ? -2 : t == "Files" || t == "Image" ? 1 : 2;
                 })).First();
                 var rest = string.Join(" ", w.Skip(n)); if (rest == "1") rest = "";
-                return new Game { Title = (Key(Parts(g.Folder), true) == Key(w.Take(n), true) ? g.Title : g.Brief) + (rest == "" ? "" : " (" + rest + ")"), Genre = g.Genre, By = g.By, Chipset = g.Chipset, Lemon = g.Lemon, Hol = g.Hol, Pouet = g.Pouet, Year = g.Year, Players = g.Players, Full = g.Full, Brief = g.Brief, File = g.File, Folder = g.Folder, Real = g.Real, Like = true };
+                return new Game { Title = (Key(Parts(g.Folder), true) == Key(w.Take(n), true) ? g.Title : g.Brief) + (rest == "" ? "" : " (" + rest + ")"), Genre = g.Genre, By = g.By, Chipset = g.Chipset, Lemon = g.Lemon, Hol = g.Hol, Pouet = g.Pouet, Year = g.Year, Players = g.Players, Full = g.Full, Brief = g.Brief, File = g.File, Folder = g.Folder, Lang = has("de") || has("german") || has("ger") || has("deutsch") ? "German" : g.Lang, Real = g.Real, Like = true };
             }
             return null;
         }

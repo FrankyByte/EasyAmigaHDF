@@ -48,6 +48,38 @@ namespace EasyAmigaHdf
             AddonContext.FreePosition(i); // Position von der Workbench wählen lassen
         }
 
+        /// <summary>
+        /// Laufwerksknöpfe vom Opus aus ClassicWB (Wunsch von Franky): DF0, DH0, DH1, SMB0, EMU68, ohne DF1. SMB0 und EMU68 nur, wenn sie installiert sind, sonst fragt der Amiga nach dem Laufwerk.
+        /// Aufbau nach config.h und dopus_stuff.c von Opus 4.16: 32 Einträge zu 36 Byte mit Name, Farben und Zeiger, hinter der Struktur 32 Pfade, jeder mit einer Null am Ende. Keine Prüfsumme.
+        /// </summary>
+        public static void Drives(Node sys)
+        {
+            const int At = 3696, Size = 36, Count = 32; var latin = Encoding.GetEncoding(28591);
+            var n = sys.Find("Programs/DirOpus4/s/DirectoryOpus.CFG"); if (n == null) return;
+            var d = n.Bytes(); if (d.Length < At + Size * Count || d[2] != 0xFA || d[3] != 0xCE) return;
+            var t = latin.GetString(d); var p = t.IndexOf("\0DF0:\0DF1:\0DH0:\0DH1:\0", At + Size * Count, StringComparison.Ordinal) + 1; if (p == 0) return;
+            var l = new List<KeyValuePair<byte[], string>>(); var q = p;
+            for (var i = 0; i < Count; i++)
+            {
+                var e = t.IndexOf('\0', q); if (e < 0) return;
+                l.Add(new KeyValuePair<byte[], string>(d.Skip(At + i * Size).Take(Size).ToArray(), t.Substring(q, e - q))); q = e + 1;
+            }
+            if (latin.GetString(l[0].Key, 0, 5) != "DF0:\0") return;
+            var want = new List<string> { "DF0:", "DH0:", "DH1:" };
+            if (sys.Find("Storage/DOSDrivers/SMB0") != null) want.Add("SMB0:");
+            if (sys.Find("Storage/DOSDrivers/SDPI3") != null) want.Add("EMU68:");
+            want.Add("RAM:");
+            var r = want.Select(w =>
+            {
+                var b = (byte[])l[0].Key.Clone(); Array.Clear(b, 0, 16); latin.GetBytes(w).CopyTo(b, 0);   // Name mit 16 Byte
+                return new KeyValuePair<byte[], string>(b, w);
+            }).ToList();
+            r.AddRange(l.Where(x => x.Value != "" && x.Value != "DF1:" && !want.Contains(x.Value))); if (r.Count > Count) return;
+            r.AddRange(l.Where(x => x.Value == "").Take(Count - r.Count)); while (r.Count < Count) { var b = (byte[])l[0].Key.Clone(); Array.Clear(b, 0, 16); Array.Clear(b, 32, 4); r.Add(new KeyValuePair<byte[], string>(b, "")); }
+            var o = (byte[])d.Clone(); for (var i = 0; i < Count; i++) r[i].Key.CopyTo(o, At + i * Size);
+            n.Data = o.Take(p).Concat(r.SelectMany(x => latin.GetBytes(x.Value + "\0"))).Concat(d.Skip(q)).ToArray();
+        }
+
         public static async Task<Node> ReadLzx(byte[] data)
         {
             var root = Node.Dir("");
