@@ -1,6 +1,6 @@
 # EasyAmigaHDF by FrankyByte
 
-Version 26/12/b3 · Windows-Programm für original Amigas, PiStorm und den NanoMig auf dem Tang Nano 20K · [Download im Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
+Version 27/01/b4 · Windows-Programm für original Amigas, PiStorm und den NanoMig auf dem Tang Nano 20K · [Download im Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
 
 *[English version](README_EN.md)*
 
@@ -12,17 +12,32 @@ Das Tool schreibt die Festplatte auch gleich auf die CF-Karte und macht für ein
 
 *Links Disketten, Größe und Speicherort, rechts die Programme und deine eigenen Dateien.*
 
-> Bei mir läuft das auf einem Amiga 600 mit PiStorm600, Pi Zero 2 W und CF-Karte und auf dem Tang Nano 20K mit NanoMig. Andere Amigas habe ich vor allem im Emulator getestet. Benutzung auf eigene Gefahr. Fällt dir etwas auf, schreib es mir auf meinem Kanal FrankyByte in die Kommentare oder hier als Issue.
+> Bei mir läuft das auf einem Amiga 600 mit PiStorm600, Pi Zero 2 W und CF-Karte, auf einem Amiga 1200 und auf dem Tang Nano 20K mit NanoMig. Im Amiga 1200 ging es am internen IDE-Anschluss mit einem SD-Adapter und mit einer CF-Karte an der ACA1234. Den Rest habe ich im Emulator getestet. Benutzung auf eigene Gefahr. Fällt dir etwas auf, schreib es mir auf meinem Kanal FrankyByte in die Kommentare oder hier als Issue.
 
-**Inhalt:** [Was ist neu](#was-ist-neu) · [Voraussetzungen](#was-du-brauchst) · [Windows warnt beim Start](#windows-warnt-beim-ersten-start) · [Anleitung](#so-gehts) · [Karte schreiben](#auf-karte-schreiben) · [NanoMig](#auf-dem-nanomig) · [PiStorm](#pistorm-die-sd-karte-mit-emu68) · [WLAN und Netzlaufwerk](#wlan-und-netzlaufwerk) · [Spiele](#spiele) · [Demos](#demos) · [Favoriten](#favoriten) · [AGLaunch](#aglaunch) · [Programme](#die-programme) · [ClassicWB](#classicwb) · [Sicherung und Profile](#sicherung-und-profile) · [Probleme](#wenn-etwas-nicht-klappt)
+**Inhalt:** [Was ist neu](#was-ist-neu) · [Voraussetzungen](#was-du-brauchst) · [Windows warnt beim Start](#windows-warnt-beim-ersten-start) · [Anleitung](#so-gehts) · [Karte schreiben](#auf-karte-schreiben) · [NanoMig](#auf-dem-nanomig) · [PiStorm](#pistorm-die-sd-karte-mit-emu68) · [WLAN und Netzlaufwerk](#wlan-und-netzlaufwerk) · [Spiele](#spiele) · [Demos](#demos) · [Favoriten](#favoriten) · [Neue Spiele: EasyAddGames](#neue-spiele-nachlegen-mit-easyaddgames) · [CF-Karte](#cf-karte-im-pcmcia-schacht) · [AGLaunch](#aglaunch) · [Programme](#die-programme) · [ClassicWB](#classicwb) · [Sicherung und Profile](#sicherung-und-profile) · [Probleme](#wenn-etwas-nicht-klappt)
 
 ## Was ist neu
 
-Neu in 26/12/b3:
+Neu in 27/01/b4:
+
+- EasyAddGames: ein eigenes Amiga-Programm, das neue Spiele auf eine fertige Platte kopiert und in iGame und AGLaunch einträgt. [So geht es](#neue-spiele-nachlegen-mit-easyaddgames).
+- Tab "ADD NEW Games": neue Spiele am PC auswählen, Titel und Genre ändern, in den Spieleordner kopieren oder als Paket für EasyAddGames speichern. Spiele ohne WHDLoad gehen jetzt auch.
+- "Gekauft" im Tab "GAMES": merkt sich mit Datum, welche Spiele du gekauft hast, mit Filter und eigener Spalte.
+- CF-Karte im PCMCIA-Schacht von Amiga 600 und 1200, zum Übertragen von Dateien. Der Treiber kommt automatisch mit.
+- Unter "Wie groß?" steht, wie viel Platz du ungefähr brauchst. "Passend" stellt die kleinste passende Karte ein.
+- Haken "Spiele auf Karte": Nimmst du ihn weg, bleiben Spiele und Demos weg. Die Ordner bleiben eingestellt.
+- Der Inhalt vom Tools-Ordner liegt jetzt auf Work in der Schublade `Tools`, vorher in `Programs`. Auf der Workbench-Partition gibt es eine leere Schublade `Franky` für eigene Sachen.
+- Die Erklärung zu den Programmen steht direkt unter den Haken.
+- Auf einem echten Amiga 1200 getestet, am internen IDE-Anschluss und an einer ACA1234.
+
+<details>
+<summary>Neu in 26/12/b3</summary>
 
 - AGLaunch zeigt deine eigenen Spiele. Das Programm ist bei ClassicWB dabei, seine Liste war aber fest eingebaut. Jetzt schreibt das Tool sie passend zu deiner Sammlung. Damit hat auch ClassicWB 68K eine Spieleliste, dort läuft iGame nicht.
 - Ordner für Demos. Sie landen in `Work:Demos` und haben in AGLaunch eine eigene Seite. Demos ohne WHDLoad gehen auch.
 - Favoriten: am PC mit einem Stern markieren, am Amiga in iGame und AGLaunch wiederfinden.
+
+</details>
 
 <details>
 <summary>Neu in 26/12/b2</summary>
@@ -112,12 +127,12 @@ Lade das Tool nur hier aus dem [Release](https://github.com/FrankyByte/EasyAmiga
 
 ## So geht's
 
-1. Im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAmigaHDF_26-12-b3.zip` herunterladen und in einen eigenen Ordner entpacken. Das Tool legt dort seine Dateien an.
+1. Im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAmigaHDF_27-01-b4.zip` herunterladen und in einen eigenen Ordner entpacken. Das Tool legt dort seine Dateien an.
 2. `EasyAmigaHDF.exe` starten und die Windows-Meldungen [wie oben](#windows-warnt-beim-ersten-start) bestätigen.
 3. Oben Modell, Prozessor und Kickstart einstellen. Steckt eine Turbokarte im Amiga, zählt der Prozessor auf der Turbokarte. Für einen PiStorm nimmst du "PiStorm mit Emu68".
 4. Bei "ADF-Disketten" den Ordner mit deinen Disketten wählen. Unterordner werden mit durchsucht, die Dateinamen sind egal. Fehlt eine Diskette, steht es rot darunter, und "Liste ..." zeigt alle im Einzelnen.
-5. Rechts die Programme anhaken. Fährst du mit der Maus über ein Programm, steht unter "Wofür ist das?" eine kurze Erklärung. Für WHDLoad den Ordner mit deinen Kickstarts wählen.
-6. Größe wählen. "4 GB" macht eine HDF, die auf eine Karte mit 4 GB passt. DH0 bekommt die Workbench, der Rest wird DH1 mit dem Namen Work.
+5. Rechts die Programme anhaken. Fährst du mit der Maus über ein Programm, steht im blauen Kasten darunter eine kurze Erklärung. Für WHDLoad den Ordner mit deinen Kickstarts wählen.
+6. Größe wählen. "4 GB" macht eine HDF, die auf eine Karte mit 4 GB passt. DH0 bekommt die Workbench, der Rest wird DH1 mit dem Namen Work. Darunter steht, wie viel Platz Workbench, Spiele, Tools und eigene Dateien ungefähr brauchen. Grün heißt, es passt. Ist es rot, klick auf "Passend", dann stellt das Tool die kleinste passende Karte ein.
 7. Mit PiStorm: im Tab "Config" WLAN und Netzlaufwerk eintragen.
 8. Mit Spielen oder Demos: im Tab "GAMES" die Ordner wählen und deine Favoriten markieren.
 9. Speicherort wählen und auf "HDF erstellen" klicken. Beim ersten Mal dauert es länger, weil das Tool die Programme lädt.
@@ -141,6 +156,14 @@ Für einen original Amiga wird die HDF Block für Block auf eine CF- oder SD-Kar
 > Achtung: Das Schreiben löscht alles auf der Karte.
 
 Amiga 600 und 1200 haben einen IDE-Anschluss. Der Amiga 500 braucht dafür eine Erweiterung oder eine Turbokarte, von der er starten kann.
+
+![SD-Adapter am internen IDE-Anschluss](bilder/foto_7_a1200_ide.jpg)
+
+*Mein Amiga 1200: Der SD-Adapter steckt direkt am internen IDE-Anschluss.*
+
+![ACA1234 mit CF-Karte im Amiga 1200](bilder/foto_6_aca1234.jpg)
+
+*Amiga 1200 mit ACA1234 und 68030. Die Turbokarte hat einen eigenen Steckplatz für die CF-Karte, auch davon startet er.*
 
 ### Auf dem NanoMig
 
@@ -244,7 +267,17 @@ Titel, Genre, Jahr und Spielerzahl holt das Tool aus der [WHDLoad-Database von M
 
 *In iGame steht die Liste beim ersten Start fertig da.*
 
-Kommen am Amiga später Spiele dazu, drückst du in iGame die rechte Amiga-Taste und R.
+Ohne den Haken "Spiele auf Karte" im ersten Tab bleiben Spiele und Demos weg. Die Ordner bleiben eingestellt.
+
+Kommen später Spiele dazu, nimmst du [EasyAddGames](#neue-spiele-nachlegen-mit-easyaddgames).
+
+### Gekaufte Spiele
+
+![Filter Gekauft](bilder/ethdf_32_gekauft.png)
+
+*Mit dem Filter "Gekauft" siehst du nur deine gekauften Spiele.*
+
+Spiele in der Liste markieren und auf "Gekauft" klicken. Das Tool merkt sich das heutige Datum. Ein Klick auf die Spalte "Gekauft" sortiert danach, das neueste steht oben. Die Angabe steht in `Spiele.ini` und bleibt am PC.
 
 ### Demos
 
@@ -299,11 +332,11 @@ Die mitgelieferte Liste passt nur zu einer bestimmten Sammlung mit festen Ordner
 
 Hat ein Spiel ein Icon, startet AGLaunch es darüber. So gelten die Einstellungen aus dem Icon. Ohne Icon startet es WHDLoad direkt.
 
-AGLaunch sucht nicht selbst nach neuen Spielen. Kommen welche dazu, erstellst du die HDF neu.
+AGLaunch sucht nicht selbst nach neuen Spielen. Kommen welche dazu, trägt [EasyAddGames](#neue-spiele-nachlegen-mit-easyaddgames) sie ein.
 
 Für alle, die in der Shell arbeiten: `A-Games:` zeigt auf `Work:Games` und `A-Demos:` auf `Work:Demos`. Die Schubladen `SYS:Games` und `SYS:Demos` von ClassicWB hängen dahinter, die Beispiele darin gehen weiter.
 
-> AGLaunch, Demos und Favoriten habe ich im Emulator getestet, mit ClassicWB LITE und 68K. Auf dem echten Amiga steht der Test noch aus.
+> AGLaunch, Demos und Favoriten habe ich im Emulator getestet, mit ClassicWB LITE und 68K. EasyAddGames lief auch auf dem echten Amiga.
 
 ### Kickstarts für WHDLoad
 
@@ -330,6 +363,122 @@ EmuControl ist zum Bremsen von Hand, zum Beispiel für Spiele von Diskette. Es b
 ![WHDLoad auf dem Amiga 600](bilder/foto_2_whdload.jpg)
 
 *WHDLoad auf dem Amiga 600.*
+
+## Neue Spiele nachlegen mit EasyAddGames
+
+Kommen später Spiele dazu, musst du die Platte nicht neu erstellen. EasyAmigaHDF bereitet die Spiele am PC vor und packt sie in eine LHA-Datei. EasyAddGames ist das Gegenstück am Amiga: Es liest das Paket, kopiert die Spiele nach `Work:Games` und trägt sie in iGame und AGLaunch ein.
+
+Die Arbeit ist so geteilt, weil der PC das Schwere schnell erledigt. Er erkennt die Spiele, holt Titel, Genre und Jahr aus der Datenbank und entpackt die Archive. Im Paket liegt dann alles fertig, der Amiga muss nur noch kopieren und prüfen.
+
+### Was geht und was nicht
+
+| | |
+|---|---|
+| WHDLoad-Spiele als LHA, LZX, ZIP oder Ordner | geht |
+| Spiele, die einfach als Programm starten, zum Beispiel von itch.io | geht |
+| Reine Disketten (ADF) | geht nicht, die starten nicht von der Festplatte |
+| Ein Archiv in einem anderen Archiv | erst am PC auspacken |
+
+### Am PC: das Paket machen
+
+![Tab ADD NEW Games](bilder/ethdf_21_add_new_games.png)
+
+*Der Tab "ADD NEW Games". "Mega Jumper" und "Pixel Run" sind erfundene Testspiele.*
+
+1. Im Tab "ADD NEW Games" auf "Ordner ..." oder "Archive ..." klicken, oder die Dateien einfach ins Fenster ziehen. Das geht mehrmals, alles kommt in dieselbe Liste.
+2. Haken setzen. Was angehakt ist, kommt mit. Rot sind Einträge, die nicht gehen, der Grund steht unter "Angaben".
+3. Angaben prüfen. Mit einem Doppelklick änderst du Titel, Genre, Jahr und Spielerzahl.
+4. Auf Wunsch "Favorit" und "Gekauft" anklicken, das gilt für die markierten Zeilen. Favoriten stehen am Amiga gleich als Favorit in der Liste. "Gekauft" merkt sich das heutige Datum und ist nur für dich am PC.
+5. Unterordner wählen. Vorgeschlagen ist `_Gekaufte Games`. So heißt dann auch die Schublade am Amiga. Lässt du das Feld leer, liegen die Spiele direkt in `Work:Games`.
+6. Auf "Als LHA exportieren ..." klicken und das Paket speichern.
+
+![Spiel zuordnen](bilder/ethdf_22_spiel_zuordnen.png)
+
+*Doppelklick auf ein Spiel: oben aus der Datenbank übernehmen oder unten selbst eintragen. Der Link öffnet deine Sammlung bei itch.io.*
+
+![Das Paket ist fertig](bilder/ethdf_23_lha_export.png)
+
+*Das Paket ist fertig. Deine Originale bleiben, wo sie sind.*
+
+Der Knopf "In den Spiele-Ordner kopieren" ist für das nächste Mal: Er legt die Spiele in deinen Ordner aus dem Tab "GAMES". Erstellst du später eine neue HDF, sind sie dabei. Was dort schon liegt, bleibt unverändert.
+
+### Das Paket zum Amiga bringen
+
+Du brauchst einen dieser Wege:
+
+- eine CF-Karte im PCMCIA-Schacht von Amiga 600 oder 1200, siehe [CF-Karte](#cf-karte-im-pcmcia-schacht)
+- das Netzlaufwerk, wenn dein Amiga einen PiStorm hat, siehe [WLAN und Netzlaufwerk](#wlan-und-netzlaufwerk)
+- die SD-Karte im Raspberry Pi, siehe [Picasso96 und SD-Karte](#picasso96-und-sd-karte)
+
+Entpacken musst du das Paket nicht.
+
+### Am Amiga: einlesen
+
+1. iGame beenden, falls es läuft. Sonst überschreibt es die neue Liste beim Beenden wieder.
+2. EasyAddGames starten. Es steht im Menü "Games", das Programm liegt in `Programs/EasyAddGames`.
+3. Oben bei "Neue Spiele in" auf "..." klicken. Über "Laufw." kommst du zur CF-Karte oder zum Netzlaufwerk. Das Paket doppelt anklicken.
+
+![Das Paket auf der CF-Karte auswählen](bilder/ethdf_24_eag_datei.png)
+
+4. Die Liste prüfen. "neu" heißt, das Spiel wird kopiert. "schon da" heißt, es liegt schon auf der Platte und steht in der Liste. Bei "nur eintragen" liegt es auf der Platte, fehlt aber in der Liste. Ein Klick auf eine Zeile setzt das Kreuz oder nimmt es weg.
+
+![Die Spiele im Paket](bilder/ethdf_25_eag_liste.png)
+
+5. Auf "Kopieren und eintragen" klicken. Das Programm prüft zuerst, ob der Platz reicht. Dann kopiert es und vergleicht bei jeder Datei die Prüfsumme. Mit Esc brichst du ab.
+
+![Kopieren](bilder/ethdf_26_eag_kopieren.png)
+
+![Fertig](bilder/ethdf_27_eag_fertig.png)
+
+*Fertig. Danach stehen die Spiele auf "schon da".*
+
+Die Spiele sind jetzt in iGame, mit Titel, Genre und Jahr. Bei ClassicWB stehen sie auch in AGLaunch.
+
+![Die neuen Spiele in iGame](bilder/ethdf_28_igame_neue_spiele.png)
+
+*iGame: Bloodwych, Lemmings, Mega Jumper, Pixel Run und Turrican 3 sind dazugekommen.*
+
+![Der neue Favorit in AGLaunch](bilder/ethdf_29_aglaunch_neue_spiele.png)
+
+*AGLaunch: Pixel Run war am PC als Favorit markiert und steht gleich auf der ersten Seite.*
+
+### Gut zu wissen
+
+- Ist eine Datei im Paket beschädigt, löscht EasyAddGames das halbe Spiel wieder und sagt Bescheid. Das gilt auch beim Abbrechen.
+- Spiele, die schon da sind, fasst es nicht an.
+- Von jeder Liste, die es ändert, bleibt die alte als `.bak` liegen.
+- Statt eines Pakets kannst du auch eine Schublade mit entpackten Spielen wählen. Unterschubladen werden mit durchsucht.
+- Liegen Spiele schon in `Work:Games` und fehlen nur in der Liste, wählst du oben dieselbe Schublade wie unten.
+- EasyAddGames läuft ab 68000 und Kickstart 2.0, getestet ist es mit 3.2.3. Auf einem einfachen 68000 dauert ein Paket mit 3 MB etwa zwei Minuten.
+- In der Shell: `EasyAddGames VON paket.lha [NACH schublade] [ALLE]`
+
+### Hast du schon eine Platte?
+
+Bei neuen Platten ist EasyAddGames dabei, wenn WHDLoad und dazu iGame oder ClassicWB angehakt ist. Für eine Platte, die du mit einer älteren Version erstellt hast, gibt es im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAddGames_1.1.zip`. Kopier die Schublade `EasyAddGames` mit allen Dateien nach `SYS:Programs`. In `Spiele.db` stehen die Titel und Genres, sie muss neben dem Programm liegen.
+
+Den Quellcode findest du [hier](quellcode/eag).
+
+## CF-Karte im PCMCIA-Schacht
+
+Amiga 600 und 1200 haben links einen Schacht für PCMCIA-Karten. Mit einem Adapter passt dort eine CF-Karte hinein, auch im laufenden Betrieb. So bringst du Dateien vom PC zum Amiga und zurück. Gemeint ist eine zweite Karte, nicht die, von der der Amiga startet.
+
+![Eine CF-Karte auf der Workbench](bilder/ethdf_30_cf_karte.png)
+
+*Die Karte erscheint auf der Workbench, hier mit einem Paket für EasyAddGames.*
+
+1. Im ersten Tab bei den Programmen "CF-Karte PCMCIA" angehakt lassen. Bei Amiga 600 und 1200 ist der Haken schon gesetzt.
+2. Die Karte am PC mit FAT32 oder FAT16 formatieren und die Dateien daraufkopieren.
+3. Karte mit dem Adapter in den Amiga stecken. Sie erscheint unter ihrem Namen, in der Shell heißt das Laufwerk `CF0:`.
+
+Installiert werden der Treiber `compactflash.device` 3.0 und das Dateisystem fat95. Die Karte kannst du lesen und beschreiben.
+
+Erscheint sie nicht, zieh sie heraus und steck sie noch einmal ein. Danach startest du `Programs/CF-Karte/CF-Info`. Es zeigt, was der Treiber über die Karte weiß, oder meldet, dass er keine findet.
+
+![CF-Info](bilder/ethdf_31_cf_info.png)
+
+- Der Adapter muss 16 Bit können. Reine CardBus-Adapter gehen nicht.
+- Hat der Amiga mehr als 4 MB Zorro-II-Speicher, etwa eine Karte mit 8 MB, ist der Schacht blockiert. Der Speicher liegt dann im selben Adressbereich.
+- Beim PiStorm ist dieser Speicher ab Werk aus. Hast du in der `cmdline.txt` von Emu68 1.0.7 `z2_ram_size=8` eingetragen, mach daraus 4.
 
 ## ClassicWB
 
@@ -374,6 +523,8 @@ Haken setzen, den Rest macht das Tool. Was ein Programm noch braucht, kommt auto
 | CopyIcon 44 | kopiert in der Shell das Bild eines Icons auf andere Icons | `C:` |
 | GoVD | vier virtuelle Workbench-Oberflächen zum Umschalten | `WBStartup`, `Prefs/GoVD-conf` |
 | NoClick | das leere Diskettenlaufwerk klickt nicht mehr, nur für original Amigas | `C:` |
+| CF-Karte PCMCIA | CF-Karte im PCMCIA-Schacht lesen und beschreiben, nur Amiga 600 und 1200 | `Devs/DOSDrivers`, `Programs/CF-Karte` |
+| EasyAddGames 1.1 | kopiert neue Spiele auf die Platte und trägt sie ein, kommt mit WHDLoad und iGame oder ClassicWB | `Programs/EasyAddGames` |
 | IBrowse 3.1 | Browser fürs Internet, braucht einen 68020 und ein Netzwerk | `Programs/IBrowse` |
 
 > NoClick: Klickt das Laufwerk danach weiter, erstell die HDF ohne NoClick. Sonst kann die Mechanik Schaden nehmen.
@@ -396,7 +547,7 @@ AGA-STORM ist im Tool zu sehen, aber abgeschaltet. Auf meinem Amiga 600 fehlten 
 
 Der Inhalt vom "Ordner für Work" landet am Amiga in `Work:FrankyByte`. Bei nur einer Partition liegt die Schublade direkt auf der Workbench-Partition. LHA-Archive kopiert das Tool mit, entpackt sie aber nicht.
 
-In den Tools-Ordner legst du eigene Programme, die nicht in der Liste stehen, als LHA, LZX oder fertigen Programmordner. Sie kommen in die Schublade `Programs`. Braucht ein Programm mehr als seine Schublade, startest du am Amiga noch sein Installationsprogramm.
+In den Tools-Ordner legst du eigene Programme, die nicht in der Liste stehen, als LHA, LZX oder fertigen Programmordner. Sie kommen auf Work in die Schublade `Tools`. Braucht ein Programm mehr als seine Schublade, startest du am Amiga noch sein Installationsprogramm.
 
 ## Sicherung und Profile
 
@@ -418,7 +569,7 @@ Zieht ein Programm im Netz um, öffnest du mit "Adressen ..." die Datei `Downloa
 
 Einzelne Meldungen in der Shell bleiben englisch, die stecken so in den Befehlen von AmigaOS.
 
-Die Bildschirmfotos vom Amiga sind aus einem Emulator, die drei Fotos von meinem Amiga 600.
+Die Bildschirmfotos vom Amiga sind aus einem Emulator, die Fotos zeigen meine eigenen Amigas.
 
 ## Wenn etwas nicht klappt
 
@@ -432,7 +583,10 @@ Die Bildschirmfotos vom Amiga sind aus einem Emulator, die drei Fotos von meinem
 - WLAN verbindet sich nicht: Name und Passwort prüfen, dann den Router (WPA2 mit AES, 2,4 GHz).
 - Netzlaufwerk meldet LOGON_FAILURE: Nutzer oder Passwort stimmt nicht. BAD_NETWORK_NAME heißt, die Freigabe gibt es nicht.
 - WHDLoad findet ein Kickstart nicht: Im Tool prüfen, ob es bei "Kickstarts" unter "Gefunden" steht.
-- Ein Spiel steht nicht in AGLaunch: Die Liste entsteht beim Erstellen der HDF. Nach neuen Spielen die HDF neu erstellen.
+- Ein Spiel steht nicht in AGLaunch: Neue Spiele mit EasyAddGames eintragen.
+- EasyAddGames meldet "Das Paket ist beschädigt": Das Paket noch einmal vom PC kopieren.
+- EasyAddGames meldet "Das ist kein Paket von EasyAmigaHDF": Ein normales LHA-Archiv zuerst im Tab "ADD NEW Games" in ein Paket umwandeln.
+- Die CF-Karte erscheint nicht: Neu einstecken, dann `Programs/CF-Karte/CF-Info` starten. Die Karte muss mit FAT32 oder FAT16 formatiert sein.
 - Eine Demo fehlt in der Liste: In ihrer Schublade liegen mehrere Programme und keines hat ein Icon. Benenn die Schublade wie das Programm, das starten soll.
 - ClassicWB meldet "Datenträger RAM Disk ist voll": Der Amiga hat zu wenig Speicher. Die normale Workbench nehmen oder Speicher nachrüsten.
 
@@ -446,6 +600,6 @@ Der Quellcode liegt im Ordner [quellcode](quellcode) und steht unter der [MIT-Li
 
 ## Danke
 
-An Henrik Nørfjand Stengaard für die Hst-Bibliotheken, ohne die es das Tool nicht gäbe. An Michiel Pelt und Toni Wilen für PFS3, an Till Harbaum für den NanoMig, an Bloodwych für ClassicWB, an Zetr0 für AGLaunch, an MrV2K für die WHDLoad-Database, an Michal Schulz für Emu68 und an die Autoren der Amiga-Programme. Die Idee kam vom Amiga Imager für den Mac von Thomas Luebker. Von dort und vom Emu68 Hatcher von rootrootde stammen auch die Prüfsummen, die Reihenfolge der Disketten und ein Teil der Paketliste. Programmiert mit Hilfe außerirdischer Intelligenz.
+An Henrik Nørfjand Stengaard für die Hst-Bibliotheken, ohne die es das Tool nicht gäbe. An Michiel Pelt und Toni Wilen für PFS3, an Till Harbaum für den NanoMig, an Bloodwych für ClassicWB, an Zetr0 für AGLaunch, an MrV2K für die WHDLoad-Database, an Michal Schulz für Emu68, an Torsten Jager, Paul Carter und Jaroslav Pulchart für fat95 und den CF-Treiber und an die Autoren der Amiga-Programme. Die Idee kam vom Amiga Imager für den Mac von Thomas Luebker. Von dort und vom Emu68 Hatcher von rootrootde stammen auch die Prüfsummen, die Reihenfolge der Disketten und ein Teil der Paketliste. Programmiert mit Hilfe außerirdischer Intelligenz.
 
 AmigaOS ist Software von Hyperion Entertainment. Dieses Projekt hat mit Hyperion nichts zu tun.

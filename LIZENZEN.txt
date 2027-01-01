@@ -146,6 +146,7 @@ sntp (Patrik Axelsson): nicht enthalten, das Tool lädt es aus dem Aminet.
 IBrowse (Stefan Burström, Oliver Roberts und andere): nicht enthalten, das Tool lädt es von ibrowse-dev.net. Shareware, den Key gibt es dort.
 AmiSSL (AmiSSL Open Source Team): nicht enthalten, das Tool lädt es von GitHub.
 OpenURL (openurl.library Open Source Team): nicht enthalten, das Tool lädt es aus dem Aminet.
+compactflash.device (Torsten Jager, Paul Carter, Jaroslav Pulchart, LGPL 2.1, https://github.com/pulchart/cfd): nicht enthalten, das Tool lädt es.
 NoClick (Patrik Axelsson): nicht enthalten, das Tool lädt es aus dem Aminet.
 EmuControl (Michal Schulz, Teil von Emu68-tools): nicht enthalten, das Tool lädt es von GitHub.
 WHDLoad-Database (MrV2K): nicht enthalten, das Tool lädt sie von GitHub.
