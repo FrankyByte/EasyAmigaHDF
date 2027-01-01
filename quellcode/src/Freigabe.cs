@@ -12,7 +12,7 @@ namespace EasyAmigaHdf
         public string Host = "", Share = "", User = "", Key = "";
         const string Dev = "SMB0", Ok = "Verbunden. Das Laufwerk liegt auf der Workbench.";
 
-        public static readonly Package Handler = new Package { Key = "smb2fs", Name = "smb2fs (Netzlaufwerke)", Files = new[] { "smb2fs.m68k-amigaos.lha" }, DefaultUrl = "https://aminet.net/disk/misc/smb2fs.m68k-amigaos.lha", Ok = n => n.Find("smb2fs/L/smb2-handler.020") != null };
+        public static readonly Package Handler = new Package { Key = "smb2fs", Name = L.T("smb2fs (Netzlaufwerke)"), Files = new[] { "smb2fs.m68k-amigaos.lha" }, DefaultUrl = "https://aminet.net/disk/misc/smb2fs.m68k-amigaos.lha", Ok = n => n.Find("smb2fs/L/smb2-handler.020") != null };
         public static readonly Package Box = new Package { Key = "filesysbox", Name = "filesysbox.library", Files = new[] { "filesysbox.m68k-amigaos.lha" }, DefaultUrl = "https://aminet.net/util/libs/filesysbox.m68k-amigaos.lha", Ok = n => n.Find("filesysbox/Libs/filesysbox.library.020") != null && n.Find("filesysbox/C/FbxDismount") != null };
 
         /// <summary>Macht aus Eingaben wie \\192.168.1.5\Daten oder smb://nas/Daten Rechner und Freigabe.</summary>
@@ -25,12 +25,12 @@ namespace EasyAmigaHdf
         /// <summary>null, wenn alles passt.</summary>
         public string Check()
         {
-            if (Host == "") return "Bitte die IP-Adresse vom PC oder NAS eintragen.";
-            if (!Regex.IsMatch(Host, @"^[A-Za-z0-9._-]+(:\d+)?$")) return "Die IP-Adresse vom Netzlaufwerk stimmt nicht.";
-            if (Share.Trim('/', '\\') == "") return "Bitte den Namen der Freigabe eintragen.";
-            if (Share.Any(c => c < 32 || c > 255 || "\"*:;<>|?@%".IndexOf(c) >= 0)) return "Im Namen der Freigabe ist ein Zeichen, das nicht geht.";
-            if (User.Any(c => c < 32 || c > 255 || "\"*;".IndexOf(c) >= 0)) return "Im Nutzernamen ist ein Zeichen, das nicht geht.";
-            return User == "" && Key != "" ? "Zum Passwort fehlt der Nutzer." : null;
+            if (Host == "") return L.T("Bitte die IP-Adresse vom PC oder NAS eintragen.");
+            if (!Regex.IsMatch(Host, @"^[A-Za-z0-9._-]+(:\d+)?$")) return L.T("Die IP-Adresse vom Netzlaufwerk stimmt nicht.");
+            if (Share.Trim('/', '\\') == "") return L.T("Bitte den Namen der Freigabe eintragen.");
+            if (Share.Any(c => c < 32 || c > 255 || "\"*:;<>|?@%".IndexOf(c) >= 0)) return L.T("Im Namen der Freigabe ist ein Zeichen, das nicht geht.");
+            if (User.Any(c => c < 32 || c > 255 || "\"*;".IndexOf(c) >= 0)) return L.T("Im Nutzernamen ist ein Zeichen, das nicht geht.");
+            return User == "" && Key != "" ? L.T("Zum Passwort fehlt der Nutzer.") : null;
         }
 
         /// <summary>NTLM-Hash (MD4 über das Passwort in UTF-16). Den nimmt smb2-handler anstelle vom Passwort.</summary>
@@ -71,7 +71,7 @@ namespace EasyAmigaHdf
             s.MakeDir("Libs").Put(c.Open(Addon.Req).Find("reqtools.library"));   // fragt nach dem Passwort, wenn keins eingetragen ist
             var dd = s.MakeDir("Storage/DOSDrivers"); dd.PutText(Dev, MountText);
             var ic = new[] { "Devs/DOSDrivers/PIPE.info", "Storage/DOSDrivers/PIPE.info", "Prefs/Env-Archive/Sys/def_project.info", "Utilities/Clock.info" }.Select(p => s.Find(p)).FirstOrDefault(n => n != null);
-            if (ic == null) throw new UserException("Für das Netzlaufwerk fehlt ein Icon auf der Workbench-Diskette.");
+            if (ic == null) throw new UserException(L.T("Für das Netzlaufwerk fehlt ein Icon auf der Workbench-Diskette."));
             dd.Put(new Node { Name = Dev + ".info", Data = Picasso.ToolTypes(ic.Data, new List<string> { "STARTUP=" + f.Args() }, "C:Mount") }); AddonContext.FreePosition(dd.Find(Dev + ".info"));
             s.MakeDir("S").PutText("Netzlaufwerk-Start",
                 "; Netzlaufwerk verbinden (EasyAmigaHDF)\nFailAt 30\nC:GetNetStatus >NIL: CHECK=INTERFACES,DEFAULTROUTE\nIf WARN\n  Execute S:WLAN-Start\nEndIf\n" +

@@ -20,18 +20,18 @@ namespace EasyAmigaHdf
         public static Node Read(byte[] d, Func<string, bool> want = null)
         {
             try { return ReadAll(d, want); }
-            catch (Exception e) when (e is IndexOutOfRangeException || e is ArgumentException || e is OverflowException) { throw new InvalidDataException("Die ZIP-Datei ist beschädigt."); }
+            catch (Exception e) when (e is IndexOutOfRangeException || e is ArgumentException || e is OverflowException) { throw new InvalidDataException(L.T("Die ZIP-Datei ist beschädigt.")); }
         }
 
         static Node ReadAll(byte[] d, Func<string, bool> want)
         {
             var end = d.Length - 22;
             while (end >= 0 && U32(d, end) != 0x06054b50) end--;
-            if (end < 0) throw new InvalidDataException("Die ZIP-Datei ist unvollständig.");
+            if (end < 0) throw new InvalidDataException(L.T("Die ZIP-Datei ist unvollständig."));
             var root = Node.Dir(""); var p = (int)U32(d, end + 16);
             for (var i = U16(d, end + 10); i > 0; i--)
             {
-                if (U32(d, p) != 0x02014b50) throw new InvalidDataException("Die ZIP-Datei ist beschädigt.");
+                if (U32(d, p) != 0x02014b50) throw new InvalidDataException(L.T("Die ZIP-Datei ist beschädigt."));
                 int host = d[p + 5], method = U16(d, p + 10), time = U16(d, p + 12), day = U16(d, p + 14), packed = (int)U32(d, p + 20), size = (int)U32(d, p + 24);
                 int nl = U16(d, p + 28), xl = U16(d, p + 30), cl = U16(d, p + 32), at = (int)U32(d, p + 42); var attr = (int)(U32(d, p + 38) >> 16);
                 var name = Latin.GetString(d, p + 46, nl).Replace('\\', '/'); p += 46 + nl + xl + cl;
@@ -44,9 +44,9 @@ namespace EasyAmigaHdf
                 else if (method == 8)
                     using (var s = new DeflateStream(new MemoryStream(d, from, packed, false), CompressionMode.Decompress))
                         {
-                        for (int n = 0, r; n < size; n += r) if ((r = s.Read(b, n, size - n)) <= 0) throw new InvalidDataException("Die ZIP-Datei ist beschädigt.");
+                        for (int n = 0, r; n < size; n += r) if ((r = s.Read(b, n, size - n)) <= 0) throw new InvalidDataException(L.T("Die ZIP-Datei ist beschädigt."));
                     }
-                else throw new InvalidDataException("Unbekannte Packmethode in der ZIP-Datei.");
+                else throw new InvalidDataException(L.T("Unbekannte Packmethode in der ZIP-Datei."));
                 var f = new Node { Name = parts[parts.Length - 1], Data = b, Date = Date(day, time) };
                 if (host == 1) f.Bits = Bits(attr);
                 root.MakeDir(string.Join("/", parts.Take(parts.Length - 1))).Put(f);
@@ -121,7 +121,7 @@ namespace EasyAmigaHdf
         {
             var repo = await For(version).Open(places, log);
             var td = await Addon.Td22.Open(places, log);
-            log("Installiere ClassicWB " + version);
+            log(L.T("Installiere ClassicWB ") + version);
             var z = ZipFile.Read(Inner(repo).Data);
 
             // Teile, die nicht zu AmigaOS 3.2 passen (Liste aus dem Paket)
@@ -182,7 +182,7 @@ namespace EasyAmigaHdf
         static string Before(string t, string word, string ins)
         {
             var m = Regex.Match(t, @"^(?!\s*;).*\b" + word + @"\b.*$", RegexOptions.Multiline | RegexOptions.IgnoreCase);
-            if (!m.Success) throw new UserException("In der Startup-Sequence fehlt " + word + ". ClassicWB lässt sich so nicht einbauen.");
+            if (!m.Success) throw new UserException(L.T("In der Startup-Sequence fehlt ") + word + L.T(". ClassicWB lässt sich so nicht einbauen."));
             return t.Insert(m.Index, ins);
         }
 

@@ -144,13 +144,13 @@ namespace EasyAmigaHdf
         {
             var i = new Ini();
             i.Set("Downloads", Package.All.Select(p => new KeyValuePair<string, string>(p.Key, p.DefaultUrl)).ToList());
-            i.Write(f, "EasyAmigaHDF by FrankyByte: Adressen der Amiga-Programme\n" +
+            i.Write(f, L.T("EasyAmigaHDF by FrankyByte: Adressen der Amiga-Programme\n") +
                 "\n" +
-                "Stimmt eine Adresse nicht mehr, trage hier die neue ein und speichere die Datei.\n" +
-                "Im Tool danach auf \"Neu laden\" klicken oder es neu starten.\n" +
-                "Die Adresse muss direkt auf das Archiv zeigen (.lha, .lzx oder .zip), nicht auf eine Webseite.\n" +
-                "Ist ein Eintrag leer, nimmt das Tool seine eingebaute Adresse.\n" +
-                "Alles wieder wie am Anfang: diese Datei löschen, das Tool legt sie neu an.");
+                L.T("Stimmt eine Adresse nicht mehr, trage hier die neue ein und speichere die Datei.\n") +
+                L.T("Im Tool danach auf \"Neu laden\" klicken oder es neu starten.\n") +
+                L.T("Die Adresse muss direkt auf das Archiv zeigen (.lha, .lzx oder .zip), nicht auf eine Webseite.\n") +
+                L.T("Ist ein Eintrag leer, nimmt das Tool seine eingebaute Adresse.\n") +
+                L.T("Alles wieder wie am Anfang: diese Datei löschen, das Tool legt sie neu an."));
         }
     }
 }

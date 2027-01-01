@@ -11,7 +11,7 @@ namespace EasyAmigaHdf
             if (a[0] == "--karte-datei") // Test ohne echte Karte
             {
                 try { CardWriter.CheckHdf(a[1]); using (var d = new FileBlocks(a[2])) new CardWriter { Progress = (p, s) => { if (p % 10 == 0) Console.WriteLine(p + " " + s); } }.Run(a[1], d); return 0; }
-                catch (UserException e) { Console.WriteLine("FEHLER: " + e.Message); return 1; }
+                catch (UserException e) { Console.WriteLine(L.T("FEHLER: ") + e.Message); return 1; }
             }
             Downloads.Load();
             if (a[0] == "--paket") // Paket für EasyAddGames: ziel.lha, Unterordner oder -, dann Ordner und Archive
@@ -19,7 +19,7 @@ namespace EasyAmigaHdf
                 try { var db = SpieleDb.Load(Package.Places(null), Console.WriteLine).GetAwaiter().GetResult(); var own = SpieleEigene.Load(); var rows = Spiele.PreviewNew(System.Linq.Enumerable.Skip(a, 3), db, own, System.Threading.CancellationToken.None).GetAwaiter().GetResult();
                     foreach (var r in rows) Console.WriteLine((r.Broken ? "- " : "+ ") + r.Title + " | " + r.Genre + " | " + r.State + " | " + r.File);
                     Console.WriteLine(NewPage.Pack(System.Linq.Enumerable.ToList(System.Linq.Enumerable.Distinct(System.Linq.Enumerable.Select(System.Linq.Enumerable.Where(rows, r => !r.Broken), r => r.Path))), a[2] == "-" ? "" : a[2], a[1], db, own, System.Threading.CancellationToken.None, p => { }).GetAwaiter().GetResult() + " Spiele gepackt"); return 0; }
-                catch (UserException e) { Console.WriteLine("FEHLER: " + e.Message); return 1; }
+                catch (UserException e) { Console.WriteLine(L.T("FEHLER: ") + e.Message); return 1; }
             }
             if (a[0] == "--emu68-datei") // Test ohne echte Karte: Kartendatei, Gerät (0 bis 3), Kickstart, dazu Version (0, 1), HDMI (0 bis 10), Framethrower (aus, ein, c790, ganz)
             {
@@ -30,7 +30,7 @@ namespace EasyAmigaHdf
                     var f = a.Length > 6 ? a[6] : "aus"; var pic = new Picture { Hdmi = a.Length > 5 ? int.Parse(a[5]) : 0, On = f != "aus", C790 = f == "c790", Smooth = f != "ganz", Scan = f == "ein" ? 1 : 0 };
                     using (var d = new FileBlocks(a[1])) new CardWriter { Note = Console.WriteLine }.Run(Fat32.Build(d.Size, Emu68.Files(z, rom.Data, int.Parse(a[2]), pic, a.Length > 7 && a[7] != "fat" ? AgaStorm.Read(a[7]) : null, a.Length > 7, a.Length > 8 ? a[8] : null), "EMU68"), d); return 0;
                 }
-                catch (UserException e) { Console.WriteLine("FEHLER: " + e.Message); return 1; }
+                catch (UserException e) { Console.WriteLine(L.T("FEHLER: ") + e.Message); return 1; }
             }
             var b = new HdfBuilder { Log = Console.WriteLine };
             try
@@ -40,7 +40,7 @@ namespace EasyAmigaHdf
                     Opus = a.Length > 7, Lha = a.Length > 7, Whdload = a.Length > 7, KickFolder = a.Length > 8 ? a[8] : null, For = a.Length > 10 ? Dev(a[10]) : new Target(), Stack = a.Length > 14 ? int.Parse(a[14]) : 0, Ssid = a.Length > 15 ? a[15] : "", RoadshowPath = a.Length > 21 ? a[21] : "", WlanKey = a.Length > 16 ? a[16] : "", Share = a.Length > 20 ? new Freigabe { Host = a[17], Share = a[18], User = a[19], Key = a[20] } : new Freigabe(), AgaStormPath = a.Length > 13 ? AgaStorm.Locate(a[13], new string[0]) : null, Screen = a.Length > 11 ? int.Parse(a[11]) : 0, Uae = a.Length > 12 && a[12] == "uae", OldEmu68 = a.Length > 12 && a[12] == "alt", Addons = a.Length > 9 ? new System.Collections.Generic.List<string>(a[9].Split(',')) : new System.Collections.Generic.List<string>() }).GetAwaiter().GetResult();
                 return 0;
             }
-            catch (UserException e) { Console.WriteLine("FEHLER: " + e.Message); return 1; }
+            catch (UserException e) { Console.WriteLine(L.T("FEHLER: ") + e.Message); return 1; }
         }
     }
 }

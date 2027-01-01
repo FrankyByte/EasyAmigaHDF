@@ -290,3 +290,7 @@ AGA-STORM von Astair86 (GPL 2, lädst du selbst)
 WLAN-Treiber von Michal Schulz, WirelessManager von Neil Cafferkey, WaitUntilConnected von Philippe Carpentier, AmiTCP_NG von Andy Taylor (GPL 2), Roadshow von Olaf Barthel (werden geladen, sind nicht enthalten)
 CPU-Bibliotheken von Thomas Richter (werden geladen, sind nicht enthalten)
 Die Lizenztexte liegen in der Datei LIZENZEN.txt.
+
+Sprache
+
+Oben rechts stellst du die Sprache vom Tool ein: Deutsch, English oder Plattdüütsch. Das Tool startet dafür einmal neu, deine Einstellungen bleiben. Das AmigaOS auf der Festplatte bleibt deutsch.

@@ -10,7 +10,7 @@ namespace EasyAmigaHdf
     {
         // Auswahl für die Workbench. Erster Eintrag: Grafikkarte ist da, die Workbench bleibt aber auf dem Amiga-Bild.
         public static readonly string[] Screens = { "amiga", "800x600", "960x540", "1024x768", "1280x720", "1280x1024", "1366x768", "1600x900", "1920x1080" };
-        public static readonly string[] ScreenNames = Screens.Select((s, i) => i == 0 ? "Amiga-Monitor" : "HDMI " + s).ToArray();
+        public static readonly string[] ScreenNames = Screens.Select((s, i) => i == 0 ? L.T("Amiga-Monitor") : "HDMI " + s).ToArray();
         public const int Standard = 0;
 
         public static readonly Package P96 = new Package { Key = "Picasso96", Name = "Picasso96", Files = new[] { "Picasso96.lha" }, DefaultUrl = "https://aminet.net/driver/video/Picasso96.lha", Ok = n => n.Find("Picasso96Install/Libs/Picasso96/rtg.library") != null && n.Find("Picasso96Install/Devs/Monitors/Picasso96.info") != null };
@@ -131,7 +131,7 @@ namespace EasyAmigaHdf
         public static byte[] ToolTypes(byte[] icon, List<string> types, string tool = null)
         {
             Func<int, int> w = o => icon[o] << 8 | icon[o + 1]; Func<int, uint> l = o => (uint)w(o) << 16 | (uint)w(o + 2);
-            if (icon.Length < 78 || w(0) != 0xE310) throw new UserException("Das Icon hat ein unbekanntes Format.");
+            if (icon.Length < 78 || w(0) != 0xE310) throw new UserException(L.T("Das Icon hat ein unbekanntes Format."));
             var p = 78; if (l(66) != 0) p += 56;
             foreach (var g in new[] { 22, 26 }) if (l(g) != 0) p += 20 + (l(p + 10) == 0 ? 0 : (w(p + 4) + 15) / 16 * 2 * w(p + 6) * w(p + 8));
             var front = p; if (l(50) != 0) p += 4 + (int)l(p);           // Standardprogramm

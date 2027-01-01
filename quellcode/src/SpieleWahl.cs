@@ -74,23 +74,23 @@ namespace EasyAmigaHdf
 
         public SpieleWahl(Font font, SpieleDb d, Spiele.Row r, bool own)
         {
-            db = d; Font = font; Text = "Spiel zuordnen: " + r.File; ClientSize = new Size(820, 500); FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = ShowInTaskbar = false; StartPosition = FormStartPosition.CenterParent;
+            db = d; Font = font; Text = L.T("Spiel zuordnen: ") + r.File; ClientSize = new Size(820, 500); FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = ShowInTaskbar = false; StartPosition = FormStartPosition.CenterParent;
             Action<Control, int, int, int, int> at = (c, x, y, w, h) => { c.SetBounds(x, y, w, h); Controls.Add(c); }; Action<string, int, int> lab = (t, x, y) => Controls.Add(new Label { Text = t, AutoSize = true, Location = new Point(x, y) });
-            lab("In der Datenbank suchen:", 14, 17); at(find, 170, 14, 636, 23);
+            lab(L.T("In der Datenbank suchen:"), 14, 17); at(find, 170, 14, 636, 23);
             lv.View = View.Details; lv.FullRowSelect = true; lv.HideSelection = false; lv.MultiSelect = false; at(lv, 14, 46, 792, 270);
-            foreach (var c in new[] { new { t = "Titel", w = 330 }, new { t = "Genre", w = 100 }, new { t = "Jahr", w = 45 }, new { t = "Spieler", w = 55 }, new { t = "Chipsatz", w = 65 }, new { t = "Archiv in der Sammlung", w = 172 } }) lv.Columns.Add(c.t, c.w);
-            lab(db == null ? "Die Datenbank ist nicht geladen. Du kannst die Angaben hier selbst eintragen." : "Ein Spiel anklicken übernimmt die Angaben nach unten. Dort kannst du alles ändern oder ganz selbst eintragen.", 14, 326);
-            lab("Titel in iGame:", 14, 359); at(title, 110, 356, 420, 23); lab("Genre:", 550, 359); at(genre, 606, 356, 200, 23);
-            lab("Jahr:", 14, 393); at(year, 110, 390, 70, 23); lab("Spieler:", 200, 393); at(players, 254, 390, 50, 23); lab("Chipsatz:", 330, 393); at(chip, 396, 390, 134, 23);
-            var itch = new LinkLabel { Text = "Meine Sammlung bei itch.io öffnen", AutoSize = true, Location = new Point(550, 393) }; Controls.Add(itch); itch.LinkClicked += (s, e) => NewPage.Itch();
+            foreach (var c in new[] { new { t = L.T("Titel"), w = 330 }, new { t = "Genre", w = 100 }, new { t = L.T("Jahr"), w = 45 }, new { t = L.T("Spieler"), w = 55 }, new { t = L.T("Chipsatz"), w = 65 }, new { t = L.T("Archiv in der Sammlung"), w = 172 } }) lv.Columns.Add(c.t, c.w);
+            lab(db == null ? L.T("Die Datenbank ist nicht geladen. Du kannst die Angaben hier selbst eintragen.") : L.T("Ein Spiel anklicken übernimmt die Angaben nach unten. Dort kannst du alles ändern oder ganz selbst eintragen."), 14, 326);
+            lab(L.T("Titel in iGame:"), 14, 359); at(title, 110, 356, 420, 23); lab("Genre:", 550, 359); at(genre, 606, 356, 200, 23);
+            lab(L.T("Jahr:"), 14, 393); at(year, 110, 390, 70, 23); lab(L.T("Spieler:"), 200, 393); at(players, 254, 390, 50, 23); lab(L.T("Chipsatz:"), 330, 393); at(chip, 396, 390, 134, 23);
+            var itch = new LinkLabel { Text = L.T("Meine Sammlung bei itch.io öffnen"), AutoSize = true, Location = new Point(550, 393) }; Controls.Add(itch); itch.LinkClicked += (s, e) => NewPage.Itch();
             genre.Items.AddRange(SpieleDb.Genres); chip.Items.AddRange(new[] { "", "OCS", "ECS", "AGA" });
-            var ok = new Button { Text = "Übernehmen", UseVisualStyleBackColor = true }; var no = new Button { Text = "Abbrechen", DialogResult = DialogResult.Cancel, UseVisualStyleBackColor = true }; at(ok, 590, 450, 110, 34); at(no, 706, 450, 100, 34);
-            if (own) { var del = new Button { Text = "Meine Zuordnung löschen", UseVisualStyleBackColor = true }; at(del, 14, 450, 180, 34); del.Click += (s, e) => { Forget = true; DialogResult = DialogResult.OK; }; }
+            var ok = new Button { Text = L.T("Übernehmen"), UseVisualStyleBackColor = true }; var no = new Button { Text = L.T("Abbrechen"), DialogResult = DialogResult.Cancel, UseVisualStyleBackColor = true }; at(ok, 590, 450, 110, 34); at(no, 706, 450, 100, 34);
+            if (own) { var del = new Button { Text = L.T("Meine Zuordnung löschen"), UseVisualStyleBackColor = true }; at(del, 14, 450, 180, 34); del.Click += (s, e) => { Forget = true; DialogResult = DialogResult.OK; }; }
             CancelButton = no; AcceptButton = ok;
             Fill(new SpieleDb.Game { Title = r.Title, Genre = r.Genre, Year = r.Year, Players = r.Players, Chipset = r.Chipset }); from = null;
             ok.Click += (s, e) =>
             {
-                var t = title.Text.Trim(); if (t == "") { MessageBox.Show(this, "Der Titel fehlt noch.", Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+                var t = title.Text.Trim(); if (t == "") { MessageBox.Show(this, L.T("Der Titel fehlt noch."), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
                 Result = new SpieleDb.Game { Title = t, Genre = genre.Text.Trim(), Year = (int)year.Value, Players = (int)players.Value, Chipset = chip.Text.Trim(), By = from == null ? "" : from.By, Lemon = from == null ? "" : from.Lemon, Hol = from == null ? "" : from.Hol, Pouet = from == null ? "" : from.Pouet }; DialogResult = DialogResult.OK;
             };
             lv.SelectedIndexChanged += (s, e) => { if (lv.SelectedItems.Count > 0) Fill((SpieleDb.Game)lv.SelectedItems[0].Tag); };

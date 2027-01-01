@@ -88,15 +88,15 @@ namespace EasyAmigaHdf
         public static async Task<Node> Build(List<DiskInfo> disks, bool glowIcons, Action<string> log, Action<int> progress)
         {
             var missing = disks.Where(d => d.Needed && d.Path == null).Select(d => d.Volume).ToList();
-            if (missing.Count > 0) throw new UserException("Es fehlen Disketten: " + string.Join(", ", missing));
+            if (missing.Count > 0) throw new UserException(L.T("Es fehlen Disketten: ") + string.Join(", ", missing));
             if (glowIcons && disks.First(x => x.Volume == "GlowIcons3.2").Path == null)
-                throw new UserException("Für die bunten Symbole fehlt die Diskette GlowIcons3.2.");
+                throw new UserException(L.T("Für die bunten Symbole fehlt die Diskette GlowIcons3.2."));
 
             var d = new Dictionary<string, Node>();
             var have = disks.Where(x => x.Path != null).ToList();
             for (int i = 0; i < have.Count; i++)
             {
-                log("Lese " + have[i].Volume);
+                log(L.T("Lese ") + have[i].Volume);
                 d[have[i].Volume] = await Adf.Read(File.ReadAllBytes(have[i].Path));
                 progress(100 * (i + 1) / have.Count);
             }
@@ -104,7 +104,7 @@ namespace EasyAmigaHdf
             Func<string, string, Node> get = (disk, path) =>
             {
                 var n = path == "" ? d[disk] : d[disk].Find(path);
-                if (n == null) throw new UserException("Auf der Diskette " + disk + " fehlt " + path + ".");
+                if (n == null) throw new UserException(L.T("Auf der Diskette ") + disk + L.T(" fehlt ") + path + ".");
                 return n;
             };
             Func<Node, bool> noDiskInfo = n => !Is(n, "Disk.info");
@@ -117,7 +117,7 @@ namespace EasyAmigaHdf
                 t.MakeDir(s);
 
             // ---------- 3.2 ----------
-            log("Installiere AmigaOS 3.2");
+            log(L.T("Installiere AmigaOS 3.2"));
             t.MakeDir("Tools").Merge(get("Install3.2", "HDTools"), n => n.Name.StartsWith("hd", StringComparison.OrdinalIgnoreCase));
             t.MakeDir("System").Put(get("Install3.2", "Installer"));
             t.MakeDir("C").Put(get("Install3.2", "Installer"));   // viele Installationen (auch AGA-STORM) suchen ihn dort
@@ -170,7 +170,7 @@ namespace EasyAmigaHdf
                     foreach (var p in new[] { "Devs", "L", "Libs" }) t.MakeDir(p).Merge(get(m, p));
                     mods++;
                 }
-            if (mods == 0) log("Hinweis: keine Modul-Disketten gefunden. Die HDF braucht dann ein Kickstart 3.2.3.");
+            if (mods == 0) log(L.T("Hinweis: keine Modul-Disketten gefunden. Die HDF braucht dann ein Kickstart 3.2.3."));
 
             // PAL-Monitor aktivieren
             foreach (var f in new[] { "PAL", "PAL.info" })
@@ -180,7 +180,7 @@ namespace EasyAmigaHdf
             }
 
             // ---------- 3.2.3 ----------
-            log("Installiere Update 3.2.3");
+            log(L.T("Installiere Update 3.2.3"));
             t.Remove("Tools/TextEditFileTypes/Default4Types");
             foreach (var disk in new[] { "Update3.2.3", "Classes3.2.3", "Extras3.2.3" })
                 foreach (var dir in UpdateDirs)
@@ -202,7 +202,7 @@ namespace EasyAmigaHdf
                 }
 
             // ---------- Deutsch ----------
-            log("Stelle Sprache und Tastatur auf Deutsch");
+            log(L.T("Stelle Sprache und Tastatur auf Deutsch"));
             var sys = t.MakeDir("Prefs/Env-Archive/Sys");
             sys.Put(new Node { Name = "locale.prefs", Data = LocalePrefs(get("Locale", "Countries/deutschland.country").Data) });
             sys.Put(new Node { Name = "input.prefs", Data = InputPrefs("d") });
@@ -226,7 +226,7 @@ namespace EasyAmigaHdf
         private static Node get2(Node t, string p)
         {
             var n = t.Find(p);
-            if (n == null) throw new UserException("Datei fehlt nach dem Kopieren: " + p);
+            if (n == null) throw new UserException(L.T("Datei fehlt nach dem Kopieren: ") + p);
             return n;
         }
 
@@ -294,7 +294,7 @@ namespace EasyAmigaHdf
                 }
                 p += 8 + len + (len & 1);
             }
-            throw new UserException("Die Datei deutschland.country auf der Locale-Diskette ist beschädigt.");
+            throw new UserException(L.T("Die Datei deutschland.country auf der Locale-Diskette ist beschädigt."));
         }
 
         private static byte[] InputPrefs(string keymap)

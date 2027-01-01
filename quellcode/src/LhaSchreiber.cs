@@ -21,9 +21,9 @@ namespace EasyAmigaHdf
         {
             var all = new List<File_>(); var start = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
             Collect(games, "", new HashSet<string>(items.Select(i => i.Dir), StringComparer.OrdinalIgnoreCase), all, start);
-            var bad = all.FirstOrDefault(f => Head(f).Length > 255); if (bad != null) throw new UserException("Der Pfad ist zu lang für ein LHA-Archiv:\n" + bad.Name);
+            var bad = all.FirstOrDefault(f => Head(f).Length > 255); if (bad != null) throw new UserException(L.T("Der Pfad ist zu lang für ein LHA-Archiv:\n") + bad.Name);
             var at = new long[all.Count + 1]; for (var i = 0; i < all.Count; i++) at[i + 1] = at[i] + Head(all[i]).Length + all[i].Size;
-            if (at[all.Count] > 2000000000) throw new UserException("Das Paket wäre größer als 2 GB, das kann der Amiga nicht lesen. Nimm weniger Spiele auf einmal.");
+            if (at[all.Count] > 2000000000) throw new UserException(L.T("Das Paket wäre größer als 2 GB, das kann der Amiga nicht lesen. Nimm weniger Spiele auf einmal."));
             var b = new StringBuilder(ListHead + "\n"); Func<string, string> c = s => (s ?? "").Replace('\t', ' ').Replace('\n', ' ');
             foreach (var g in items)
             {
@@ -45,7 +45,7 @@ namespace EasyAmigaHdf
                             s.Position = f.Node.HostPath == null ? 0 : f.Node.HostOffset;
                             for (int r; size < f.Size && (r = s.Read(buf, 0, (int)Math.Min(buf.Length, f.Size - size))) > 0; size += r, done += r) { o.Write(buf, 0, r); crc = Crc(crc, buf, r); progress((int)(done * 100 / total)); }
                         }
-                        if (size != f.Size) throw new IOException("Die Datei hat sich beim Lesen geändert: " + f.Name);
+                        if (size != f.Size) throw new IOException(L.T("Die Datei hat sich beim Lesen geändert: ") + f.Name);
                         h[h.Length - 2] = (byte)crc; h[h.Length - 1] = (byte)(crc >> 8); h[1] = Sum(h); var end = o.Position; o.Position = pos; o.Write(h, 0, h.Length); o.Position = end;
                     }
                     o.WriteByte(0);

@@ -41,33 +41,33 @@ namespace EasyAmigaHdf
         public NewPage(Font font, ToolTip tip) : base("ADD NEW Games")
         {
             Font = font; BackColor = Grey;
-            var g1 = Box("1  Neue Spiele holen", 8, 6, 1112, 84);
-            Btn(g1, bDir, "Ordner ...", 14, 24, 110, 27); Btn(g1, bFile, "Archive ...", 130, 24, 110, 27); Btn(g1, bClear, "Liste leeren", 246, 24, 110, 27);
-            Note(g1, "Zum Beispiel frisch gekaufte Spiele von itch.io. Ordner und Archive (LHA, LZX, ZIP) kannst du auch hierher ziehen. Mehrmals holen geht, alles kommt in dieselbe Liste.", 370, 20, 730, 34);
-            Note(g1, "Geht mit WHDLoad-Spielen und mit Spielen, die einfach als Programm starten. Reine Disketten (ADF) gehen nicht.", 14, 58, 850, 18);
-            var itch = new LinkLabel { Text = "Meine Sammlung bei itch.io öffnen" }; Place(g1, itch, 880, 58, 220, 18); itch.TextAlign = ContentAlignment.TopRight; itch.LinkClicked += (s, e) => Itch();
-            tip.SetToolTip(bDir, "Ein Ordner mit einem oder mehreren Spielen, Unterordner werden mit gelesen."); tip.SetToolTip(bFile, "Ein oder mehrere Archive auswählen.");
+            var g1 = Box(L.T("1  Neue Spiele holen"), 8, 6, 1112, 84);
+            Btn(g1, bDir, L.T("Ordner ..."), 14, 24, 110, 27); Btn(g1, bFile, L.T("Archive ..."), 130, 24, 110, 27); Btn(g1, bClear, L.T("Liste leeren"), 246, 24, 110, 27);
+            Note(g1, L.T("Zum Beispiel frisch gekaufte Spiele von itch.io. Ordner und Archive (LHA, LZX, ZIP) kannst du auch hierher ziehen. Mehrmals holen geht, alles kommt in dieselbe Liste."), 370, 20, 730, 34);
+            Note(g1, L.T("Geht mit WHDLoad-Spielen und mit Spielen, die einfach als Programm starten. Reine Disketten (ADF) gehen nicht."), 14, 58, 850, 18);
+            var itch = new LinkLabel { Text = L.T("Meine Sammlung bei itch.io öffnen") }; Place(g1, itch, 880, 58, 220, 18); itch.TextAlign = ContentAlignment.TopRight; itch.LinkClicked += (s, e) => Itch();
+            tip.SetToolTip(bDir, L.T("Ein Ordner mit einem oder mehreren Spielen, Unterordner werden mit gelesen.")); tip.SetToolTip(bFile, L.T("Ein oder mehrere Archive auswählen."));
 
-            var g2 = Box("2  Auswählen und bearbeiten", 8, 94, 1112, 378);
+            var g2 = Box(L.T("2  Auswählen und bearbeiten"), 8, 94, 1112, 378);
             Place(g2, lState, 14, 26, 560, 20); lState.AutoEllipsis = true;
-            Btn(g2, bEdit, "Bearbeiten ...", 584, 21, 104, 27); Btn(g2, bFav, "Favorit", 694, 21, 80, 27); Btn(g2, bBought, "Gekauft", 780, 21, 80, 27); Btn(g2, bAll, "Alle ankreuzen", 866, 21, 120, 27); Btn(g2, bNone, "Keins", 992, 21, 106, 27);
+            Btn(g2, bEdit, L.T("Bearbeiten ..."), 584, 21, 104, 27); Btn(g2, bFav, L.T("Favorit"), 694, 21, 80, 27); Btn(g2, bBought, L.T("Gekauft"), 780, 21, 80, 27); Btn(g2, bAll, L.T("Alle ankreuzen"), 866, 21, 120, 27); Btn(g2, bNone, L.T("Keins"), 992, 21, 106, 27);
             lv.View = View.Details; lv.CheckBoxes = true; lv.FullRowSelect = true; lv.HideSelection = false; lv.ShowItemToolTips = true; lv.SmallImageList = MainForm.Star(); Place(g2, lv, 14, 54, 1084, 312);
-            foreach (var c in new[] { new { t = "Titel am Amiga", w = 300 }, new { t = "Genre", w = 110 }, new { t = "Jahr", w = 50 }, new { t = "Spieler", w = 60 }, new { t = "Chipsatz", w = 70 }, new { t = "Gekauft", w = 84 }, new { t = "Angaben", w = 176 }, new { t = "Archiv oder Ordner", w = 206 } }) lv.Columns.Add(c.t, c.w);
-            tip.SetToolTip(bFav, "Macht die markierten Spiele zu Favoriten oder nimmt sie wieder heraus. Geht auch mit der Leertaste."); tip.SetToolTip(bBought, "Merkt sich die markierten Spiele als gekauft, mit dem heutigen Datum.\nIm Tab GAMES kannst du danach filtern.");
+            foreach (var c in new[] { new { t = L.T("Titel am Amiga"), w = 300 }, new { t = "Genre", w = 110 }, new { t = L.T("Jahr"), w = 50 }, new { t = L.T("Spieler"), w = 60 }, new { t = L.T("Chipsatz"), w = 70 }, new { t = L.T("Gekauft"), w = 84 }, new { t = L.T("Angaben"), w = 176 }, new { t = L.T("Archiv oder Ordner"), w = 206 } }) lv.Columns.Add(c.t, c.w);
+            tip.SetToolTip(bFav, L.T("Macht die markierten Spiele zu Favoriten oder nimmt sie wieder heraus. Geht auch mit der Leertaste.")); tip.SetToolTip(bBought, L.T("Merkt sich die markierten Spiele als gekauft, mit dem heutigen Datum.\nIm Tab GAMES kannst du danach filtern."));
 
-            var g3 = Box("3  Am PC ablegen", 8, 476, 550, 120);
-            Lab(g3, "Unterordner:", 14, 29); cSub.DropDownStyle = ComboBoxStyle.DropDown; cSub.MaxLength = 60; cSub.Text = BoughtDir; Place(g3, cSub, 104, 26, 210, 23); Btn(g3, bCopy, "In den Spiele-Ordner kopieren", 326, 23, 210, 30);
+            var g3 = Box(L.T("3  Am PC ablegen"), 8, 476, 550, 120);
+            Lab(g3, L.T("Unterordner:"), 14, 29); cSub.DropDownStyle = ComboBoxStyle.DropDown; cSub.MaxLength = 60; cSub.Text = BoughtDir; Place(g3, cSub, 104, 26, 210, 23); Btn(g3, bCopy, L.T("In den Spiele-Ordner kopieren"), 326, 23, 210, 30);
             Place(g3, lDest, 14, 60, 522, 50); lDest.ForeColor = Dim;
-            tip.SetToolTip(cSub, "Unterordner im Ordner mit Spielen aus dem Tab GAMES. Auswählen oder einen neuen Namen eintippen. Leer: direkt hinein.\nAm Amiga heißt die Schublade genauso, auch im LHA-Paket.");
-            var g4 = Box("4  Für den Amiga", 570, 476, 550, 120);
-            Btn(g4, bLha, "Als LHA exportieren ...", 326, 23, 210, 30); Note(g4, "Ein Paket für EasyAddGames.", 14, 29, 300, 20);
-            Note(g4, "Die LHA-Datei aufs Netzlaufwerk, die SD-Karte oder eine CF-Karte legen und am Amiga in EasyAddGames auswählen. Es prüft das Paket, kopiert die Spiele und trägt sie in iGame und AGLaunch ein.", 14, 60, 522, 50);
+            tip.SetToolTip(cSub, L.T("Unterordner im Ordner mit Spielen aus dem Tab GAMES. Auswählen oder einen neuen Namen eintippen. Leer: direkt hinein.\nAm Amiga heißt die Schublade genauso, auch im LHA-Paket."));
+            var g4 = Box(L.T("4  Für den Amiga"), 570, 476, 550, 120);
+            Btn(g4, bLha, L.T("Als LHA exportieren ..."), 326, 23, 210, 30); Note(g4, L.T("Ein Paket für EasyAddGames."), 14, 29, 300, 20);
+            Note(g4, L.T("Die LHA-Datei aufs Netzlaufwerk, die SD-Karte oder eine CF-Karte legen und am Amiga in EasyAddGames auswählen. Es prüft das Paket, kopiert die Spiele und trägt sie in iGame und AGLaunch ein."), 14, 60, 522, 50);
 
-            Btn(this, bBack, "Zurück zur Festplatte", 8, 604, 200, 40); bBack.Click += (s, e) => { if (running != null) running.Cancel(); else if (Back != null) Back(); };
-            Note(this, "Haken: kommt mit. Doppelklick: Titel, Genre und Jahr ändern. Das Tool merkt sich alles in Spiele.ini, also gilt es später auch im Tab GAMES.\nDie Originale bleiben, wo sie sind, es wird nur kopiert.", 220, 604, 896, 34); Place(this, bar, 220, 640, 900, 10); bar.Visible = false;
+            Btn(this, bBack, L.T("Zurück zur Festplatte"), 8, 604, 200, 40); bBack.Click += (s, e) => { if (running != null) running.Cancel(); else if (Back != null) Back(); };
+            Note(this, L.T("Haken: kommt mit. Doppelklick: Titel, Genre und Jahr ändern. Das Tool merkt sich alles in Spiele.ini, also gilt es später auch im Tab GAMES.\nDie Originale bleiben, wo sie sind, es wird nur kopiert."), 220, 604, 896, 34); Place(this, bar, 220, 640, 900, 10); bar.Visible = false;
 
-            bDir.Click += (s, e) => { using (var d = new FolderBrowserDialog { Description = "Ordner mit neuen Spielen", ShowNewFolderButton = false, SelectedPath = Directory.Exists(lastDir) ? lastDir : "" }) if (d.ShowDialog(FindForm()) == DialogResult.OK) { lastDir = d.SelectedPath; Add(new[] { d.SelectedPath }); } };
-            bFile.Click += (s, e) => { using (var d = new OpenFileDialog { Title = "Archive mit neuen Spielen", Multiselect = true, Filter = "Archive (*.lha;*.lzx;*.zip)|*.lha;*.lzh;*.lzx;*.zip" }) if (d.ShowDialog(FindForm()) == DialogResult.OK) Add(d.FileNames); };
+            bDir.Click += (s, e) => { using (var d = new FolderBrowserDialog { Description = L.T("Ordner mit neuen Spielen"), ShowNewFolderButton = false, SelectedPath = Directory.Exists(lastDir) ? lastDir : "" }) if (d.ShowDialog(FindForm()) == DialogResult.OK) { lastDir = d.SelectedPath; Add(new[] { d.SelectedPath }); } };
+            bFile.Click += (s, e) => { using (var d = new OpenFileDialog { Title = L.T("Archive mit neuen Spielen"), Multiselect = true, Filter = L.T("Archive (*.lha;*.lzx;*.zip)|*.lha;*.lzh;*.lzx;*.zip") }) if (d.ShowDialog(FindForm()) == DialogResult.OK) Add(d.FileNames); };
             bClear.Click += (s, e) => { sources.Clear(); off.Clear(); readNo++; rows = new List<Spiele.Row>(); Show_(); };
             bEdit.Click += (s, e) => Edit(); bFav.Click += (s, e) => Mark(true); bBought.Click += (s, e) => Mark(false); bAll.Click += (s, e) => CheckAll(true); bNone.Click += (s, e) => CheckAll(false);
             lv.ItemCheck += (s, e) => { if (!filling && ((Spiele.Row)lv.Items[e.Index].Tag).Broken) e.NewValue = CheckState.Unchecked; };
@@ -90,13 +90,13 @@ namespace EasyAmigaHdf
 
         public async Task Read()
         {
-            var no = ++readNo; if (sources.Count == 0) { Show_(); return; } Say("Lese die Spiele ein ...", Dim);
+            var no = ++readNo; if (sources.Count == 0) { Show_(); return; } Say(L.T("Lese die Spiele ein ..."), Dim);
             try
             {
                 db = await Db(); if (no != readNo || IsDisposed) return; var l = sources.ToList(); var own = Own();
                 var r = await Task.Run(() => Spiele.PreviewNew(l, db, own, CancellationToken.None)); if (no != readNo || IsDisposed) return; rows = r; Show_();
             }
-            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is UserException) { if (no == readNo && !IsDisposed) Say("Das Einlesen geht gerade nicht: " + e.Message, Red); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is UserException) { if (no == readNo && !IsDisposed) Say(L.T("Das Einlesen geht gerade nicht: ") + e.Message, Red); }
         }
 
         void Show_()
@@ -110,6 +110,7 @@ namespace EasyAmigaHdf
 
         public static string Day(string d) { DateTime t; return DateTime.TryParseExact(d, "yyyy-MM-dd", null, System.Globalization.DateTimeStyles.None, out t) ? t.ToString("dd.MM.yyyy") : d ?? ""; }
 
+        public int Count { get { return rows.Count; } }
         List<string> Picked() { return rows.Where(r => !r.Broken && !off.Contains(r.Path)).Select(r => r.Path).Distinct(StringComparer.OrdinalIgnoreCase).ToList(); }
         List<Spiele.Row> Selected() { return lv.SelectedItems.Cast<ListViewItem>().Select(i => (Spiele.Row)i.Tag).Where(r => !r.Broken).ToList(); }
 
@@ -117,18 +118,18 @@ namespace EasyAmigaHdf
         {
             if (filling) return; var busy = running != null; int n = Picked().Count, sel = Selected().Count, bad = rows.Count(r => r.Broken), open = rows.Count(r => r.Bad && !r.Broken && !r.Mine);
             foreach (var b in new Control[] { bDir, bFile, lv, cSub }) b.Enabled = !busy; bClear.Enabled = !busy && sources.Count > 0; bEdit.Enabled = !busy && sel == 1; bFav.Enabled = bBought.Enabled = !busy && sel > 0; bAll.Enabled = bNone.Enabled = !busy && rows.Count > 0; bCopy.Enabled = bLha.Enabled = !busy && n > 0;
-            bBack.Text = busy ? "Abbrechen" : "Zurück zur Festplatte"; bar.Visible = busy; if (busy) return;
-            if (rows.Count == 0) Say(sources.Count == 0 ? "Noch nichts gewählt." : "Darin ist nichts, was von der Festplatte startet.", sources.Count == 0 ? Dim : Red);
-            else Say(n + " von " + rows.Where(r => !r.Broken).Select(r => r.Path).Distinct().Count() + " angekreuzt" + (open > 0 ? ", " + open + " nicht erkannt: Doppelklick und Titel prüfen" : "") + (bad > 0 ? ", " + bad + (bad == 1 ? " geht" : " gehen") + " nicht" : "") + ".", open + bad > 0 ? Amber : Green);
+            bBack.Text = busy ? L.T("Abbrechen") : L.T("Zurück zur Festplatte"); bar.Visible = busy; if (busy) return;
+            if (rows.Count == 0) Say(sources.Count == 0 ? L.T("Noch nichts gewählt.") : L.T("Darin ist nichts, was von der Festplatte startet."), sources.Count == 0 ? Dim : Red);
+            else Say(n + L.T(" von ") + rows.Where(r => !r.Broken).Select(r => r.Path).Distinct().Count() + L.T(" angekreuzt") + (open > 0 ? ", " + open + L.T(" nicht erkannt: Doppelklick und Titel prüfen") : "") + (bad > 0 ? ", " + bad + (bad == 1 ? L.T(" geht") : L.T(" gehen")) + L.T(" nicht") : "") + ".", open + bad > 0 ? Amber : Green);
             var g = Games(); string s, err = Sub(out s); lDest.ForeColor = err != null ? Red : Dim;
-            lDest.Text = err ?? (g == "" ? "Im Tab GAMES ist noch kein Ordner mit Spielen gewählt. Beim Kopieren fragt das Tool danach." : "Kommt nach: " + (s == "" ? g : Path.Combine(g, s)));
+            lDest.Text = err ?? (g == "" ? L.T("Im Tab GAMES ist noch kein Ordner mit Spielen gewählt. Beim Kopieren fragt das Tool danach.") : L.T("Kommt nach: ") + (s == "" ? g : Path.Combine(g, s)));
         }
 
         /// <summary>Der Unterordner, so dass ihn Windows und der Amiga nehmen. null: in Ordnung.</summary>
         string Sub(out string s)
         {
             s = Regex.Replace(cSub.Text.Trim().Replace('/', '\\').Trim('\\'), @"\s*\\+\s*", "\\"); if (s == "") return null;
-            return s.Split('\\').Any(p => p == "" || p == "." || p == ".." || p.EndsWith(".") || p.Length > 30 || p.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || p.Any(c => c > 255)) ? "Der Unterordner geht so nicht. Ohne Sonderzeichen wie : ? * und höchstens 30 Zeichen." : null;
+            return s.Split('\\').Any(p => p == "" || p == "." || p == ".." || p.EndsWith(".") || p.Length > 30 || p.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || p.Any(c => c > 255)) ? L.T("Der Unterordner geht so nicht. Ohne Sonderzeichen wie : ? * und höchstens 30 Zeichen.") : null;
         }
 
         void Subs()
@@ -142,7 +143,7 @@ namespace EasyAmigaHdf
         void Edit(Spiele.Row r = null)
         {
             if (running != null || r == null && lv.SelectedItems.Count == 0) return; if (r == null) r = (Spiele.Row)lv.SelectedItems[0].Tag;
-            if (r.Broken) { Warn(r.File + "\n\n" + (r.State.Contains("ADF") ? "Darin sind nur Disketten-Images. Die starten nicht von der Festplatte. Für viele Spiele gibt es ein WHDLoad-Paket auf whdload.de, damit geht es." : r.State.StartsWith("Archiv im Archiv") ? "Pack das äußere Archiv am PC aus und hol dann den Ordner." : r.State == "Archiv ist kaputt" ? "Das Archiv lässt sich nicht lesen. Lade es neu herunter." : "Darin ist weder ein WHDLoad-Spiel noch ein Amiga-Programm.")); return; }
+            if (r.Broken) { Warn(r.File + "\n\n" + (r.State.Contains("ADF") ? L.T("Darin sind nur Disketten-Images. Die starten nicht von der Festplatte. Für viele Spiele gibt es ein WHDLoad-Paket auf whdload.de, damit geht es.") : r.State.StartsWith(L.T("Archiv im Archiv")) ? L.T("Pack das äußere Archiv am PC aus und hol dann den Ordner.") : r.State == L.T("Archiv ist kaputt") ? L.T("Das Archiv lässt sich nicht lesen. Lade es neu herunter.") : L.T("Darin ist weder ein WHDLoad-Spiel noch ein Amiga-Programm."))); return; }
             using (var f = new SpieleWahl(Font, db, r, Own().Find(r.Key) != null))
             {
                 if (f.ShowDialog(FindForm()) != DialogResult.OK) return; if (!Save(() => Own().Set(r.Key, f.Forget ? null : f.Result))) return;
@@ -163,7 +164,7 @@ namespace EasyAmigaHdf
 
         bool Save(Action a)
         {
-            try { a(); if (Changed != null) Changed(); return true; } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Warn("Das lässt sich nicht speichern:\n" + e.Message); return false; }
+            try { a(); if (Changed != null) Changed(); return true; } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Warn(L.T("Das lässt sich nicht speichern:\n") + e.Message); return false; }
         }
 
         // ---------- Kopieren und Exportieren ----------
@@ -171,10 +172,10 @@ namespace EasyAmigaHdf
         async Task Copy_()
         {
             string sub, err = Sub(out sub); if (err != null) { Warn(err); return; } var g = Games();
-            if (g == "" || !Directory.Exists(g)) { Warn("Wähle zuerst im Tab GAMES den Ordner mit deinen Spielen."); return; }
+            if (g == "" || !Directory.Exists(g)) { Warn(L.T("Wähle zuerst im Tab GAMES den Ordner mit deinen Spielen.")); return; }
             var to = sub == "" ? g : Path.Combine(g, sub); var was = Path.Combine(g, OldDir);
-            if (sub.Equals(BoughtDir, StringComparison.OrdinalIgnoreCase) && Directory.Exists(was) && !Directory.Exists(to) && MessageBox.Show(FindForm(), "Es gibt schon den Ordner " + was + ".\n\nSoll ich ihn in " + BoughtDir + " umbenennen? Dann liegen alle gekauften Spiele zusammen.", FindForm().Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                try { Directory.Move(was, to); if (Changed != null) Changed(); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Warn("Das Umbenennen geht gerade nicht: " + e.Message); return; }
+            if (sub.Equals(BoughtDir, StringComparison.OrdinalIgnoreCase) && Directory.Exists(was) && !Directory.Exists(to) && MessageBox.Show(FindForm(), L.T("Es gibt schon den Ordner ") + was + L.T(".\n\nSoll ich ihn in ") + BoughtDir + L.T(" umbenennen? Dann liegen alle gekauften Spiele zusammen."), FindForm().Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                try { Directory.Move(was, to); if (Changed != null) Changed(); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Warn(L.T("Das Umbenennen geht gerade nicht: ") + e.Message); return; }
             var l = Picked(); string done = null; var there = new List<string>(); var n = 0; var own = Own();
             await Work(async (stop, step) =>
             {
@@ -184,7 +185,7 @@ namespace EasyAmigaHdf
                     stop.ThrowIfCancellationRequested(); step(n * 100 / l.Count);
                     if (await CopyOne(p, to, own, stop)) n++; else there.Add(Path.GetFileName(p.TrimEnd('\\', '/')));
                 }
-                done = n + (n == 1 ? " Spiel" : " Spiele") + " nach " + to + " kopiert." + (there.Count > 0 ? "\n\nSchon vorhanden und nicht angerührt:\n" + string.Join("\n", there.Take(12)) + (there.Count > 12 ? "\n..." : "") : "");
+                done = n + (n == 1 ? L.T(" Spiel") : L.T(" Spiele")) + L.T(" nach ") + to + L.T(" kopiert.") + (there.Count > 0 ? L.T("\n\nSchon vorhanden und nicht angerührt:\n") + string.Join("\n", there.Take(12)) + (there.Count > 12 ? "\n..." : "") : "");
             });
             if (n > 0 && Changed != null) Changed(); if (done != null) Info(done);
         }
@@ -193,11 +194,11 @@ namespace EasyAmigaHdf
         async Task<bool> CopyOne(string p, string to, SpieleEigene own, CancellationToken stop)
         {
             var name = Path.GetFileName(p.TrimEnd('\\', '/')); var dest = Path.Combine(to, name); if (Directory.Exists(dest) || File.Exists(dest)) return false;
-            if (Path.GetFullPath(to).StartsWith(Path.GetFullPath(p).TrimEnd('\\', '/') + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new UserException("Der Spiele-Ordner liegt in dem Ordner, der kopiert werden soll:\n" + p);
+            if (Path.GetFullPath(to).StartsWith(Path.GetFullPath(p).TrimEnd('\\', '/') + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new UserException(L.T("Der Spiele-Ordner liegt in dem Ordner, der kopiert werden soll:\n") + p);
             var tmp = Path.Combine(to, "easyadd.tmp");
             try
             {
-                var s = new Spiele { Cancel = stop, Own = own }; var root = Node.Dir(""); await s.Collect(new[] { p }, root, tmp, db, long.MaxValue); var items = s.Items(root); if (items.Count == 0) throw new UserException(name + " lässt sich nicht lesen.");
+                var s = new Spiele { Cancel = stop, Own = own }; var root = Node.Dir(""); await s.Collect(new[] { p }, root, tmp, db, long.MaxValue); var items = s.Items(root); if (items.Count == 0) throw new UserException(name + L.T(" lässt sich nicht lesen."));
                 // Spiele ohne WHDLoad brauchen eine igame.data mit dem Namen vom Programm, sonst findet sie später niemand
                 var prog = items.Any(i => i.File.IndexOf(".slave", StringComparison.OrdinalIgnoreCase) < 0);
                 if (File.Exists(p) && !prog) { File.Copy(p, dest); return true; }
@@ -222,16 +223,16 @@ namespace EasyAmigaHdf
         }
         static void Unpack(Node n, string dir, CancellationToken stop)
         {
-            stop.ThrowIfCancellationRequested(); if (n.Name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) throw new UserException("Den Namen kann Windows nicht speichern: " + n.Name + "\nExportiere das Spiel als LHA, dort geht er.");
+            stop.ThrowIfCancellationRequested(); if (n.Name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) throw new UserException(L.T("Den Namen kann Windows nicht speichern: ") + n.Name + L.T("\nExportiere das Spiel als LHA, dort geht er."));
             var p = Path.Combine(dir, n.Name); if (!n.IsDir) { File.WriteAllBytes(p, n.Bytes()); return; } Directory.CreateDirectory(p); foreach (var c in n.Children.Values) Unpack(c, p, stop);
         }
 
         async Task Export()
         {
             string sub, err = Sub(out sub); if (err != null) { Warn(err); return; } string file; var l = Picked();
-            using (var d = new SaveFileDialog { Title = "Paket für EasyAddGames", Filter = "LHA-Archiv (*.lha)|*.lha", DefaultExt = "lha", FileName = "NeueSpiele_" + DateTime.Now.ToString("yyyy-MM-dd") + ".lha", InitialDirectory = Directory.Exists(lastLha) ? lastLha : "" }) { if (d.ShowDialog(FindForm()) != DialogResult.OK) return; file = d.FileName; lastLha = Path.GetDirectoryName(file); }
+            using (var d = new SaveFileDialog { Title = L.T("Paket für EasyAddGames"), Filter = L.T("LHA-Archiv (*.lha)|*.lha"), DefaultExt = "lha", FileName = "NeueSpiele_" + DateTime.Now.ToString("yyyy-MM-dd") + ".lha", InitialDirectory = Directory.Exists(lastLha) ? lastLha : "" }) { if (d.ShowDialog(FindForm()) != DialogResult.OK) return; file = d.FileName; lastLha = Path.GetDirectoryName(file); }
             var n = 0; var ok = await Work(async (stop, step) => n = await Pack(l, sub, file, db, Own(), stop, step));
-            if (ok && MessageBox.Show(FindForm(), "Das Paket ist fertig: " + n + (n == 1 ? " Spiel" : " Spiele") + ", " + Package.SizeText(new FileInfo(file).Length) + ".\n" + file + "\n\nKopiere es dorthin, wo der Amiga es lesen kann, und wähle es dort in EasyAddGames aus.\n\nOrdner öffnen?", FindForm().Text, MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+            if (ok && MessageBox.Show(FindForm(), L.T("Das Paket ist fertig: ") + n + (n == 1 ? L.T(" Spiel") : L.T(" Spiele")) + ", " + Package.SizeText(new FileInfo(file).Length) + ".\n" + file + L.T("\n\nKopiere es dorthin, wo der Amiga es lesen kann, und wähle es dort in EasyAddGames aus.\n\nOrdner öffnen?"), FindForm().Text, MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
                 try { Process.Start("explorer.exe", "/select,\"" + file + "\""); } catch (System.ComponentModel.Win32Exception) { }
         }
 
@@ -241,8 +242,8 @@ namespace EasyAmigaHdf
             try
             {
                 var s = new Spiele { Cancel = stop, Own = own }; var root = Node.Dir(""); await s.Collect(l, root.MakeDir(sub.Replace('\\', '/')), tmp, db, 2000000000); step(30);
-                var items = s.Items(root).Where(i => i.Dir != "").ToList(); if (items.Count == 0) throw new UserException("Darin ist kein Spiel, das von der Festplatte startet.");
-                if (s.Clipped > 0) throw new UserException("Ein Pfad ist zu lang für iGame oder enthält ein Semikolon. Nimm einen kürzeren Unterordner.");
+                var items = s.Items(root).Where(i => i.Dir != "").ToList(); if (items.Count == 0) throw new UserException(L.T("Darin ist kein Spiel, das von der Festplatte startet."));
+                if (s.Clipped > 0) throw new UserException(L.T("Ein Pfad ist zu lang für iGame oder enthält ein Semikolon. Nimm einen kürzeren Unterordner."));
                 LhaSchreiber.Write(file, root, items, p => step(30 + p * 70 / 100), () => stop.IsCancellationRequested); return items.Select(i => i.Dir).Distinct(StringComparer.OrdinalIgnoreCase).Count();
             }
             finally { if (File.Exists(tmp)) File.Delete(tmp); }
@@ -250,7 +251,7 @@ namespace EasyAmigaHdf
 
         async Task<bool> Work(Func<CancellationToken, Action<int>, Task> job)
         {
-            var c = running = new CancellationTokenSource(); bar.Value = 0; State_(); Say("Bitte warten ...", Dim); string error = null; var ok = false; var last = -1;
+            var c = running = new CancellationTokenSource(); bar.Value = 0; State_(); Say(L.T("Bitte warten ..."), Dim); string error = null; var ok = false; var last = -1;
             Action<int> step = p => { p = Math.Max(0, Math.Min(100, p)); if (p != last) { last = p; BeginInvoke(new Action(() => bar.Value = p)); } };
             try { await Task.Run(() => job(c.Token, step)); ok = true; }
             catch (OperationCanceledException) { }

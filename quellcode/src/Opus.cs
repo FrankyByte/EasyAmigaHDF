@@ -21,7 +21,7 @@ namespace EasyAmigaHdf
         {
             var root = await Package.Opus.Open(places, log);
             var update = await Package.OpusNew.Open(places, log);
-            log("Installiere Directory Opus " + (update == null ? "4.16" : "4.17pre21") + " nach Tools");
+            log(L.T("Installiere Directory Opus ") + (update == null ? "4.16" : "4.17pre21") + L.T(" nach Tools"));
             var b = Holder(root, "", BaseDir);
             var o = sys.MakeDir("Tools/DOpus");
             foreach (var f in new[] { "DirectoryOpus", "DirectoryOpus.info", "Docs.info" }) Copy(b, f, o);

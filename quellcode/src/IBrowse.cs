@@ -72,8 +72,8 @@ namespace EasyAmigaHdf
         public static string CheckKey(string file)
         {
             if (file == "") return null;
-            if (!File.Exists(file)) return "Die Key-Datei für IBrowse gibt es nicht:\n" + file;
-            var l = new FileInfo(file).Length; return l == 0 || l > 65536 ? "Das ist keine Key-Datei für IBrowse:\n" + file : null;
+            if (!File.Exists(file)) return L.T("Die Key-Datei für IBrowse gibt es nicht:\n") + file;
+            var l = new FileInfo(file).Length; return l == 0 || l > 65536 ? L.T("Das ist keine Key-Datei für IBrowse:\n") + file : null;
         }
     }
 }

@@ -1,0 +1,150 @@
+EasyAmigaHDF by FrankyByte
+mit Hülp vun Lüüd programmeert, de nich vun disse Welt sünd
+
+Moin! Dit is de Hülp op Platt, so as uns Oma dat verkloort harr. Se is körter as de hoochdüütsche. Wenn di wat fehlt, stell baven rechts op Deutsch oder English üm, dor steiht allens lang un breet in.
+
+Dat Tool maakt en Amiga-Fastplaat as HDF-Datei. De löppt op echte Amigas un in'n NanoMig op den Tang Nano 20K.
+
+Spraak
+
+Baven rechts söchst du de Spraak ut: Deutsch, English oder Plattdüütsch. Dat Tool geiht dorför eenmaal ut un wedder an, dien Instellungen blievt. Dat AmigaOS op de Fastplaat snackt jümmers Hoochdüütsch, dat hett dat so lehrt.
+
+So geiht dat
+
+1. Baven instellen, för wat för'n Amiga de Fastplaat is.
+2. Den Orner mit dien AmigaOS-Disketten utsöken. Du bruukst de ADFs vun AmigaOS 3.2 un vun't Update 3.2.3. Ünnerorners sünd in de Reeg, de Dateinaams sünd schietegaal. Ünner "List ..." sühst du, wat dor is un wat fehlt.
+3. Grött utsöken. DH0 is de Workbench, de Rest warrt DH1 un heet Work.
+4. Utsöken, woneem dat hen schall, un op "HDF maken" klicken. Nu kannst du di en Tass Tee inschenken.
+5. De HDF op de Kaart bringen, kiek ünnen.
+
+NanoMig (Tang Nano 20K)
+
+De Datei dh0.hdf ganz baven op de SD-Kaart kopeern. Heet se so, nimmt de NanoMig ehr vun alleen. Anners in't Menü (F12) bi "Harddisk DH0" utsöken.
+Nimm exFAT för de Kaart. Bi FAT32 dörv en Datei höögstens 4 GB groot ween.
+
+Echte Amigas
+
+Baven Modell, Perzesser un Kickstart instellen. Stickt en Turbokaart in'n Amiga, tellt de Perzesser op de Turbokaart. Wat op dissen Amiga nich geiht, is denn grau. Steiht dor "geiht nich", bruukt dat Programm to'n Bispeel en 68020.
+
+De Knööp för de Grött passt to de Kaarten: "4 GB" maakt en HDF, de op en 4-GB-Kaart passt. Mit Kickstart 3.1 gaht höögstens 8000 MB, un DH0 dörv höögstens 4000 MB hebben.
+
+Op Kaart schrieven
+
+En HDF för en echten Amiga warrt nich as Datei kopeert, se warrt Block för Block op de Kaart schreven.
+
+1. CF- oder SD-Kaart in'n Kaartenleser steken.
+2. Op "Op Kaart schrieven ..." klicken. Windows fraagt na Administrater-Rechten, ahn de geiht dat nich.
+3. De Kaart in de List anklicken. Kiek nipp un nau op Grött un Bookstaav! USB-Sticks staht dor ok in. Treck af, wat du nich bruukst.
+4. Op "Kaart schrieven" klicken un de Fraag orrig lesen. Op de Kaart warrt ALLENS wegmaakt.
+
+Dorna verglickt dat Tool de Kaart. Will Windows de Kaart formateern, klick op Afbreken. Brickst du bi't Schrieven af, musst du de Kaart nochmaal schrieven. Brickst du eerst bi't Verglieken af, kannst du de Kaart bruken, se is blots nich nakeken.
+
+Kaart rutsmieten
+
+Na't Schrieven fraagt dat Tool, of dat de Kaart rutsmieten schall. Keen Bang, se flüggt nich dör de Stuuv. Den Knoop "Seker rutsmieten" gifft dat ok in't Finster för de CF-Kaart un in'n Tab EMU68 Turbokaart.
+
+Turbokaarten
+
+AmigaOS 3.2 will för 68030, 68040 un 68060 en Bibliothek hebben, sünst blifft dat bi't Anmaken stahn. Bi "af 68020" leggt dat Tool de vun Thomas Richter na Libs. Weer bi dien Turbokaart en egen Bibliothek bi un wat löppt nich rund, nimm de.
+
+De Tabs
+
+Amiga-Fastplaat (HDF): Modell, AmigaOS, Grött un Programmen. Hier warrt de HDF un de CF-Kaart maakt.
+Config: allens, wat blots mit en PiStorm geiht: WLAN, Nettloopwark, Picasso96 un de SD-Kaart. Hest du wat ännert, maak de HDF nieg.
+GAMES: de Orners mit dien Spelen un Demos, de Favoriten, WHDLoadWrapper un EmuControl.
+ADD NEW Games: niege Spelen praat maken un för EasyAddGames rutgeven.
+EMU68 Turbokaart: de SD-Kaart för den Raspberry Pi.
+
+EMU68 Turbokaart
+
+Hier is de PiStorm blots Turbokaart. Op de SD-Kaart in'n Raspberry Pi kummt Emu68 un dien Kickstart, avers keen Amiga-Fastplaat. De Amiga geiht vun de CF-Kaart an sien egen IDE-Port an.
+
+1. PiStorm utsöken. Emu68 för den PiStorm32-lite löppt nich op den lütten PiStorm un annersrüm.
+2. Kickstart-ROM as Datei utsöken, an'n besten 3.2.3 för dien Modell. Dat Tool kickt na, of en IDE-Driever in is.
+3. Bruukst du den HDMI-Anslutt vun'n Raspberry Pi: Oplösung utsöken, un den Framethrower anmaken, wenn du een hest.
+4. SD-Kaart instecken, "Nieg söken", Kaart anklicken un op "SD-Kaart maken" klicken. Op de Kaart warrt allens wegmaakt.
+
+An'n Amiga 600 mit lütten PiStorm un Pi Zero 2 W nimm lever Emu68 1.0.7. Mit 26.0 wullen dor welk Libraries nich opgahn.
+Framethrower: Mit en PAL-Amiga nimm 50 Hz, wenn dien Monitor dat kann, sünst ritt dat Bild. Annern Kraam kannst du in config.txt op de SD-Kaart ännern, ganz ünnen.
+
+Picasso96 (blots mit PiStorm)
+
+Programmen loopt dormit in hoge Oplösung över HDMI vun'n Raspberry Pi. "Amiga-Monitor" heet: De Workbench blifft, wo se jümmers weer. "HDMI ..." heet: De Workbench kummt blots noch ut'n Raspberry Pi.
+Sühst du nix mehr: bi't Anmaken beide Muustasten fastholen, ahn Startup-Sequence starten un intippen: Delete SYS:Prefs/Env-Archive/Sys/screenmode.prefs. Denn is allens wedder as vörher.
+
+SD-Kaart (FAT32), blots mit PiStorm
+
+Dormit kann de Amiga an de SD-Kaart in'n Raspberry Pi ran. Haken in'n Tab Config setten, HDF maken, un dorna ok de SD-Kaart nieg maken. De Kaart heet op'n Amiga EMU68. Duukt se nich op: Storage/DOSDrivers opmaken un SDPI3 (Pi 3, Zero 2 W) oder SDPI4 (Pi 4, CM4) dubbelt anklicken.
+Op de Kaart liggt ok de Startdateien vun'n Raspberry Pi. Dor laat de Fingers vun, sünst geiht de Amiga nich mehr an.
+
+WLAN, blots mit PiStorm
+
+In'n Tab Config Haken setten, TCP/IP-Stack utsöken, Naam un Passwoort indregen. De Router bruukt WPA2 mit AES, an'n besten 2,4 GHz. Mit 5 GHz un Mesh gifft dat faken Theater. Klappt dat nich, versöök en Gastnett blots mit 2,4 GHz un WPA2.
+AmiTCP_NG is free un verbinnt sik vun alleen. De Roadshow Demo löppt 15 Minuten, denn is Fieravend un du musst den Amiga nieg anmaken. De köffte Roadshow verbinnt sik ok vun alleen.
+In Programs/WLAN liggt Verbinden, Trennen, Status un Einstellen.
+Op de Amiga-Plaat steiht nich dien Passwoort, blots de Slötel dorut. Mit den kummt een avers ok in dien WLAN, also giff de Kaart oder de HDF nich eenfach wieder.
+
+Klock
+
+Steiht dat WLAN, stellt "SyncTime" de Klock, in't Menü Network oder in Utilities. Sommer- un Wintertiet kennt dat sülvst. ARexx mutt lopen.
+
+Nettloopwark vun'n PC oder NAS
+
+In'n Tab Config IP-Adress, Freegaav, Bruker un Passwoort indregen. Op'n Amiga in't Menü Network "Netzlaufwerk" utsöken, denn liggt de Orner op de Workbench. Op'n PC musst du den Orner vörher freegeven. De Bruker bruukt en Passwoort, de PIN vun Windows geiht nich. Ahn Bruker klappt dat faken nich.
+LOGON_FAILURE heet: Bruker oder Passwoort verkehrt. BAD_NETWORK_NAME heet: De Freegaav gifft dat nich.
+Op de Amiga-Plaat steiht blots de NTLM-Hash vun't Passwoort. Ok mit den kummt een an de Freegaav ran, also ok hier: nich wiedergeven.
+
+WHDLoadWrapper un EmuControl (blots mit PiStorm)
+
+Welk Spelen loopt op'n PiStorm blots, wenn Emu68 anners instellt is. Dat maakt de WHDLoadWrapper vör elkeen Speel vun alleen. Mit EmuControl stellst du dat Tempo sülvst in, op'n Amiga in't Menü Tools: Tempo normal, gebremst oder langsam. Maak dat blots, wenn de Amiga mit Emu68 löppt, sünst stört he af.
+
+QuitKey un Speelstänn
+
+In'n Tab GAMES stellst du de Tast in, mit de en WHDLoad-Speel ut is, un de Schuuv för de Speelstänn (DH1:WHDSaves). Op'n Amiga kannst du beides in't Menü Games ünner "WHDLoad Prefs" ännern.
+
+Spelen
+
+Söök in'n Tab GAMES den Orner mit dien WHDLoad-Spelen ut. Archiven (LHA, LZX, ZIP) packt dat Tool sülvst ut. De Spelen kaamt na Work:Games un staht foorts in iGame, bi ClassicWB ok in AGLaunch. Demos kaamt na Work:Demos.
+Titel, Genre un Johr kaamt ut de WHDLoad-Database vun MrV2K. Root heet nich kennt oder twei, Orange heet över en lieken Naam funnen. Stimmt en oranget Speel, söök dat ut un klick op "Passt so". Mit en Dubbelklick driggst du allens sülvst in.
+Favoriten: Speel utsöken un op "Favorit" klicken oder de Leddigtast drücken.
+
+Niege Spelen: ADD NEW Games un EasyAddGames
+
+Hest du di wat Nieges köfft, musst du de Plaat nich nieg maken. In'n Tab ADD NEW Games de Spelen halen, Haken setten un op "As LHA rutgeven ..." klicken. Dat Paket op'n Amiga bringen, utpacken musst du dat nich.
+Op'n Amiga eerst iGame dichtmaken. Denn EasyAddGames in't Menü Games anmaken, baven dat Paket utsöken un op "Kopieren und eintragen" klicken. Dorna staht de Spelen in iGame un AGLaunch.
+Blots Disketten (ADF) geiht nich, de loopt nich vun de Fastplaat an.
+
+ClassicWB
+
+En Workbench vun Bloodwych, fix un fardig inricht un mit bannig veel Programmen. LITE bruukt en 68020 un hett 16 Klören, 68K löppt ok mit den 68000 un hett 8. DH0 mutt tominnst 150 MB groot ween. "al dor" heet, ClassicWB bringt dat Programm sülvst mit. "geiht nich" heet, dat verdriggt sik nich.
+
+CF-Kaart in'n PCMCIA-Slitz
+
+För Amiga 600 un 1200. De Kaart mutt mit FAT32 oder FAT16 formateert ween un duukt denn op de Workbench op (CF0:). De Adapter mutt 16 Bit könen. Mit mehr as 4 MB Zorro-II-Spieker is de Slitz dicht. Kummt nix: Kaart rut un wedder rin, denn Programs/CF-Karte/CF-Info anmaken.
+
+NoClick
+
+Dat Diskettenloopwark höört op mit Klickern. Klickert dat liekers wieder, maak de HDF ahn NoClick, sünst kann de Mechanik tweigahn.
+
+Wo groot mutt de Fastplaat ween?
+
+Ünner "Wo groot?" steiht, wat so bi bruukt warrt. Gröön heet: passt. "Passlich" stellt de lüttste Kaart in, wo allens op passt. Nimmst du den Haken "Spelen mit rop" weg, blievt Spelen un Demos to Huus.
+
+Kickstart
+
+An'n besten löppt dat mit Kickstart 3.2.3. Mit 3.1 un 3.2 bruukt de Amiga noch de Modul-Diskett to sien Modell. Mit Kickstart 1.3 warrt dat nix. För WHDLoad bruukst du Kickstart 1.3 vun'n A500 un 3.1 vun'n A1200 as ROM-Dateien.
+
+Profilen, Sekern un Adressen
+
+Tipp baven en Naam in un klick op "Spiekern", denn markt sik dat Profil all Orners, Grötten un Haken. Bi't Dichtmaken sekert dat Tool dien Kraam vun alleen. Trüchhalen geiht mit "Sekern ...".
+Is en Programm in't Nett ümtagen, drääg ünner "Adressen ..." de niege Adress in un klick op "Nieg laden". Brickt en Download af, maakt dat Tool dor wieder, wo dat stahn bleven is.
+
+AmigaOS, Kickstart un Spelen sünd nich mit in. Dor musst du dien egen nehmen.
+
+Bruukte Software
+
+Hst.Amiga un Hst.Core, Copyright (c) Henrik Nørfjand Stengaard, MIT-Lizenz
+pfs3aio 19.2, Copyright (c) Michiel Pelt, bearbeidt vun Toni Wilen
+All de annern staht in de hoochdüütsche Hülp, de Lizenzen in de Datei LIZENZEN.txt.
+
+Un nu veel Spaaß bi't Daddeln! Tschüss ok.

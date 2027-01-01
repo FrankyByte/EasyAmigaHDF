@@ -36,22 +36,22 @@ namespace EasyAmigaHdf
 
         // Reihenfolge = Reihenfolge der Installation. ToolsDaemon zuletzt, sein Menü zeigt, was schon da ist.
         public static readonly Addon[] All = {
-            new Addon { Key = "mui", Name = "MUI 3.8", Tip = "Oberfläche, die viele Amiga-Programme brauchen, zum Beispiel iGame.", Packages = new[] { Mui }, Install = InstallMui },
-            new Addon { Key = "igame", Name = "iGame", Tip = "Startet deine WHDLoad-Spiele aus einer Liste. Braucht MUI, WHDLoad und einen 68020.", Needs = new[] { "mui" }, Packages = new[] { IGame, NList, TextEd }, Install = InstallIGame },
-            new Addon { Key = "sysinfo", Name = "SysInfo", Tip = "Zeigt Prozessor, Speicher und Tempo.", Packages = new[] { Sys }, Install = c => c.Programs().MakeDir("SysInfo").Merge(c.Open(Sys).Find("SysInfo")) },
-            new Addon { Key = "copyicon", Name = "CopyIcon 44", Tip = "Befehl für die Shell: kopiert das Bild eines Icons auf andere Icons.", Packages = new[] { Copy }, Install = c => c.Sys.MakeDir("C").Put(c.Open(Copy).Find("CopyIcon44/CopyIcon")) },
-            new Addon { Key = "govd", Name = "GoVD", Tip = "Mehrere virtuelle Workbench-Oberflächen. Startet mit der Workbench, Einstellungen unter Prefs/GoVD-conf.", Packages = new[] { Govd }, Install = InstallGovd },
-            new Addon { Key = "toolsdaemon", Name = "ToolsDaemon", Tip = "Eigene Menüs in der Workbench. Die installierten Programme stehen schon drin, ändern kannst du sie mit Prefs/ToolsPrefs.", Packages = new[] { Td21, Td22, Req }, Install = InstallToolsDaemon },
-            new Addon { Key = "picasso96", Name = "Picasso96", Tip = "Grafiktreiber für den PiStorm: Programme können damit in hoher Auflösung über den HDMI-Anschluss des Raspberry Pi laufen.\nDarunter wählst du, ob auch die Workbench dort erscheint oder weiter am Amiga-Monitor.", Packages = new[] { Picasso.P96, Picasso.Card15, Picasso.Card13 }, Install = Picasso.Install },
-            new Addon { Key = "fat32", Name = "SD-Karte (FAT32)", Tip = "Der Amiga kann damit die FAT32-Karte im Raspberry Pi lesen und beschreiben, gut zum Übertragen von Dateien vom PC.\nTreiber ist fat95. Danach die SD-Karte im Tab EMU68 Turbokarte neu erstellen, sonst bleibt sie vor dem Amiga versteckt.", Packages = new[] { Picasso.Fat95 }, Install = Picasso.InstallSd },
-            new Addon { Key = "wlan", Name = "WLAN", Tip = "Der Amiga kommt über das WLAN vom Raspberry Pi ins Netz. Name und Passwort trägst du darunter ein.\nDer Router braucht WPA2 mit AES, am besten 2,4 GHz.", Packages = new[] { Netz.Driver, Netz.Manager, Netz.Sntp, Netz.AmiTcp, Netz.Roadshow }, Install = Netz.Install },
-            new Addon { Key = "smb", Name = "Netzlaufwerk", Tip = "Der Menüpunkt Network - Netzlaufwerk verbindet den Amiga mit einem freigegebenen Ordner auf dem PC oder NAS (SMB 2 und 3).\nBraucht WLAN. Adresse, Freigabe, Nutzer und Passwort trägst du darunter ein.", Needs = new[] { "wlan" }, Packages = new[] { Freigabe.Handler, Freigabe.Box, Req }, Install = Freigabe.Install },
-            new Addon { Key = "whdwrapper", Name = "WHDLoadWrapper", Tip = "Stellt Emu68 vor jedem WHDLoad-Spiel passend ein, zum Beispiel langsamer, wenn ein Spiel das braucht. Die Einstellungen stehen in einer Liste.\nBraucht WHDLoad und Emu68 ab 1.0. Das Spiel sollte aus der Retroplay-Sammlung sein, sonst erkennt er es vielleicht nicht.", Packages = new[] { Wrapper }, Install = InstallWrapper },
-            new Addon { Key = "emucontrol", Name = "EmuControl", Tip = "Fenster mit den Reglern von Emu68, dazu Tempo normal, gebremst und langsam im Menü Tools.\nGut für Spiele von Diskette und Demos, denen der PiStorm zu schnell ist. MUI kommt automatisch mit.", Needs = new[] { "mui" }, Packages = new[] { Netz.Driver }, Install = InstallEmuControl },
-            new Addon { Key = "noclick", Name = "NoClick", Tip = "Das Diskettenlaufwerk klickt nicht mehr, wenn keine Diskette drin ist. Startet bei jedem Einschalten mit.\nKlickt es danach immer noch, nimm den Haken wieder weg, sonst kann das Laufwerk Schaden nehmen.", Packages = new[] { NoClick }, Install = c => { c.Sys.MakeDir("C").Put(c.Open(NoClick).Find("NoClick/NoClick")); c.Startup("NoClick", "C:NoClick >NIL:\n"); } },
-            new Addon { Key = "cfcard", Name = "CF-Karte PCMCIA", Tip = "Der Amiga 600 und 1200 lesen und beschreiben damit eine CF-Karte im PCMCIA-Schacht an der Seite, gut zum Übertragen von Dateien vom PC.\nDie Karte muss mit FAT32 oder FAT16 formatiert sein. Treiber: compactflash.device und fat95.", Packages = new[] { Picasso.Cfd, Picasso.Fat95 }, Install = Picasso.InstallCf },
-            new Addon { Key = "ibrowse", Name = "IBrowse 3.1", Tip = "Browser fürs Internet, auch für https-Seiten. MUI, AmiSSL und OpenURL kommen automatisch mit.\nBraucht ein Netzwerk, mit PiStorm also WLAN aus dem Tab Config. Ohne Key-Datei läuft er als Demo.", Needs = new[] { "mui" }, Packages = new[] { IBrowse.Prog, IBrowse.Ssl, IBrowse.Url, NList }, Install = IBrowse.Install },
-            new Addon { Key = "agastorm", Name = "AGA-STORM", Tip = "Bereitet die Platte für AGA-STORM vor: Picasso96, WHDLoad und Zugriff auf die SD-Karte im Raspberry Pi.\nDie SD-Karte dazu machst du im Tab EMU68 Turbokarte. Nur für Amiga 500 und 600.", Needs = new[] { "picasso96", "fat32" }, Packages = new Package[0], Install = c => { } },
+            new Addon { Key = "mui", Name = "MUI 3.8", Tip = L.T("Oberfläche, die viele Amiga-Programme brauchen, zum Beispiel iGame."), Packages = new[] { Mui }, Install = InstallMui },
+            new Addon { Key = "igame", Name = "iGame", Tip = L.T("Startet deine WHDLoad-Spiele aus einer Liste. Braucht MUI, WHDLoad und einen 68020."), Needs = new[] { "mui" }, Packages = new[] { IGame, NList, TextEd }, Install = InstallIGame },
+            new Addon { Key = "sysinfo", Name = "SysInfo", Tip = L.T("Zeigt Prozessor, Speicher und Tempo."), Packages = new[] { Sys }, Install = c => c.Programs().MakeDir("SysInfo").Merge(c.Open(Sys).Find("SysInfo")) },
+            new Addon { Key = "copyicon", Name = "CopyIcon 44", Tip = L.T("Befehl für die Shell: kopiert das Bild eines Icons auf andere Icons."), Packages = new[] { Copy }, Install = c => c.Sys.MakeDir("C").Put(c.Open(Copy).Find("CopyIcon44/CopyIcon")) },
+            new Addon { Key = "govd", Name = "GoVD", Tip = L.T("Mehrere virtuelle Workbench-Oberflächen. Startet mit der Workbench, Einstellungen unter Prefs/GoVD-conf."), Packages = new[] { Govd }, Install = InstallGovd },
+            new Addon { Key = "toolsdaemon", Name = "ToolsDaemon", Tip = L.T("Eigene Menüs in der Workbench. Die installierten Programme stehen schon drin, ändern kannst du sie mit Prefs/ToolsPrefs."), Packages = new[] { Td21, Td22, Req }, Install = InstallToolsDaemon },
+            new Addon { Key = "picasso96", Name = "Picasso96", Tip = L.T("Grafiktreiber für den PiStorm: Programme können damit in hoher Auflösung über den HDMI-Anschluss des Raspberry Pi laufen.\nDarunter wählst du, ob auch die Workbench dort erscheint oder weiter am Amiga-Monitor."), Packages = new[] { Picasso.P96, Picasso.Card15, Picasso.Card13 }, Install = Picasso.Install },
+            new Addon { Key = "fat32", Name = L.T("SD-Karte (FAT32)"), Tip = L.T("Der Amiga kann damit die FAT32-Karte im Raspberry Pi lesen und beschreiben, gut zum Übertragen von Dateien vom PC.\nTreiber ist fat95. Danach die SD-Karte im Tab EMU68 Turbokarte neu erstellen, sonst bleibt sie vor dem Amiga versteckt."), Packages = new[] { Picasso.Fat95 }, Install = Picasso.InstallSd },
+            new Addon { Key = "wlan", Name = L.T("WLAN"), Tip = L.T("Der Amiga kommt über das WLAN vom Raspberry Pi ins Netz. Name und Passwort trägst du darunter ein.\nDer Router braucht WPA2 mit AES, am besten 2,4 GHz."), Packages = new[] { Netz.Driver, Netz.Manager, Netz.Sntp, Netz.AmiTcp, Netz.Roadshow }, Install = Netz.Install },
+            new Addon { Key = "smb", Name = L.T("Netzlaufwerk"), Tip = L.T("Der Menüpunkt Network - Netzlaufwerk verbindet den Amiga mit einem freigegebenen Ordner auf dem PC oder NAS (SMB 2 und 3).\nBraucht WLAN. Adresse, Freigabe, Nutzer und Passwort trägst du darunter ein."), Needs = new[] { "wlan" }, Packages = new[] { Freigabe.Handler, Freigabe.Box, Req }, Install = Freigabe.Install },
+            new Addon { Key = "whdwrapper", Name = "WHDLoadWrapper", Tip = L.T("Stellt Emu68 vor jedem WHDLoad-Spiel passend ein, zum Beispiel langsamer, wenn ein Spiel das braucht. Die Einstellungen stehen in einer Liste.\nBraucht WHDLoad und Emu68 ab 1.0. Das Spiel sollte aus der Retroplay-Sammlung sein, sonst erkennt er es vielleicht nicht."), Packages = new[] { Wrapper }, Install = InstallWrapper },
+            new Addon { Key = "emucontrol", Name = "EmuControl", Tip = L.T("Fenster mit den Reglern von Emu68, dazu Tempo normal, gebremst und langsam im Menü Tools.\nGut für Spiele von Diskette und Demos, denen der PiStorm zu schnell ist. MUI kommt automatisch mit."), Needs = new[] { "mui" }, Packages = new[] { Netz.Driver }, Install = InstallEmuControl },
+            new Addon { Key = "noclick", Name = "NoClick", Tip = L.T("Das Diskettenlaufwerk klickt nicht mehr, wenn keine Diskette drin ist. Startet bei jedem Einschalten mit.\nKlickt es danach immer noch, nimm den Haken wieder weg, sonst kann das Laufwerk Schaden nehmen."), Packages = new[] { NoClick }, Install = c => { c.Sys.MakeDir("C").Put(c.Open(NoClick).Find("NoClick/NoClick")); c.Startup("NoClick", "C:NoClick >NIL:\n"); } },
+            new Addon { Key = "cfcard", Name = L.T("CF-Karte PCMCIA"), Tip = L.T("Der Amiga 600 und 1200 lesen und beschreiben damit eine CF-Karte im PCMCIA-Schacht an der Seite, gut zum Übertragen von Dateien vom PC.\nDie Karte muss mit FAT32 oder FAT16 formatiert sein. Treiber: compactflash.device und fat95."), Packages = new[] { Picasso.Cfd, Picasso.Fat95 }, Install = Picasso.InstallCf },
+            new Addon { Key = "ibrowse", Name = "IBrowse 3.1", Tip = L.T("Browser fürs Internet, auch für https-Seiten. MUI, AmiSSL und OpenURL kommen automatisch mit.\nBraucht ein Netzwerk, mit PiStorm also WLAN aus dem Tab Config. Ohne Key-Datei läuft er als Demo."), Needs = new[] { "mui" }, Packages = new[] { IBrowse.Prog, IBrowse.Ssl, IBrowse.Url, NList }, Install = IBrowse.Install },
+            new Addon { Key = "agastorm", Name = "AGA-STORM", Tip = L.T("Bereitet die Platte für AGA-STORM vor: Picasso96, WHDLoad und Zugriff auf die SD-Karte im Raspberry Pi.\nDie SD-Karte dazu machst du im Tab EMU68 Turbokarte. Nur für Amiga 500 und 600."), Needs = new[] { "picasso96", "fat32" }, Packages = new Package[0], Install = c => { } },
  };
 
         // Ändert nur die eine Zeile, alles andere in der Datei bleibt
@@ -86,7 +86,7 @@ exit 0
         /// <summary>EmuControl aus Emu68-tools. Die Stufen setzen erst alles auf Standard, damit nichts von vorher übrig bleibt.</summary>
         static void InstallEmuControl(AddonContext c)
         {
-            var e = c.Open(Netz.Driver).Find("EmuControl"); if (e == null || !Has(e, "EmuControl")) throw new UserException("In Emu68-tools fehlt EmuControl.");
+            var e = c.Open(Netz.Driver).Find("EmuControl"); if (e == null || !Has(e, "EmuControl")) throw new UserException(L.T("In Emu68-tools fehlt EmuControl."));
             c.Sys.MakeDir("C").Put(e.Find("EmuControl"));
             var p = c.Programs().MakeDir("EmuControl"); p.Put(e.Find("EmuControl")); if (Has(e, "EmuControl.info")) { p.Put(e.Find("EmuControl.info")); AddonContext.FreePosition(p.Find("EmuControl.info")); }
             Action<string, string, string> step = (name, args, text) => c.Script(p, name, "FailAt 21\nC:EmuControl DEF S\n" + (args == "" ? "" : "C:EmuControl " + args + " S\n") + "If ERROR\n  Echo \"Das hat nicht geklappt. Läuft Emu68?\"\nElse\n  Echo \"" + text + "\"\nEndIf");
@@ -100,7 +100,7 @@ exit 0
         static void InstallWrapper(AddonContext c)
         {
             var w = c.Open(Wrapper).Find("WHDLoadWrapper"); var cd = c.Sys.MakeDir("C"); var old = cd.Find("WHDLoad");
-            if (old == null) throw new UserException("Der WHDLoadWrapper braucht WHDLoad. Hak es im ersten Tab mit an.");
+            if (old == null) throw new UserException(L.T("Der WHDLoadWrapper braucht WHDLoad. Hak es im ersten Tab mit an."));
             cd.Put(old, "WHDLoad.ori"); cd.Merge(w.Find("C")); cd.Put(w.Find("C/WHDLoadWrapper"), "WHDLoad");
             var to = c.Sys.MakeDir("S/WHDLoad-Wrapper");
             to.Merge(w.Find("S/WHDLoad-Wrapper"), n => !n.Name.StartsWith("StartupScript", StringComparison.OrdinalIgnoreCase) && n.Name != "UpdateDBs.info");
@@ -131,8 +131,8 @@ exit 0
             var c = new AddonContext { Sys = sys, GamesPath = gamesPath, Addons = addons, ClassicWb = j.ClassicWb, Screen = j.Screen, OldEmu68 = j.OldEmu68, PiStorm = j.For.Real && j.For.Cpu == 2, Plain = j.For.Cpu == 0, Uae = j.Uae, Stack = j.Stack, IbKey = j.IbKey ?? "", Share = j.Share, Ssid = j.Ssid, WlanKey = j.WlanKey };
             // Erst alles laden, damit ein fehlendes Archiv nichts halb Installiertes hinterlässt
             foreach (var p in addons.SelectMany(a => a.Packages).Where(q => q != (j.OldEmu68 ? Picasso.Card15 : Picasso.Card13) && !Netz.Skip(q, j.Stack))) { cancel.ThrowIfCancellationRequested(); c.Opened[p] = await p.Open(places, log); }
-            if (j.Stack == 2 && addons.Any(a => a.Key == "wlan")) { var f = Netz.FindBought(j.RoadshowPath, places); c.Opened[Netz.Roadshow] = await Netz.ReadBought(f); log("Roadshow (gekauft): " + f); }
-            foreach (var a in addons) { a.Install(c); log("  " + a.Name + " installiert"); }
+            if (j.Stack == 2 && addons.Any(a => a.Key == "wlan")) { var f = Netz.FindBought(j.RoadshowPath, places); c.Opened[Netz.Roadshow] = await Netz.ReadBought(f); log(L.T("Roadshow (gekauft): ") + f); }
+            foreach (var a in addons) { a.Install(c); log("  " + a.Name + L.T(" installiert")); }
         }
 
         static void InstallMui(AddonContext c)
@@ -357,7 +357,7 @@ exit 0
                 {
                     Node a;
                     try { a = f.EndsWith(".lzx", StringComparison.OrdinalIgnoreCase) ? await Opus.ReadLzx(File.ReadAllBytes(f)) : await LhaFile.Read(File.ReadAllBytes(f)); }
-                    catch (Exception e) when (!(e is OperationCanceledException)) { throw new UserException(f + " lässt sich nicht entpacken (" + e.Message + ").\n\nNimm die Datei aus dem Tools-Ordner und versuche es noch einmal."); }
+                    catch (Exception e) when (!(e is OperationCanceledException)) { throw new UserException(f + L.T(" lässt sich nicht entpacken (") + e.Message + L.T(").\n\nNimm die Datei aus dem Tools-Ordner und versuche es noch einmal.")); }
                     // Genau eine Schublade im Archiv, höchstens mit ihrem Icon daneben: so übernehmen. Sonst eine eigene Schublade anlegen.
                     var dirs = a.Children.Values.Where(x => x.IsDir).ToList();
                     var one = dirs.Count == 1 && a.Children.Values.All(x => x.IsDir || x.Name.Equals(dirs[0].Name + ".info", StringComparison.OrdinalIgnoreCase));
@@ -367,7 +367,7 @@ exit 0
                     else p.MakeDir(name).Merge(a);
                     AddonContext.Icon(sys, p, name);
                 }
-                log("Eigenes Programm: " + Path.GetFileName(f) + " nach " + place + "/" + name);
+                log(L.T("Eigenes Programm: ") + Path.GetFileName(f) + L.T(" nach ") + place + "/" + name);
             }
         }
 
@@ -402,7 +402,7 @@ exit 0
                 return o;
             }
             catch (Exception e) when (e is InvalidDataException || e is KeyNotFoundException || e is ArgumentException || e is IndexOutOfRangeException)
-            { throw new UserException("ToolsDaemon 2.2 passt nicht zu ToolsDaemon 2.1a. Bitte beide Archive neu laden."); }
+            { throw new UserException(L.T("ToolsDaemon 2.2 passt nicht zu ToolsDaemon 2.1a. Bitte beide Archive neu laden.")); }
         }
 
         static void Check(byte[] d, byte[] meta)

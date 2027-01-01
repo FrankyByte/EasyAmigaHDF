@@ -10,7 +10,7 @@ namespace EasyAmigaHdf
         public static readonly string[] Models = { "nanomig", "a500", "a600", "a1200" };                      // Namen in Profile.ini
         public static readonly string[] ModelNames = { "NanoMig (Tang Nano 20K)", "Amiga 500", "Amiga 600", "Amiga 1200" };
         public static readonly string[] Cpus = { "68000", "68020", "pistorm" };
-        public static readonly string[] CpuNames = { "68000", "ab 68020 (auch mit Turbokarte)", "PiStorm mit Emu68" };
+        public static readonly string[] CpuNames = { "68000", L.T("ab 68020 (auch mit Turbokarte)"), L.T("PiStorm mit Emu68") };
         public static readonly string[] Kicks = { "3.2.3", "3.2", "3.1" };
 
         // Kickstart 3.1 sieht beim Booten nur die ersten 4 GB, und sein IDE-Treiber kommt mit CHS bis 16383 Zylinder
@@ -18,7 +18,7 @@ namespace EasyAmigaHdf
 
         public int Model, Cpu = 1, Kick;
         public string Tag { get { return "M" + Model + "C" + Cpu + "K" + Kick; } }
-        public string Text { get { return ModelNames[Model] + ", " + (Cpu == 0 ? "68000" : Cpu == 1 ? "ab 68020" : "PiStorm") + ", Kickstart " + Kicks[Kick]; } }
+        public string Text { get { return ModelNames[Model] + ", " + (Cpu == 0 ? "68000" : Cpu == 1 ? L.T("ab 68020") : "PiStorm") + ", Kickstart " + Kicks[Kick]; } }
         public static Target FromTag(string t)
         {
             if (t == null || t.Length != 6 || t[0] != 'M' || t[2] != 'C' || t[4] != 'K') return null;
@@ -58,8 +58,8 @@ namespace EasyAmigaHdf
         public string SizeError(long sizeMb, long systemMb)
         {
             if (!Old) return null;
-            if (sizeMb > OldMaxMb) return "Mit Kickstart 3.1 gehen höchstens " + OldMaxMb + " MB.";
-            if ((systemMb == 0 ? sizeMb : systemMb) > OldBootMb) return "Mit Kickstart 3.1 darf DH0 höchstens " + OldBootMb + " MB haben, sonst startet der Amiga nicht davon.";
+            if (sizeMb > OldMaxMb) return L.T("Mit Kickstart 3.1 gehen höchstens ") + OldMaxMb + " MB.";
+            if ((systemMb == 0 ? sizeMb : systemMb) > OldBootMb) return L.T("Mit Kickstart 3.1 darf DH0 höchstens ") + OldBootMb + L.T(" MB haben, sonst startet der Amiga nicht davon.");
             return null;
         }
 

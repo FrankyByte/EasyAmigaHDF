@@ -1,0 +1,857 @@
+WLAN vom Raspberry Pi benutzen	Use the Raspberry Pi's Wi-Fi	WLAN vun'n Raspberry Pi bruken
+Dafür startet das Tool neu. Die Liste im Tab ADD NEW Games ist danach leer, deine Dateien bleiben. Weiter?	The tool restarts for this. The list in the tab ADD NEW Games will be empty afterwards, your files stay. Continue?	Dorför geiht dat Tool eenmaal ut un wedder an. De List in'n Tab ADD NEW Games is denn leddig, dien Dateien blievt. Wieder?
+Netzlaufwerk vom PC oder NAS	Network drive on a PC or NAS	Nettloopwark vun'n PC oder NAS
+Picasso96 installieren	Install Picasso96	Picasso96 inrichten
+Zugriff auf die SD-Karte (FAT32)	Access to the SD card (FAT32)	An de SD-Kaart rankamen (FAT32)
+AGA-STORM vorbereiten	Prepare AGA-STORM	AGA-STORM praat maken
+WHDLoadWrapper: stellt Emu68 für jedes Spiel passend ein	WHDLoadWrapper: sets up Emu68 for each game	WHDLoadWrapper: stellt Emu68 för elkeen Speel passlich in
+EmuControl: Tempo vom PiStorm selbst einstellen	EmuControl: adjust the PiStorm speed yourself	EmuControl: Tempo vun'n PiStorm sülvst instellen
+Amiga-Festplatte (HDF)	Amiga hard disk (HDF)	Amiga-Fastplaat (HDF)
+Öffnet die Seite von FrankyByte im Browser.	Opens the FrankyByte website in your browser.	Maakt de Siet vun FrankyByte in'n Browser op.
+Für original Amiga und NanoMig (Tang Nano 20K)	For original Amiga and NanoMig (Tang Nano 20K)	För echte Amigas un NanoMig (Tang Nano 20K)
+Speichern	Save	Spiekern
+Löschen	Delete	Weg
+Sicherung ...	Backup ...	Sekern ...
+Sichert deine Spiele-Zuordnungen und Profile oder holt sie zurück.	Backs up your game assignments and profiles, or restores them.	Sekert dien Speel-Todelen un Profilen oder haalt se trüch.
+Profil auswählen oder einen neuen Namen eintippen und auf Speichern klicken.	Choose a profile, or type a new name and click Save.	Söök en Profil ut oder tipp en niegen Naam in un klick op Spiekern.
+Speichert alle Ordner, Größen und Haken unter diesem Namen in Profile.ini.	Saves all folders, sizes and ticks under this name in Profile.ini.	Spiekert all Orners, Grötten un Haken ünner düssen Naam in Profile.ini.
+Hilfe	Help	Hülp
+Für welchen Amiga?	Which Amiga is it for?	För wat för'n Amiga?
+Mit Turbokarte zählt der Prozessor auf der Turbokarte.	With an accelerator, the processor on the accelerator counts.	Mit Turbokaart tellt de Perzesser op de Turbokaart.
+Das Kickstart im Amiga oder im Tang. Es hat nichts mit den Kickstarts für WHDLoad zu tun.	The Kickstart in your Amiga or Tang. It has nothing to do with the Kickstarts for WHDLoad.	Dat Kickstart in'n Amiga oder in'n Tang. Mit de Kickstarts för WHDLoad hett dat nix to doon.
+1  Was soll auf die Festplatte?	1  What goes on the hard disk?	1  Wat schall op de Fastplaat?
+AmigaOS 3.2.3 auf Deutsch, fertig installiert	AmigaOS 3.2.3 in German, ready to use	AmigaOS 3.2.3 op Hoochdüütsch, allens praat
+Ordner ...	Folder ...	Orner ...
+Neu laden	Reload	Nieg laden
+Liste ...	List ...	List ...
+Liest alle gewählten Ordner neu ein, zum Beispiel wenn du Dateien dazukopiert hast.	Reads all chosen folders again, for example after you have copied files into them.	Leest all Orners nochmaal in, to'n Bispeel wenn du wat dortoleggt hest.
+mit GlowIcons, 16 Farben, langsamer	with GlowIcons, 16 colours, slower	mit GlowIcons, 16 Klören, sinniger
+ClassicWB LITE, 16 Farben, ab 68020 (Amiga 1200)	ClassicWB LITE, 16 colours, 68020 or higher (Amiga 1200)	ClassicWB LITE, 16 Klören, af 68020 (Amiga 1200)
+ClassicWB 68K, 8 Farben, auch 68000 (Amiga 500)	ClassicWB 68K, 8 colours, also 68000 (Amiga 500)	ClassicWB 68K, 8 Klören, ok 68000 (Amiga 500)
+ClassicWB ist eine fertig eingerichtete Workbench von Bloodwych mit vielen Programmen.\nDas Tool lädt sie aus dem Netz, etwa 20 MB. Ihre Programme sind auf Englisch.	ClassicWB is a ready-made Workbench by Bloodwych with many programs.\nThe tool downloads it, about 20 MB. Its programs are in English.	ClassicWB is en Workbench vun Bloodwych, de is al fix un fardig inricht, mit bannig veel Programmen.\nDat Tool haalt ehr ut't Nett, bi 20 MB. De Programmen snackt Engelsch.
+Leere Festplatte, nur eingeteilt und formatiert	Empty hard disk, only partitioned and formatted	Leddige Fastplaat, blots indeelt un formateert
+Ordner für Work:	Folder for Work:	Orner för Work:
+Der Inhalt landet am Amiga in der Schublade \"FrankyByte\". Kann leer bleiben.	Its contents go into the drawer \"FrankyByte\" on the Amiga. Can stay empty.	Wat dor in is, landt op'n Amiga in de Schuuv \"FrankyByte\". Kann ok leddig blieven.
+Spiele auf Karte	Games on card	Spelen mit rop
+Mit Haken kommen die Spiele und Demos aus dem Tab GAMES mit auf die Festplatte.\nOhne Haken bleiben sie weg, die Ordner bleiben aber eingestellt.	Ticked: the games and demos from the GAMES tab go onto the hard disk.\nNot ticked: they are left out, but the folders stay set.	Mit Haken kaamt de Spelen un Demos ut'n Tab GAMES mit op de Fastplaat.\nAhn Haken blievt se to Huus, de Orners blievt avers instellt.
+Programme	Programs	Programmen
+Wofür ist das?	What is it for?	Wat schall dat?
+Fahr mit der Maus über ein Programm oder klick es an, dann steht hier, wofür es gut ist.	Move the mouse over a program or click it, and you will see here what it is good for.	Gah mit de Muus över en Programm oder klick dat an, denn steiht hier, wo dat goot för is.
+Alle ...	All ...	All ...
+Zeigt alle Programme mit Erklärung, deine Auswahl zuerst.	Shows all programs with an explanation, your selection first.	Wiest all Programmen mit Verkloren, dien Utwahl toeerst.
+Dateimanager, kommt nach Tools. Braucht einen 68020.	File manager, goes to Tools. Needs a 68020.	Dateimanager, kummt na Tools. Bruukt en 68020.
+Startet Spiele von der Festplatte. Braucht deine Kickstarts, vor allem 1.3 und 3.1.	Starts games from the hard disk. Needs your Kickstarts, above all 1.3 and 3.1.	Smitt Spelen vun de Fastplaat an. Bruukt dien Kickstarts, vör allen 1.3 un 3.1.
+LHA-Entpacker	LHA unpacker	LHA-Utpacker
+Aufruf in der Shell: lha x archiv.lha	In the Shell: lha x archive.lha	In de Shell: lha x archiv.lha
+IBrowse braucht ein Netzwerk. Ohne PiStorm richtest du Netzwerkkarte und TCP/IP selbst am Amiga ein.	IBrowse needs a network. Without a PiStorm you have to set up the network card and TCP/IP on the Amiga yourself.	IBrowse bruukt en Nettwark. Ahn PiStorm musst du Nettkaart un TCP/IP sülvst op'n Amiga inrichten.
+IBrowse braucht WLAN. Hak es im Tab Config an.	IBrowse needs Wi-Fi. Tick it in the Config tab.	IBrowse bruukt WLAN. Sett dor en Haken bi in'n Tab Config.
+Datei ...	File ...	Datei ...
+Deine gekaufte Datei IBrowse3Key. Leer: IBrowse läuft als Demo.	Your purchased file IBrowse3Key. Empty: IBrowse runs as a demo.	Dien köffte Datei IBrowse3Key. Leddig: IBrowse löppt as Demo.
+Key-Datei für IBrowse	Key file for IBrowse	Key-Datei för IBrowse
+IBrowse-Key (IBrowse*Key*)|IBrowse*Key*|Alle Dateien|*.*	IBrowse key (IBrowse*Key*)|IBrowse*Key*|All files|*.*	IBrowse-Key (IBrowse*Key*)|IBrowse*Key*|All Dateien|*.*
+Adressen ...	Addresses ...	Adressen ...
+Öffnet Downloads.ini. Dort stehen die Adressen, von denen das Tool lädt.	Opens Downloads.ini. It holds the addresses the tool downloads from.	Maakt Downloads.ini op. Dor staht de Adressen in, vun wo dat Tool laadt.
+Netzwerk, Grafik und SD-Karte für den PiStorm.	Network, graphics and SD card for the PiStorm.	Nettwark, Grafik un SD-Kaart för den PiStorm.
+Deine Dateien	Your files	Dien Kraam
+Nur für WHDLoad. Liegt im Tools-Ordner ein Ordner Kickstarts, trägt das Tool ihn hier ein.	Only for WHDLoad. If the tools folder has a folder called Kickstarts, the tool enters it here.	Blots för WHDLoad. Liggt in'n Tools-Orner en Orner Kickstarts, driggt dat Tool em hier in.
+Nur für eigene Programme, die nicht oben in der Liste stehen: LHA, LZX oder fertige Programmordner. Sie landen am Amiga auf Work in der Schublade Tools. Kann leer bleiben.	Only for your own programs that are not in the list above: LHA, LZX or unpacked program folders. They go to the drawer Tools on Work. Can stay empty.	Blots för dien egen Programmen, de baven nich in de List staht: LHA, LZX oder fardige Programm-Orners. Se landt op'n Amiga op Work in de Schuuv Tools. Kann ok leddig blieven.
+Der Inhalt kommt auf der SD-Karte in den Ordner FrankyByte.\n\n	The contents go into the folder FrankyByte on the SD card.\n\n	Wat dor in is, kummt op de SD-Kaart in'n Orner FrankyByte.\n\n
+\n\nDafür braucht der Amiga den Treiber für FAT32, der ist im Tab Config noch nicht angehakt. 	\n\nFor this the Amiga needs the FAT32 driver, which is not ticked yet in the Config tab. 	\n\nDorför bruukt de Amiga den Driever för FAT32, un de hett in'n Tab Config noch keen Haken. 
+Stell im ersten Tab zuerst Modell und Prozessor (\"PiStorm mit Emu68\") ein und hake dann bei Config \"Zugriff auf die SD-Karte (FAT32)\" an.	First set the model and processor (\"PiStorm with Emu68\") in the first tab, then tick \"Access to the SD card (FAT32)\" in Config.	Stell in'n eersten Tab toeerst Modell un Perzesser (\"PiStorm mit Emu68\") in un sett denn bi Config den Haken bi \"An de SD-Kaart rankamen (FAT32)\".
+Soll ich \"Zugriff auf die SD-Karte (FAT32)\" jetzt anhaken? Die HDF musst du danach neu erstellen.	Shall I tick \"Access to the SD card (FAT32)\" now? You have to create the HDF again afterwards.	Schall ik nu den Haken bi \"An de SD-Kaart rankamen (FAT32)\" setten? De HDF musst du denn nieg maken.
+Netzwerk	Network	Nettwark
+Der Ordner, in dem deine gekaufte Roadshow-Datei (.lha) liegt. Sie bleibt gepackt.\nLeer: Das Tool sucht im Tools-Ordner und neben der EXE.	The folder with your purchased Roadshow file (.lha). Leave it packed.\nEmpty: the tool looks in the tools folder and next to the EXE.	De Orner, wo dien köffte Roadshow-Datei (.lha) in liggt. De blifft inpackt.\nLeddig: Dat Tool söcht in'n Tools-Orner un blangen de EXE.
+Ordner mit der gekauften Roadshow-Datei (.lha)	Folder with the purchased Roadshow file (.lha)	Orner mit de köffte Roadshow-Datei (.lha)
+Netzwerk-Software für den Amiga.\nAmiTCP_NG ist frei und verbindet sich beim Start von selbst.\nRoadshow Demo: läuft 15 Minuten, dann ist ein Neustart nötig.\nRoadshow (gekauft): verbindet sich beim Start von selbst.	Network software for the Amiga.\nAmiTCP_NG is free and connects by itself at startup.\nRoadshow demo: runs for 15 minutes, then needs a reboot.\nRoadshow (purchased): connects by itself at startup.	Nettwark-Software för den Amiga.\nAmiTCP_NG is free un verbinnt sik bi't Anmaken vun alleen.\nRoadshow Demo: löppt 15 Minuten, denn musst du den Amiga nieg anmaken.\nRoadshow (köfft): verbinnt sik bi't Anmaken vun alleen.
+WLAN-Name:	Wi-Fi name:	WLAN-Naam:
+Passwort:	Password:	Passwoort:
+verdeckt	hidden	todeckt
+Name vom WLAN (SSID), Groß- und Kleinschreibung genau wie am Router.	Name of the Wi-Fi (SSID), upper and lower case exactly as on the router.	Naam vun't WLAN (SSID), groot un lütt jüst so as an'n Router.
+Auf die Amiga-Platte kommt nur der daraus berechnete Schlüssel, nicht das Passwort.\nAm PC speichert das Tool es verschlüsselt, lesbar nur mit deinem Windows-Konto.	Only the key calculated from it goes onto the Amiga disk, not the password.\nOn the PC the tool stores it encrypted, readable only with your Windows account.	Op de Amiga-Plaat kummt blots de Slötel, de dorut utrekent warrt, nich dat Passwoort.\nOp'n PC spiekert dat Tool dat verslötelt, lesen kannst du dat blots mit dien Windows-Konto.
+Netzlaufwerk (SMB)	Network drive (SMB)	Nettloopwark (SMB)
+PC oder NAS (IP):	PC or NAS (IP):	PC oder NAS (IP):
+Freigabe:	Share:	Freegaav:
+Nutzer:	User:	Bruker:
+Zum Beispiel 192.168.178.20. Du kannst auch \\\\192.168.178.20\\Daten einfügen, das Tool teilt es auf.	For example 192.168.178.20. You can also paste \\\\192.168.178.20\\Data, the tool splits it up.	To'n Bispeel 192.168.178.20. Du kannst ok \\\\192.168.178.20\\Daten inklistern, dat Tool deelt dat op.
+Der Name, unter dem der Ordner im Netz freigegeben ist, nicht der Pfad auf dem PC.	The name under which the folder is shared on the network, not its path on the PC.	De Naam, ünner den de Orner in't Nett freegeven is, nich de Padd op'n PC.
+Nutzer am PC oder NAS. Leer lassen, wenn die Freigabe ohne Anmeldung geht.	User on the PC or NAS. Leave empty if the share works without a login.	Bruker op'n PC oder NAS. Leddig laten, wenn dat ahn Anmellen geiht.
+Auf die Amiga-Platte kommt nur der NTLM-Hash davon. Leer lassen, dann fragt der Amiga beim Verbinden danach.	Only its NTLM hash goes onto the Amiga disk. Leave empty and the Amiga asks for it when connecting.	Op de Amiga-Plaat kummt dorvun blots de NTLM-Hash. Lettst du dat leddig, fraagt de Amiga bi't Verbinnen dorna.
+Grafik	Graphics	Grafik
+Workbench auf:	Workbench on:	Workbench op:
+Wo die Workbench erscheint. Amiga-Monitor: wie immer am Amiga.\nHDMI: nur noch am Raspberry Pi, der Amiga-Monitor zeigt dann keine Workbench mehr.	Where the Workbench appears. Amiga monitor: on the Amiga as usual.\nHDMI: only on the Raspberry Pi, the Amiga monitor then no longer shows a Workbench.	Wo de Workbench to sehn is. Amiga-Monitor: as jümmers an'n Amiga.\nHDMI: blots noch an'n Raspberry Pi, de Amiga-Monitor wiest denn keen Workbench mehr.
+Damit laufen Programme in hoher Auflösung über den HDMI-Anschluss vom Raspberry Pi. Mit \"Amiga-Monitor\" bleibt die Workbench, wo sie ist. Die Auflösung für HDMI stellst du im Tab EMU68 Turbokarte ein.	Lets programs run in high resolution on the HDMI port of the Raspberry Pi. With \"Amiga monitor\" the Workbench stays where it is. You set the HDMI resolution in the tab EMU68 accelerator.	Dormit loopt Programmen in hoge Oplösung över den HDMI-Anslutt vun'n Raspberry Pi. Mit \"Amiga-Monitor\" blifft de Workbench, wo se is. De HDMI-Oplösung stellst du in'n Tab EMU68 Turbokaart in.
+Mit dieser Einstellung kommt die Workbench nur noch aus dem HDMI-Anschluss vom Raspberry Pi. Der alte Amiga-Monitor zeigt keine Workbench mehr.\n\nNimm das nur, wenn am Raspberry Pi ein Monitor hängt. Er muss 	With this setting the Workbench only comes out of the HDMI port of the Raspberry Pi. The old Amiga monitor no longer shows a Workbench.\n\nOnly use this if a monitor is connected to the Raspberry Pi. It must support 	Mit düsse Instellung kummt de Workbench blots noch ut den HDMI-Anslutt vun'n Raspberry Pi. De ole Amiga-Monitor wiest keen Workbench mehr.\n\nNimm dat blots, wenn an'n Raspberry Pi en Monitor hangt. De mutt dat könen: 
+ können.\n\nSpiele und Programme mit normaler Amiga-Grafik kommen weiter über den Amiga-Anschluss, außer du hast einen Framethrower.\n\nWorkbench auf HDMI umstellen?	.\n\nGames and programs with normal Amiga graphics still use the Amiga video port, unless you have a Framethrower.\n\nSwitch the Workbench to HDMI?	.\n\nSpelen un Programmen mit normale Amiga-Grafik kaamt wieder över den Amiga-Anslutt, wenn du keen Framethrower hest.\n\nWorkbench op HDMI ümstellen?
+SD-Karte im Raspberry Pi	SD card in the Raspberry Pi	SD-Kaart in'n Raspberry Pi
+Installiert den Treiber fat95. Die SD-Karte erscheint am Amiga als EMU68, gut zum Übertragen von Dateien. Danach im Tab EMU68 Turbokarte auch die SD-Karte neu erstellen.	Installs the driver fat95. The SD card appears on the Amiga as EMU68, handy for transferring files. Afterwards create the SD card again in the tab EMU68 accelerator.	Sett den Driever fat95 rop. De SD-Kaart duukt op'n Amiga as EMU68 op, goot to'n Dateien röverbringen. Dorna in'n Tab EMU68 Turbokaart ok de SD-Kaart nieg maken.
+Datei (.7z):	File (.7z):	Datei (.7z):
+Download-Seite öffnen	Open download page	Download-Siet opmaken
+Bringt AGA-Spiele auf den Amiga 500 und 600. Picasso96, der Zugriff auf die SD-Karte und WHDLoad kommen automatisch dazu. Die Datei lädst du selbst herunter und lässt sie gepackt. Sie gilt auch für die SD-Karte.	Brings AGA games to the Amiga 500 and 600. Picasso96, SD card access and WHDLoad are added automatically. You download the file yourself and leave it packed. It is used for the SD card too.	Bringt AGA-Spelen op den Amiga 500 un 600. Picasso96, de Togriep op de SD-Kaart un WHDLoad kaamt vun alleen dorto. De Datei laadst du sülvst daal un lettst ehr inpackt. Se gellt ok för de SD-Kaart.
+Die Datei AGA-Storm_universal_... von 	The file AGA-Storm_universal_... from 	De Datei AGA-Storm_universal_... vun 
+. Sie bleibt gepackt.	. Leave it packed.	. Se blifft inpackt.
+Zurück zur Festplatte	Back to the hard disk	Trüch na de Fastplaat
+Diese Einstellungen kommen mit auf die Amiga-Festplatte, sobald du dort auf \"HDF erstellen\" klickst. Nach jeder Änderung die HDF neu erstellen und auf die Karte schreiben.	These settings go onto the Amiga hard disk as soon as you click \"Create HDF\" there. After every change, create the HDF again and write it to the card.	Düsse Instellungen kaamt mit op de Amiga-Fastplaat, so as du dor op \"HDF maken\" klickst. Na elkeen Ännern de HDF nieg maken un op de Kaart schrieven.
+Spiele und Demos für iGame und AGLaunch	Games and demos for iGame and AGLaunch	Spelen un Demos för iGame un AGLaunch
+Ordner mit Spielen:	Folder with games:	Orner mit Spelen:
+Ordner mit Demos:	Folder with demos:	Orner mit Demos:
+Demos für WHDLoad und solche, die einfach als Programm starten. Kommen nach Work:Demos, bei nur einer Partition nach FrankyByte/Demos.\nDisketten-Images (ADF, DMS) kopiert das Tool mit, starten kann es sie nicht.	Demos for WHDLoad and those that simply start as a program. They go to Work:Demos, with a single partition to FrankyByte/Demos.\nDisk images (ADF, DMS) are copied too, but the tool cannot start them.	Demos för WHDLoad un solk, de eenfach as Programm anloopt. Kaamt na Work:Demos, bi blots een Partitschoon na FrankyByte/Demos.\nDisketten-Images (ADF, DMS) nimmt dat Tool mit, anmaken kann dat de nich.
+Kommt nach Work:Games und Work:Demos und steht dann in iGame, bei ClassicWB auch in AGLaunch. Archive (LHA, LZX, ZIP) entpackt das Tool dabei.	Goes to Work:Games and Work:Demos and is then listed in iGame, with ClassicWB also in AGLaunch. The tool unpacks archives (LHA, LZX, ZIP).	Kummt na Work:Games un Work:Demos un steiht denn in iGame, bi ClassicWB ok in AGLaunch. Archiven (LHA, LZX, ZIP) packt dat Tool dorbi ut.
+Spielstände getrennt speichern in	Keep saved games separately in	Speelstänn extra spiekern in
+Steht als SavePath in S:WHDLoad.prefs. Jedes Spiel bekommt darin eine eigene Schublade.\nOhne Haken speichert WHDLoad im Ordner vom Spiel.	Stored as SavePath in S:WHDLoad.prefs. Each game gets its own drawer in there.\nWithout the tick, WHDLoad saves in the folder of the game.	Steiht as SavePath in S:WHDLoad.prefs. Elkeen Speel kriggt dor en egen Schuuv in.\nAhn Haken spiekert WHDLoad in'n Orner vun't Speel.
+Steht als QuitKey in S:WHDLoad.prefs und gilt für alle WHDLoad-Spiele.	Stored as QuitKey in S:WHDLoad.prefs and used for all WHDLoad games.	Steiht as QuitKey in S:WHDLoad.prefs un gellt för all WHDLoad-Spelen.
+Unterordner bleiben erhalten. Bei nur einer Partition kommen die Spiele nach FrankyByte/Games.\nBeim Erstellen braucht das Tool neben der HDF kurz so viel Platz, wie die Spiele entpackt groß sind.	Subfolders are kept. With a single partition the games go to FrankyByte/Games.\nWhile creating, the tool briefly needs as much space next to the HDF as the unpacked games take up.	Ünnerorners blievt so. Bi blots een Partitschoon kaamt de Spelen na FrankyByte/Games.\nBi't Maken bruukt dat Tool blangen de HDF för'n Ogenblick so veel Platz, as de Spelen utpackt groot sünd.
+Angaben zu den Spielen	Details of the games	Wat över de Spelen bekannt is
+Titel, Genre, Jahr, Spielerzahl und Chipsatz eintragen	Fill in title, genre, year, players and chipset	Titel, Genre, Johr, Spelers un Chipsatz indregen
+Kommt aus der WHDLoad-Database von MrV2K. Jedes erkannte Spiel bekommt eine igame.data. Eine vorhandene bleibt, wie sie ist.	Comes from the WHDLoad Database by MrV2K. Every recognised game gets an igame.data. An existing one stays as it is.	Kummt ut de WHDLoad-Database vun MrV2K. Elkeen Speel, dat dat Tool kennt, kriggt en igame.data. Is al een dor, blifft de so.
+WHDLoad-Database im Browser öffnen	Open the WHDLoad Database in the browser	WHDLoad-Database in'n Browser opmaken
+Der Browser lässt sich nicht öffnen. Die Adresse ist 	The browser cannot be opened. The address is 	De Browser will nich opgahn. De Adress is 
+Macht das vor jedem WHDLoad-Spiel von selbst. Braucht Emu68 ab 1.0.	Does this by itself before every WHDLoad game. Needs Emu68 1.0 or later.	Maakt dat vör elkeen WHDLoad-Speel vun alleen. Bruukt Emu68 af 1.0.
+Fenster mit Reglern und drei Tempo-Stufen im Menü Tools. MUI kommt automatisch mit.	Window with sliders, and three speed steps in the Tools menu. MUI is added automatically.	Finster mit Reglers un dree Tempo-Stopen in't Menü Tools. MUI kummt vun alleen mit.
+Gefundene Spiele und Demos	Games and demos found	Spelen un Demos, de dat Tool funnen hett
+Nur zeigen:	Show only:	Blots wiesen:
+Favoriten	Favourites	Favoriten
+Gekauft	Bought	Köfft
+ähnliche Namen	similar names	lieke Naams
+nicht erkannte	not recognised	nich kennt
+Favorit	Favourite	Favorit
+Merkt sich die markierten Spiele als gekauft, mit dem heutigen Datum, oder nimmt das wieder weg.	Marks the selected games as bought, with today's date, or removes the mark.	Markt sik de utsöchten Spelen as köfft, mit dat Datum vun hüüt, oder nimmt dat wedder weg.
+Spiele, die du gekauft hast, zum Beispiel bei itch.io. Ein Klick auf die Spalte Gekauft sortiert nach Datum.	Games you have bought, for example on itch.io. Click the column Bought to sort by date.	Spelen, de du köfft hest, to'n Bispeel bi itch.io. En Klick op de Spalt Köfft sorteert na Datum.
+Macht die markierten Spiele zu Favoriten oder nimmt sie wieder heraus. Geht auch mit der Leertaste.\nMehrere markieren: mit Strg oder Umschalt anklicken.	Makes the selected games favourites or removes them again. The space bar works too.\nSelect several: click with Ctrl or Shift.	Maakt ut de utsöchten Spelen Favoriten oder nimmt se wedder rut. Geiht ok mit de Leddigtast.\nMehrere utsöken: mit Strg oder Ümschalt anklicken.
+Am Amiga stehen sie in AGLaunch auf der ersten Seite, in iGame unter Favoriten.	On the Amiga they are on the first page of AGLaunch, and under favourites in iGame.	Op'n Amiga staht se in AGLaunch op de eerste Siet, in iGame ünner de Favoriten.
+Stimmt so	Correct	Passt so
+Diese Spiele hat das Tool nur über einen ähnlichen Namen gefunden. Schau nach, ob sie stimmen.	The tool found these games only by a similar name. Check whether they are right.	Düsse Spelen hett dat Tool blots över en lieken Naam funnen. Kiek mol na, of dat hen kummt.
+Nicht in der Datenbank oder Archiv kaputt.	Not in the database, or the archive is broken.	Nich in de Datenbank oder Archiv twei.
+Bestätigt die markierten orangen Spiele, sie gelten danach als geprüft.\nMehrere markieren: mit Strg oder Umschalt anklicken, alle mit Strg+A.	Confirms the selected orange games, they then count as checked.\nSelect several: click with Ctrl or Shift, all with Ctrl+A.	Seggt Jo to de utsöchten orangen Spelen, dorna gellt se as naakeken.\nMehrere utsöken: mit Strg oder Ümschalt anklicken, all mit Strg+A.
+Neu einlesen	Read again	Nieg inlesen
+Titel am Amiga	Title on the Amiga	Titel op'n Amiga
+Jahr	Year	Johr
+Spieler	Players	Spelers
+Chipsatz	Chipset	Chipsatz
+Angaben	Details	Woher
+Archiv oder Ordner	Archive or folder	Archiv oder Orner
+Doppelklick: Titel, Genre und Jahr ändern. \"Favorit\" oder Leertaste: als Favorit markieren. \"Gekauft\": mit Datum merken. Alles steht in Spiele.ini.\nRot heißt nicht erkannt oder kaputt, Orange über einen ähnlichen Namen gefunden. Stimmt ein oranges Spiel, markieren und auf \"Stimmt so\" klicken.	Double-click: change title, genre and year. \"Favourite\" or space bar: mark as favourite. \"Bought\": remember with date. Everything is stored in Spiele.ini.\nRed means not recognised or broken, orange means found by a similar name. If an orange game is right, select it and click \"Correct\".	Dubbelklick: Titel, Genre un Johr ännern. \"Favorit\" oder Leddigtast: as Favorit marken. \"Köfft\": mit Datum marken. Allens steiht in Spiele.ini.\nRoot heet nich kennt oder twei, Orange över en lieken Naam funnen. Stimmt en oranget Speel, utsöken un op \"Passt so\" klicken.
+2  Wie groß?	2  How big?	2  Wo groot?
+davon Workbench (DH0):	Workbench (DH0):	dorvun Workbench (DH0):
+alles in einer Partition	all in one partition	allens in een Partitschoon
+Passend	Best fit	Passlich
+Stellt die kleinste Größe ein, in die deine Spiele, Tools und Dateien passen, mit etwas Platz für Spielstände.	Sets the smallest size that holds your games, tools and files, with some room for saved games.	Stellt de lüttste Grött in, wo dien Spelen, Tools un Dateien rinpasst, mit beten Platz för Speelstänn.
+3  Wohin?	3  Where to?	3  Woneem hen?
+Speichern ...	Save ...	Spiekern ...
+HDF erstellen	Create HDF	HDF maken
+Auf Karte schreiben ...	Write to card ...	Op Kaart schrieven ...
+Schreibt die HDF auf eine CF- oder SD-Karte für einen original Amiga. Windows fragt dafür nach Administratorrechten.	Writes the HDF to a CF or SD card for an original Amiga. Windows will ask for administrator rights.	Schrifft de HDF op en CF- oder SD-Kaart för en echten Amiga. Windows fraagt dorför na Administrater-Rechten.
+Ordner mit den AmigaOS-3.2- und 3.2.3-Disketten (ADF). Unterordner werden mit durchsucht.	Folder with the AmigaOS 3.2 and 3.2.3 disks (ADF). Subfolders are searched too.	Orner mit de AmigaOS-3.2- un 3.2.3-Disketten (ADF). Ünnerorners warrt mit dörchsöcht.
+Ordner, dessen Inhalt mit auf die Festplatte soll	Folder whose contents go onto the hard disk	Orner, de mit op de Fastplaat schall
+Ordner mit deinen Demos, gepackt oder entpackt. Unterordner kommen mit.	Folder with your demos, packed or unpacked. Subfolders are included.	Orner mit dien Demos, inpackt oder utpackt. Ünnerorners kaamt mit.
+Ordner mit deinen WHDLoad-Spielen, gepackt oder entpackt. Unterordner kommen mit.	Folder with your WHDLoad games, packed or unpacked. Subfolders are included.	Orner mit dien WHDLoad-Spelen, inpackt oder utpackt. Ünnerorners kaamt mit.
+Downloads.ini lässt sich nicht anlegen:\n	Downloads.ini cannot be created:\n	Downloads.ini lett sik nich anleggen:\n
+Downloads.ini geöffnet. Nach dem Speichern auf \"Neu laden\" klicken.	Downloads.ini opened. After saving, click \"Reload\".	Downloads.ini is op. Na't Spiekern op \"Nieg laden\" klicken.
+Der Editor startet nicht. Die Datei liegt hier:\n	The editor does not start. The file is here:\n	De Editor kummt nich in'e Gangen. De Datei liggt hier:\n
+Lese die Ordner neu ein.	Reading the folders again.	Ik lees de Orners nochmaal in.
+Ordner mit deinen eigenen Amiga-Programmen (LHA, LZX oder Programmordner). Sie landen am Amiga in Programs.	Folder with your own Amiga programs (LHA, LZX or program folders). They go to the drawer Tools on the Amiga.	Orner mit dien egen Amiga-Programmen (LHA, LZX oder Programm-Orners). Se landt op'n Amiga in de Schuuv Tools.
+Ordner mit deinen Kickstart-ROMs. WHDLoad braucht vor allem 1.3 (A500) und 3.1 (A1200).	Folder with your Kickstart ROMs. WHDLoad above all needs 1.3 (A500) and 3.1 (A1200).	Orner mit dien Kickstart-ROMs. WHDLoad bruukt vör allen 1.3 (A500) un 3.1 (A1200).
+ClassicWB LITE braucht einen 68020, mit dem 68000 geht ClassicWB 68K.	ClassicWB LITE needs a 68020, with the 68000 use ClassicWB 68K.	ClassicWB LITE bruukt en 68020, mit den 68000 geiht ClassicWB 68K.
+ bringt schon mit: Directory Opus, LHA, SysInfo, ToolsDaemon	 already includes: Directory Opus, LHA, SysInfo, ToolsDaemon	 hett al mit an Boord: Directory Opus, LHA, SysInfo, ToolsDaemon
+ und MUI. GoVD passt nicht dazu.	 and MUI. GoVD does not work with it.	 un MUI. GoVD verdriggt sik dor nich mit.
+. GoVD passt nicht dazu. iGame gibt es nur mit ClassicWB LITE oder der normalen Workbench.	. GoVD does not work with it. iGame is only available with ClassicWB LITE or the normal Workbench.	. GoVD verdriggt sik dor nich mit. iGame gifft dat blots mit ClassicWB LITE oder de normale Workbench.
+Die HDF wird gerade erstellt. Abbrechen?	The HDF is being created. Cancel?	De HDF warrt jüst maakt. Afbreken?
+Ordner mit den 3.2- und 3.2.3-Disketten wählen. Unterordner werden mit durchsucht.	Choose the folder with the 3.2 and 3.2.3 disks. Subfolders are searched too.	Söök den Orner mit de 3.2- un 3.2.3-Disketten ut. Ünnerorners warrt mit dörchsöcht.
+, nutzt Hst.Amiga (H. N. Stengaard) und pfs3aio (M. Pelt, T. Wilen).	, uses Hst.Amiga (H. N. Stengaard) and pfs3aio (M. Pelt, T. Wilen).	, bruukt Hst.Amiga (H. N. Stengaard) un pfs3aio (M. Pelt, T. Wilen).
+Bereit.	Ready.	Moin! Kann losgahn.
+ClassicWB LITE braucht einen 68020, jetzt ist ClassicWB 68K gewählt.	ClassicWB LITE needs a 68020, ClassicWB 68K is selected now.	ClassicWB LITE bruukt en 68020, nu is ClassicWB 68K utsöcht.
+Danach mit \"Auf Karte schreiben\" auf eine CF- oder SD-Karte bringen.\r\nAls Datei kopiert findet der Amiga die HDF nicht.	Afterwards use \"Write to card\" to put it on a CF or SD card.\r\nIf you copy it as a file, the Amiga will not find the HDF.	Dorna mit \"Op Kaart schrieven\" op en CF- oder SD-Kaart bringen.\r\nBlots as Datei kopeert finnt de Amiga de HDF nich.
+Als dh0.hdf ins Hauptverzeichnis der SD-Karte kopieren, dann findet der NanoMig sie von selbst.	Copy it as dh0.hdf to the root of the SD card, then the NanoMig finds it by itself.	As dh0.hdf ganz baven op de SD-Kaart kopeern, denn finnt de NanoMig ehr vun alleen.
+Kickstart 3.2.3 braucht keine Modul-Diskette.	Kickstart 3.2.3 needs no modules disk.	Kickstart 3.2.3 bruukt keen Modul-Diskett.
+Es fehlt die Diskette 	Missing disk 	Dor fehlt de Diskett 
+Braucht die Diskette 	Needs the disk 	Bruukt de Diskett 
+, ist da.	, found.	, is dor.
+Die HDF gibt es noch nicht:\n	The HDF does not exist yet:\n	De HDF gifft dat noch nich:\n
+\n\nBitte erst auf \"HDF erstellen\" klicken.	\n\nPlease click \"Create HDF\" first.	\n\nKlick eerst op \"HDF maken\".
+Die HDF lässt sich nicht öffnen: 	The HDF cannot be opened: 	De HDF lett sik nich opmaken: 
+Diese HDF wurde mit anderen Einstellungen erstellt:\n\nHDF: 	This HDF was created with different settings:\n\nHDF: 	Düsse HDF is mit annere Instellungen maakt worrn:\n\nHDF: 
+\nEingestellt: 	\nSet now: 	\nInstellt: 
+\n\nBesser erst noch einmal auf \"HDF erstellen\" klicken. Trotzdem diese HDF schreiben?	\n\nBetter click \"Create HDF\" once more first. Write this HDF anyway?	\n\nKlick beter eerst nochmaal op \"HDF maken\". Liekers düsse HDF schrieven?
+Für die Kopie der HDF fehlt Platz auf 	Not enough space for a copy of the HDF on 	För en Kopie vun de HDF fehlt Platz op 
+. Speicher die HDF auf eine eingebaute Festplatte.	. Save the HDF to a built-in hard disk.	. Spieker de HDF op en inboote Fastplaat.
+Die HDF liegt auf 	The HDF is on 	De HDF liggt op 
+, ich lege erst eine Kopie auf diesem PC an.	, I will make a copy on this PC first.	, ik legg eerstmaal en Kopie op düssen PC an.
+Fenster zum Schreiben der Karte geöffnet.	Window for writing the card opened.	Finster to'n Kaart schrieven is op.
+Ohne Administratorrechte geht das Schreiben auf die Karte nicht.	Writing to the card does not work without administrator rights.	Ahn Administrater-Rechten warrt dat nix mit de Kaart.
+Fenster für die Karte geschlossen.	Window for the card closed.	Finster för de Kaart is to.
+Das geht so nicht: 	That does not work: 	So geiht dat nich: 
+CF-Karte PCMCIA	CF card PCMCIA	CF-Kaart PCMCIA
+CF-Karte	CF card	CF-Kaart
+ (dabei)	 (included)	 (al dor)
+ (geht nicht)	 (not possible)	 (geiht nich)
+Rechne aus, wie viel Platz du brauchst ...	Calculating how much space you need ...	Ik reken ut, wo veel Platz du bruukst ...
+Spiele	games	Spelen
+eigene	own files	egen
+Gebraucht etwa: Workbench 	Needed, roughly: Workbench 	Bruukt warrt so bi: Workbench 
+Das reicht nicht, es fehlen 	Not enough, missing 	Dat langt nich, dor fehlt 
+Passt, etwa 	Fits, about 	Passt, so bi 
+ bleiben frei.	 remain free.	 blievt free.
+Work ist zu klein, es fehlen 	Work is too small, missing 	Work is to lütt, dor fehlt 
+Die Workbench-Partition ist zu klein, es fehlen 	The Workbench partition is too small, missing 	De Workbench-Partitschoon is to lütt, dor fehlt 
+Passt, auf Work bleiben etwa 	Fits, free space left on Work: about 	Passt, op Work blievt so bi 
+ frei.	.	 free.
+So viel passt nicht auf eine Festplatte	That is too much for one hard disk	So veel passt nich op een Fastplaat
+ mit Kickstart 3.1, da gehen höchstens 	 with Kickstart 3.1, the limit there is 	 mit Kickstart 3.1, dor gaht höögstens 
+. Nimm weniger Spiele.	. Choose fewer games.	. Nimm 'n poor Spelen weniger.
+Größe eingestellt: 	Size set to 	Grött instellt: 
+Die Workbench-Partition ist größer als die Festplatte.	The Workbench partition is larger than the hard disk.	De Workbench-Partitschoon is grötter as de Fastplaat.
+   ·   Dateisystem PFS3	   ·   File system PFS3	   ·   Dateisystem PFS3
+\r\nÜber 8 GB ist noch nicht getestet.	\r\nMore than 8 GB has not been tested yet.	\r\nÖver 8 GB hett noch keeneen utprobeert.
+\r\nPasst auf eine Karte mit 	\r\nFits on a card with 	\r\nPasst op en Kaart mit 
+. Karten haben immer etwas weniger, als draufsteht.	. Cards always hold a little less than the label says.	. Kaarten hebbt jümmers beten weniger, as dor op steiht.
+\r\nFür den NanoMig muss die SD-Karte exFAT haben, FAT32 kann nur Dateien bis 4 GB.	\r\nFor the NanoMig the SD card must use exFAT, FAT32 only allows files up to 4 GB.	\r\nFör den NanoMig mutt de SD-Kaart exFAT hebben, FAT32 kann blots Dateien bet 4 GB.
+Amiga-Festplatte (*.hdf)|*.hdf	Amiga hard disk (*.hdf)|*.hdf	Amiga-Fastplaat (*.hdf)|*.hdf
+Den Ordner gibt es nicht.	This folder does not exist.	Den Orner gifft dat nich.
+Suche Disketten ...	Searching for disks ...	Ik söök Disketten ...
+Alles da: 	Complete: 	Allens dor: 
+ von 	 of 	 vun 
+ Disketten gefunden.	 disks found.	 Disketten funnen.
+\r\nEs fehlen nur optionale.	\r\nOnly optional ones are missing.	\r\nDor fehlt blots welk, de nich nödig doot.
+Es fehlt eine Diskette: 	One disk is missing: 	Dor fehlt een Diskett: 
+Es fehlen 	Missing 	Dor fehlt 
+ Disketten: 	 disks: 	 Disketten: 
+Ordner mit deinen Kickstart-ROMs wählen, vor allem 1.3 und 3.1.	Choose the folder with your Kickstart ROMs, above all 1.3 and 3.1.	Söök den Orner mit dien Kickstart-ROMs ut, vör allen 1.3 un 3.1.
+Suche Kickstarts ...	Searching for Kickstarts ...	Ik söök Kickstarts ...
+Kein passendes Kickstart gefunden.	No suitable Kickstart found.	Keen Kickstart funnen, dat passt.
+Gefunden: 	Found: 	Funnen: 
+\r\nKickstart 1.3 fehlt, viele Spiele brauchen es.	\r\nKickstart 1.3 is missing, many games need it.	\r\nKickstart 1.3 fehlt, un dat bruukt en Barg Spelen.
+Haken setzen, das Tool lädt alles Nötige aus dem Netz.	Tick what you want, the tool downloads everything needed.	Sett dien Haken, dat Tool haalt allens, wat nödig deit, ut't Nett.
+Alles schon geladen.	Everything is already downloaded.	Allens al dor.
+Lädt beim Erstellen 	Downloads 	Bi't Maken laadt dat Tool 
+ein Archiv	one archive	een Archiv
+ Archive	 archives	 Archiven
+ aus dem Netz.	 while creating.	 ut't Nett.
+Nur für eigene Programme, die oben nicht stehen. Kann leer bleiben.	Only for your own programs that are not listed above. Can stay empty.	Blots för dien egen Programmen, de baven nich staht. Kann ok leddig blieven.
+Keine eigenen Programme drin.	No programs of your own in there.	Keen egen Programmen in.
+Kommt nach Work/Tools: 	Goes to Work/Tools: 	Kummt na Work/Tools: 
+ und 	 and 	 un 
+ weitere	 more	 annere
+Verbindet sich beim Start von selbst.	Connects by itself at startup.	Verbinnt sik bi't Anmaken vun alleen.
+Läuft 15 Minuten, dann den Amiga neu starten. Zum Verbinden Programs/WLAN öffnen und \"Verbinden\" anklicken.	Runs for 15 minutes, then reboot the Amiga. To connect, open Programs/WLAN and click \"Verbinden\".	Löppt 15 Minuten, denn den Amiga nieg anmaken. To'n Verbinnen Programs/WLAN opmaken un \"Verbinden\" anklicken.
+Im Ordner liegt keine Roadshow-Datei (.lha). Die Demo zählt hier nicht.	There is no Roadshow file (.lha) in the folder. The demo does not count here.	In den Orner liggt keen Roadshow-Datei (.lha). De Demo tellt hier nich.
+Geht nur mit Prozessor \"PiStorm mit Emu68\".	Only works with the processor \"PiStorm with Emu68\".	Geiht blots mit den Perzesser \"PiStorm mit Emu68\".
+Oben anhaken, dann Name und Passwort eintragen.	Tick the box above, then enter name and password.	Baven en Haken setten, denn Naam un Passwoort indregen.
+Ohne Passwort, also ein offenes WLAN.	No password, so an open Wi-Fi.	Ahn Passwoort, also en apen WLAN.
+Der Router braucht WPA2 mit AES, am besten 2,4 GHz.	The router needs WPA2 with AES, preferably 2.4 GHz.	De Router bruukt WPA2 mit AES, an'n besten 2,4 GHz.
+Am Amiga gibt es dann im Menü Network den Punkt \"Netzlaufwerk\". Damit verbindet er sich mit dem Ordner. Braucht WLAN.	The Amiga then has the entry \"Netzlaufwerk\" in the menu Network. It connects to the folder. Needs Wi-Fi.	Op'n Amiga gifft dat denn in't Menü Network den Punkt \"Netzlaufwerk\". Dormit verbinnt he sik mit den Orner. Bruukt WLAN.
+Ohne Nutzer klappt es oft nicht. Trag besser einen Nutzer mit Passwort ein.	It often fails without a user. Better enter a user with a password.	Ahn Bruker klappt dat faken nich. Drääg man lever en Bruker mit Passwoort in.
+Ohne Passwort fragt der Amiga beim Verbinden danach.	Without a password, the Amiga asks for it when connecting.	Ahn Passwoort fraagt de Amiga bi't Verbinnen dorna.
+Am Amiga im Menü Network \"Netzlaufwerk\" wählen. Danach liegt \"	On the Amiga choose \"Netzlaufwerk\" in the menu Network. The Workbench then shows \"	Op'n Amiga in't Menü Network \"Netzlaufwerk\" utsöken. Dorna liggt \"
+\" auf der Workbench.	\".	\" op de Workbench.
+Noch kein Ordner gewählt.	No folder chosen yet.	Noch keen Orner utsöcht.
+keine, Ordner im Tab GAMES wählen	none, choose a folder in the GAMES tab	keen, Orner in'n Tab GAMES utsöken
+Suche ...	Searching ...	Ik söök ...
+Den Ordner mit den Spielen gibt es nicht.	The folder with the games does not exist.	Den Orner mit de Spelen gifft dat nich.
+Den Ordner mit den Demos gibt es nicht.	The folder with the demos does not exist.	Den Orner mit de Demos gifft dat nich.
+Darin sind keine	No WHDLoad games	Dor sünd keen
+nur Demos	only demos	blots Demos
+, dazu Demos	, plus demos	, dorto Demos
+Demos gewählt.	Demos chosen.	Demos utsöcht.
+ Lese sie ein ...	 Reading them ...	 Ik lees se in ...
+Die Liste geht gerade nicht: 	The list does not work right now: 	De List geiht jüst nich: 
+bleiben weg (	left out (	blievt weg (
+ Spiel	 game	 Speel
+ Spiele	 games	 Spelen
+ Demo	 demo	 Demo
+ Demos	 demos	 Demos
+, die Datenbank ließ sich nicht laden.	, the database could not be loaded.	, de Datenbank leet sik nich laden.
+, alle erkannt	, all recognised	, all kennt
+, davon 	, of these 	, dorvun 
+ nicht erkannt	 not recognised	 nich kennt
+ über ähnliche Namen	 by similar names	 över lieke Naams
+Archiv ist kaputt	archive is broken	Archiv is twei
+Das Archiv lässt sich nicht lesen und kommt nicht mit auf die Platte. Lade es neu herunter.	The archive cannot be read and will not go onto the disk. Download it again.	Dat Archiv lett sik nich lesen un kummt nich mit op de Plaat. Laad dat nieg daal.
+In dem Archiv ist kein WHDLoad-Spiel, zuordnen geht deshalb nicht.	There is no WHDLoad game in this archive, so it cannot be assigned.	In dat Archiv is keen WHDLoad-Speel, todelen geiht dorüm nich.
+Die Zuordnung lässt sich nicht speichern:\n	The assignment cannot be saved:\n	De Todeel lett sik nich spiekern:\n
+Das lässt sich nicht speichern:\n	This cannot be saved:\n	Dat lett sik nich spiekern:\n
+Im ersten Tab ist \"Leere Festplatte\" gewählt. Dann kommt hiervon nichts auf die Platte.	\"Empty hard disk\" is selected in the first tab. Nothing from here goes onto the disk then.	In'n eersten Tab is \"Leddige Fastplaat\" utsöcht. Denn kummt hiervun nix op de Plaat.
+Einstellungen für 	Settings for 	Instellungen för 
+ mit PiStorm und Emu68	 with PiStorm and Emu68	 mit PiStorm un Emu68
+Geht nur mit einem PiStorm. Stell im ersten Tab dein Modell und bei Prozessor \"PiStorm mit Emu68\" ein.	Only works with a PiStorm. In the first tab set your model, and \"PiStorm with Emu68\" as the processor.	Geiht blots mit en PiStorm. Stell in'n eersten Tab dien Modell in un bi Perzesser \"PiStorm mit Emu68\".
+WLAN	Wi-Fi	WLAN
+Netzlaufwerk	network drive	Nettloopwark
+SD-Karte	SD card	SD-Kaart
+PiStorm-Extras: nur mit Prozessor \"PiStorm mit Emu68\".	PiStorm extras: only with the processor \"PiStorm with Emu68\".	PiStorm-Extras: blots mit Perzesser \"PiStorm mit Emu68\".
+PiStorm-Extras: nichts gewählt.	PiStorm extras: none selected.	PiStorm-Extras: nix utsöcht.
+Zurzeit abgeschaltet. Am Amiga 600 mit Pi Zero 2 W startet der Amiga danach mit Fehlern.	Currently disabled. On the Amiga 600 with Pi Zero 2 W the Amiga starts with errors afterwards.	Opstunns afstellt. Op'n Amiga 600 mit Pi Zero 2 W geiht de Amiga dorna mit Fehlers an.
+Gefunden	Found	Funnen
+ Kommt nach Work.	 Goes to Work.	 Kummt na Work.
+ Braucht Emu68 26.0, eingestellt ist 1.0.7.	 Needs Emu68 26.0, but 1.0.7 is set.	 Bruukt Emu68 26.0, instellt is 1.0.7.
+ Oben noch anhaken.	 Still needs the tick above.	 Baven noch en Haken setten.
+Die Datei gibt es nicht.	This file does not exist.	De Datei gifft dat nich.
+Bitte die heruntergeladene Datei wählen.	Please choose the downloaded file.	Söök de Datei ut, de du daallaadt hest.
+Für AGA-Spiele auf Amiga 500 und 600 mit PiStorm.	For AGA games on the Amiga 500 and 600 with PiStorm.	För AGA-Spelen op Amiga 500 un 600 mit PiStorm.
+Der Amiga 600 hat keinen Ziffernblock, da fehlt diese Taste. Nimm F8, F10, ESC oder Help.	The Amiga 600 has no numeric keypad, so this key is missing. Use F8, F10, ESC or Help.	De Amiga 600 hett keen Tallenblock, de Tast gifft dat dor nich. Nimm F8, F10, ESC oder Help.
+Meist F10, manche Spiele haben eine eigene Taste. Ändern kannst du es auch am Amiga mit WHDLoad Prefs im Menü Games.	Usually F10, some games have their own key. You can also change it on the Amiga with WHDLoad Prefs in the menu Games.	Meist F10, welk Spelen hebbt en egen Tast. Ännern kannst du dat ok op'n Amiga mit WHDLoad Prefs in't Menü Games.
+Gilt für alle Spiele. Braucht ein Spiel ESC selbst, beendet die Taste es trotzdem.	Used for all games. If a game needs ESC itself, the key still quits it.	Gellt för all Spelen. Bruukt en Speel ESC sülvst, is mit de Tast liekers Fieravend.
+Gilt für alle WHDLoad-Spiele. Ändern kannst du es auch am Amiga mit WHDLoad Prefs im Menü Games.	Used for all WHDLoad games. You can also change it on the Amiga with WHDLoad Prefs in the menu Games.	Gellt för all WHDLoad-Spelen. Ännern kannst du dat ok op'n Amiga mit WHDLoad Prefs in't Menü Games.
+Dateimanager mit zwei Fenstern nebeneinander: kopieren, löschen, umbenennen, Archive ansehen. Liegt in Tools/DOpus. Braucht einen 68020.	File manager with two windows side by side: copy, delete, rename, look into archives. Installed in Tools/DOpus. Needs a 68020.	Dateimanager mit twee Finsters blangenanner: kopeern, wegdoon, ümnömen, in Archiven kieken. Liggt in Tools/DOpus. Bruukt en 68020.
+Startet Spiele und Demos von der Festplatte, die sonst nur von Diskette laufen. Braucht deine Kickstart-ROMs, vor allem 1.3 und 3.1.	Starts games and demos from the hard disk that normally only run from floppy. Needs your Kickstart ROMs, above all 1.3 and 3.1.	Smitt Spelen un Demos vun de Fastplaat an, de sünst blots vun Diskett loopt. Bruukt dien Kickstart-ROMs, vör allen 1.3 un 3.1.
+Packt LHA-Archive aus, das übliche Format im Aminet. Aufruf in der Shell: lha x archiv.lha	Unpacks LHA archives, the usual format on Aminet. In the Shell: lha x archive.lha	Packt LHA-Archiven ut, so as se in't Aminet begäng sünd. In de Shell: lha x archiv.lha
+Zeigt deine WHDLoad-Spiele als Liste und startet sie per Doppelklick. Den Ordner mit den Spielen wählst du im Tab GAMES.	Shows your WHDLoad games as a list and starts them with a double-click. You choose the folder with the games in the GAMES tab.	Wiest dien WHDLoad-Spelen as List un smitt se mit Dubbelklick an. Den Orner mit de Spelen söchst du in'n Tab GAMES ut.
+Baukasten für Fenster und Knöpfe. Allein tut MUI nichts, iGame, EmuControl und IBrowse brauchen es.	Toolkit for windows and buttons. MUI does nothing on its own, but iGame, EmuControl and IBrowse need it.	Bookasten för Finsters un Knööp. Alleen deit MUI nix, avers iGame, EmuControl un IBrowse bruukt dat.
+Zeigt, was im Amiga steckt: Prozessor, Speicher, Chipsatz, Laufwerke. Misst auch das Tempo.	Shows what is inside the Amiga: processor, memory, chipset, drives. Measures the speed too.	Wiest, wat in'n Amiga binnen is: Perzesser, Spieker, Chipsatz, Loopwarken. Meet ok, wo gau he is.
+Eigene Menüs oben in der Workbench. Deine Programme stehen schon drin, ändern kannst du sie mit Prefs/ToolsPrefs.	Your own menus at the top of the Workbench. Your programs are already in them, change them with Prefs/ToolsPrefs.	Egen Menüs baven in de Workbench. Dien Programmen staht dor al in, ännern kannst du se mit Prefs/ToolsPrefs.
+Befehl für die Shell. Gibt einer Datei oder Schublade das Bild von einem anderen Icon.	Command for the Shell. Gives a file or drawer the image of another icon.	Befehl för de Shell. Gifft en Datei oder Schuuv dat Bild vun en anner Icon.
+Mehrere Workbench-Oberflächen, zwischen denen du umschaltest. Einstellungen in Prefs/GoVD-conf.	Several Workbench screens that you can switch between. Settings in Prefs/GoVD-conf.	Mehrere Workbenches, twüschen de du hen un her springst. Instellungen in Prefs/GoVD-conf.
+Das Diskettenlaufwerk klickt nicht mehr, wenn keine Diskette drin ist. Klickt es trotzdem weiter, lass NoClick weg, sonst kann das Laufwerk Schaden nehmen.	The floppy drive stops clicking when it is empty. If it still clicks, leave NoClick out, otherwise the drive may be damaged.	Dat Diskettenloopwark höört op mit Klickern, wenn keen Diskett in is. Klickert dat liekers wieder, laat NoClick weg, sünst kann dat Loopwark tweigahn.
+Für eine CF-Karte im PCMCIA-Schacht an der Seite, nicht für die eingebaute. Sie muss mit FAT32 formatiert sein und erscheint dann auf der Workbench. Nur A600 und A1200.	For a CF card in the PCMCIA slot on the side, not for the built-in one. It must be formatted with FAT32 and then appears on the Workbench. Only A600 and A1200.	För en CF-Kaart in'n PCMCIA-Slitz an de Siet, nich för de inboote. Se mutt mit FAT32 formateert ween un duukt denn op de Workbench op. Blots A600 un A1200.
+Browser fürs Internet. MUI, AmiSSL 6 (für https) und OpenURL kommen mit. Braucht WLAN oder ein anderes Netzwerk. Ohne Key läuft er als Demo.	Web browser. MUI, AmiSSL 6 (for https) and OpenURL are included. Needs Wi-Fi or another network. Without a key it runs as a demo.	Browser för't Internet. MUI, AmiSSL 6 (för https) un OpenURL kaamt mit. Bruukt WLAN oder en anner Nettwark. Ahn Key löppt he as Demo.
+Bringt den Amiga über das WLAN vom Raspberry Pi ins Netz.	Connects the Amiga to the network through the Raspberry Pi's Wi-Fi.	Bringt den Amiga över dat WLAN vun'n Raspberry Pi in't Nett.
+Öffnet einen freigegebenen Ordner vom PC oder NAS als Laufwerk auf der Workbench. Braucht WLAN.	Opens a shared folder on a PC or NAS as a drive on the Workbench. Needs Wi-Fi.	Maakt en freegeven Orner vun'n PC oder NAS as Loopwark op de Workbench op. Bruukt WLAN.
+Grafiktreiber: Programme laufen in hoher Auflösung über den HDMI-Anschluss vom Raspberry Pi.	Graphics driver: programs run in high resolution on the HDMI port of the Raspberry Pi.	Grafikdriever: Programmen loopt in hoge Oplösung över den HDMI-Anslutt vun'n Raspberry Pi.
+Der Amiga liest und beschreibt damit die SD-Karte im Raspberry Pi, gut zum Übertragen von Dateien.	Lets the Amiga read and write the SD card in the Raspberry Pi, handy for transferring files.	De Amiga leest un beschrifft dormit de SD-Kaart in'n Raspberry Pi, goot to'n Dateien röverbringen.
+Stellt Emu68 vor jedem WHDLoad-Spiel passend ein.	Sets up Emu68 to suit each WHDLoad game before it starts.	Stellt Emu68 vör elkeen WHDLoad-Speel passlich in.
+Fenster mit den Reglern von Emu68 und drei Tempo-Stufen, für Spiele, denen der PiStorm zu schnell ist.	Window with the sliders of Emu68 and three speed steps, for games that find the PiStorm too fast.	Finster mit de Reglers vun Emu68 un dree Tempo-Stopen, för Spelen, de den PiStorm nich achteran kaamt.
+Wofür ist das?  	What is it for?  	Wat schall dat?  
+DEINE AUSWAHL\r\n\r\n	YOUR SELECTION\r\n\r\n	DIEN UTWAHL\r\n\r\n
+Noch nichts angehakt.	Nothing ticked yet.	Noch keen Haken sett.
+\r\n\r\n\r\nNICHT GEWÄHLT\r\n\r\n	\r\n\r\n\r\nNOT SELECTED\r\n\r\n	\r\n\r\n\r\nNICH UTSÖCHT\r\n\r\n
+Spiele-Zuordnungen und Profile sind importiert.	Game assignments and profiles have been imported.	Speel-Todelen un Profilen sünd inhaalt.
+Diese Version ist noch leer. Es gibt eine Sicherung vom 	This version is still empty. There is a backup from 	Düsse Verschoon is noch leddig. Dor gifft dat en Sekern vun'n 
+. Darin: 	. It contains: 	. Dor is in: 
+.\n\nJetzt übernehmen?	.\n\nImport it now?	.\n\nNu övernehmen?
+Das Importieren hat nicht geklappt:\n	The import did not work:\n	Dat Inhalen hett nich klappt:\n
+FEHLT     	MISSING   	FEHLT     
+geändert  	modified  	ännert    
+Benötigte Disketten	Disks needed	Disketten, de nödig doot
+Erkannt wird am Inhalt, die Dateinamen sind egal.\r\n\"geändert\" heißt: Diskettenname passt, Inhalt weicht vom Original ab.\r\nDie Modul-Disketten braucht nur, wer kein Kickstart 3.2.3 hat.\r\n\r\n	Disks are recognised by content, the file names do not matter.\r\n\"modified\" means: the disk name matches, but the content differs from the original.\r\nYou only need the modules disks if you have no Kickstart 3.2.3.\r\n\r\n	Dat Tool kickt op den Inholt, de Dateinaams sünd schietegaal.\r\n\"ännert\" heet: De Naam vun de Diskett passt, de Inholt is avers anners as bi't Original.\r\nDe Modul-Disketten bruukt blots, wokeen keen Kickstart 3.2.3 hett.\r\n\r\n
+AGA-STORM ist angehakt, aber die Datei fehlt noch.\n\nLade sie über \"Download-Seite öffnen\" herunter und wähle sie im Tab Config aus, oder nimm den Haken weg.	AGA-STORM is ticked, but the file is still missing.\n\nDownload it with \"Open download page\" and choose it in the Config tab, or remove the tick.	Bi AGA-STORM is en Haken sett, avers de Datei fehlt noch.\n\nLaad ehr över \"Download-Siet opmaken\" daal un söök ehr in'n Tab Config ut, oder nimm den Haken weg.
+WLAN: 	Wi-Fi: 	WLAN: 
+Im Tab GAMES fehlt die Schublade für die Spielstände.	The drawer for the saved games is missing in the GAMES tab.	In'n Tab GAMES fehlt de Schuuv för de Speelstänn.
+Netzlaufwerk: 	Network drive: 	Nettloopwark: 
+\n\ngibt es schon. Beim Ersetzen geht alles verloren, was auf dieser Amiga-Festplatte liegt.\n\nErsetzen?	\n\nalready exists. Replacing it deletes everything on this Amiga hard disk.\n\nReplace?	\n\ngifft dat al. Bi't Uttuuschen is allens weg, wat op düsse Amiga-Fastplaat liggt.\n\nUttuuschen?
+Der Zielpfad stimmt nicht: 	The target path is not valid: 	De Padd stimmt nich: 
+Abbrechen	Cancel	Afbreken
+Warte auf die Spieleliste ...	Waiting for the games list ...	Ik tööv op de Speellist ...
+In den Zielordner darf nicht geschrieben werden.	The target folder is write-protected.	In den Orner dörv nich schreven warrn.
+Unerwarteter Fehler: 	Unexpected error: 	Dor is wat scheefgahn: 
+Abgebrochen.	Cancelled.	Afbraken.
+FEHLER: 	ERROR: 	SCHIET OOK: 
+Jetzt mit \"Auf Karte schreiben\" auf eine CF- oder SD-Karte bringen.	Now put it on a CF or SD card with \"Write to card\".	Nu mit \"Op Kaart schrieven\" op en CF- oder SD-Kaart bringen.
+Datei auf die SD-Karte kopieren und im Menü (F12) als Harddisk DH0 auswählen.	Copy the file to the SD card and choose it as Harddisk DH0 in the menu (F12).	Datei op de SD-Kaart kopeern un in't Menü (F12) as Harddisk DH0 utsöken.
+Die Festplatte ist fertig:\n	The hard disk is ready:\n	De Fastplaat is fardig:\n
+\n\nJetzt auf eine Karte schreiben?	\n\nWrite it to a card now?	\n\nNu op en Kaart schrieven?
+\n\nOrdner öffnen?	\n\nOpen the folder?	\n\nOrner opmaken?
+Profile.ini lässt sich nicht lesen:\n	Profile.ini cannot be read:\n	Profile.ini lett sik nich lesen:\n
+Das Profil \"	The profile \"	Dat Profil \"
+\" gibt es nicht mehr.	\" no longer exists.	\" gifft dat nich mehr.
+Profil \"	Profile \"	Profil \"
+\" geladen.	\" loaded.	\" laadt.
+Bitte oben bei Profil einen Namen eintippen.	Please type a name under Profile at the top.	Tipp baven bi Profil en Naam in.
+\" gibt es schon. Überschreiben?	\" already exists. Overwrite?	\" gifft dat al. Överschrieven?
+\" gespeichert in 	\" saved in 	\" spiekert in 
+Bitte erst ein gespeichertes Profil auswählen.	Please choose a saved profile first.	Söök eerst en Profil ut, dat al spiekert is.
+\" löschen?	\": delete it?	\" wegdoon?
+\" gelöscht.	\" deleted.	\" is weg.
+Profile.ini lässt sich nicht speichern:\n	Profile.ini cannot be saved:\n	Profile.ini lett sik nich spiekern:\n
+Profil:	Profile:	Profil:
+Modell:	Model:	Modell:
+Prozessor:	Processor:	Perzesser:
+ADF-Disketten:	ADF disks:	ADF-Disketten:
+Tools-Ordner:	Tools folder:	Tools-Orner:
+ab 68020 (auch mit Turbokarte)	68020 or higher (incl. accelerators)	af 68020 (ok mit Turbokaart)
+PiStorm mit Emu68	PiStorm with Emu68	PiStorm mit Emu68
+ab 68020	68020 or higher	af 68020
+Mit Kickstart 3.1 gehen höchstens 	With Kickstart 3.1 the limit is 	Mit Kickstart 3.1 gaht höögstens 
+Mit Kickstart 3.1 darf DH0 höchstens 	With Kickstart 3.1, DH0 may be at most 	Mit Kickstart 3.1 dörv DH0 höögstens 
+ MB haben, sonst startet der Amiga nicht davon.	 MB, otherwise the Amiga will not boot from it.	 MB hebben, sünst geiht de Amiga dorvun nich an.
+PiStorm im Amiga 500, 1000 oder 2000	PiStorm in an Amiga 500, 1000 or 2000	PiStorm in'n Amiga 500, 1000 oder 2000
+PiStorm600 im Amiga 600	PiStorm600 in an Amiga 600	PiStorm600 in'n Amiga 600
+PiStorm32-lite im Amiga 1200	PiStorm32-lite in an Amiga 1200	PiStorm32-lite in'n Amiga 1200
+PiStorm32-lite mit Raspberry Pi 5 im Amiga 1200	PiStorm32-lite with Raspberry Pi 5 in an Amiga 1200	PiStorm32-lite mit Raspberry Pi 5 in'n Amiga 1200
+Emu68 26.0 (neu)	Emu68 26.0 (new)	Emu68 26.0 (nieg)
+Emu68 1.0.7 (alt)	Emu68 1.0.7 (old)	Emu68 1.0.7 (oolt)
+Emu68 1.0.7 für PiStorm	Emu68 1.0.7 for PiStorm	Emu68 1.0.7 för PiStorm
+Emu68 1.0.7 für PiStorm32-lite	Emu68 1.0.7 for PiStorm32-lite	Emu68 1.0.7 för PiStorm32-lite
+Emu68 26.0 für PiStorm	Emu68 26.0 for PiStorm	Emu68 26.0 för PiStorm
+Emu68 26.0 für PiStorm32-lite	Emu68 26.0 for PiStorm32-lite	Emu68 26.0 för PiStorm32-lite
+Emu68 26.0 für PiStorm32-lite mit Pi 5	Emu68 26.0 for PiStorm32-lite with Pi 5	Emu68 26.0 för PiStorm32-lite mit Pi 5
+Am Amiga erscheint die SD-Karte beim Start als EMU68 auf der Workbench, darin liegt die Schublade FrankyByte.\r\nWenn nicht: Storage/DOSDrivers öffnen und SDPI3 (Pi 3, Zero 2 W) oder SDPI4 (Pi 4, CM4) doppelt anklicken.	At startup the SD card appears as EMU68 on the Workbench, with the drawer FrankyByte in it.\r\nIf not: open Storage/DOSDrivers and double-click SDPI3 (Pi 3, Zero 2 W) or SDPI4 (Pi 4, CM4).	Op'n Amiga duukt de SD-Kaart bi't Anmaken as EMU68 op de Workbench op, dor liggt de Schuuv FrankyByte in.\r\nWenn nich: Storage/DOSDrivers opmaken un SDPI3 (Pi 3, Zero 2 W) oder SDPI4 (Pi 4, CM4) dubbelt anklicken.
+Das ist kein Kickstart, die Datei ist zu groß.	This is not a Kickstart, the file is too large.	Dat is keen Kickstart, de Datei is to groot.
+Die Datei lässt sich nicht lesen: 	The file cannot be read: 	De Datei lett sik nich lesen: 
+Das Kickstart ist verschlüsselt (Amiga Forever). Leg die Datei rom.key in denselben Ordner.	The Kickstart is encrypted (Amiga Forever). Put the file rom.key into the same folder.	Dat Kickstart is verslötelt (Amiga Forever). Legg de Datei rom.key in den sülven Orner.
+Das ist kein Kickstart. Es müssen genau 256 KB, 512 KB, 1 MB oder 2 MB sein.	This is not a Kickstart. It must be exactly 256 KB, 512 KB, 1 MB or 2 MB.	Dat is keen Kickstart. Dat mööt jüst 256 KB, 512 KB, 1 MB oder 2 MB ween.
+Das ist kein Kickstart, der Anfang der Datei passt nicht.	This is not a Kickstart, the start of the file does not match.	Dat is keen Kickstart, de Anfang vun de Datei passt nich.
+, Version 	, version 	, Verschoon 
+Automatisch	Automatic	Vun alleen
+aus	off	ut
+schwach	weak	beten
+mittel	medium	middel
+stark	strong	düchtig
+ganz stark	very strong	bannig
+, ab dem Einschalten	, from power-on	, vun't Anmaken an
+, startet nicht von selbst	, does not start by itself	, geiht nich vun alleen an
+weich skaliert (B 	smooth scaling (B 	week skaleert (B 
+nur ganze Stufen	whole steps only	blots hele Stopen
+, bei Interlace 	, with interlace 	, bi Interlace 
+Framethrower einstellen	Framethrower settings	Framethrower instellen
+Gerät:	Device:	Reedschop:
+Beim Einschalten starten	Start at power-on	Bi't Anmaken starten
+Skalierung:	Scaling:	Skaleren:
+weich	smooth	week
+nur ganze Stufen (x1, x2, x3)	whole steps only (x1, x2, x3)	blots hele Stopen (x1, x2, x3)
+bei Interlace:	with interlace:	bi Interlace:
+B und C bestimmen, wie weich das Bild wird. Normal sind 200 und 400.	B and C set how soft the picture is. 200 and 400 are normal.	B un C seggt, wo week dat Bild warrt. Normaal sünd 200 un 400.
+\nC790 und Scanlines gehen erst mit Emu68 26.0.	\nC790 and scanlines need Emu68 26.0.	\nC790 un Scanlines gaht eerst mit Emu68 26.0.
+\nScanlines gehen nur mit dem Framethrower, nicht mit dem C790.	\nScanlines only work with the Framethrower, not with the C790.	\nScanlines gaht blots mit den Framethrower, nich mit den C790.
+Zurücksetzen	Reset	Trüchsetten
+Der Inhalt kommt auf der Karte in den Ordner FrankyByte, mit Icon für die Workbench. Kann leer bleiben.	The contents go into the folder FrankyByte on the card, with an icon for the Workbench. Can stay empty.	Wat dor in is, kummt op de Kaart in'n Orner FrankyByte, mit Icon för de Workbench. Kann leddig blieven.
+Zähle die Dateien ...	Counting the files ...	Ik tell de Dateien ...
+ Datei, 	 file, 	 Datei, 
+ Dateien, 	 files, 	 Dateien, 
+ übersprungen (zu groß oder gesperrt)	 skipped (too large or locked)	 weglaten (to groot oder sparrt)
+. Am Amiga: EMU68 öffnen, dann FrankyByte. Fehlt EMU68: Storage/DOSDrivers, SDPI3 oder SDPI4.	. On the Amiga: open EMU68, then FrankyByte. If EMU68 is missing: Storage/DOSDrivers, SDPI3 or SDPI4.	. Op'n Amiga: EMU68 opmaken, denn FrankyByte. Fehlt EMU68: Storage/DOSDrivers, SDPI3 oder SDPI4.
+Den Ordner gibt es nicht oder er lässt sich nicht lesen.	The folder does not exist or cannot be read.	Den Orner gifft dat nich oder he lett sik nich lesen.
+EMU68 Turbokarte	EMU68 accelerator	EMU68 Turbokaart
+1  Welcher PiStorm?	1  Which PiStorm?	1  Wat för'n PiStorm?
+3  Bild am HDMI-Anschluss vom Raspberry Pi	3  Picture on the HDMI port of the Raspberry Pi	3  Bild an'n HDMI-Anslutt vun'n Raspberry Pi
+Auflösung:	Resolution:	Oplösung:
+Framethrower einschalten	Switch on the Framethrower	Framethrower anmaken
+Einstellen ...	Settings ...	Instellen ...
+4  Welche SD-Karte?	4  Which SD card?	4  Wat för'n SD-Kaart?
+Neu suchen	Search again	Nieg söken
+Achtung: Auf der gewählten Karte wird alles gelöscht.	Caution: everything on the selected card will be deleted.	Pass op: Op de utsöchte Kaart warrt allens wegmaakt.
+SD-Karte erstellen	Create SD card	SD-Kaart maken
+PiStorm nur als Turbokarte	PiStorm as accelerator only	PiStorm blots as Turbokaart
+Die SD-Karte bekommt nur Emu68 und dein Kickstart, keine Amiga-Festplatte. Der Amiga startet dann von der CF-Karte oder Festplatte an seinem eigenen IDE-Port.\n\nDie SD-Karte kommt in den Raspberry Pi. Die CF-Karte dafür machst du im ersten Tab: Modell wählen, bei Prozessor \"PiStorm mit Emu68\" und bei Kickstart dieselbe Version wie hier.\n\nEmu68 für den PiStorm32-lite läuft nicht auf dem kleinen PiStorm und umgekehrt, also oben den richtigen wählen. Beim Raspberry Pi zählt nur, ob es ein Pi 5 ist, für alle anderen liegen die Dateien auf der Karte.\n\nEine Amiga-Festplatte auf der SD-Karte macht der Emu68 Imager.	The SD card only gets Emu68 and your Kickstart, no Amiga hard disk. The Amiga then boots from the CF card or hard disk on its own IDE port.\n\nThe SD card goes into the Raspberry Pi. You make the CF card in the first tab: choose the model, set the processor to \"PiStorm with Emu68\" and use the same Kickstart version as here.\n\nEmu68 for the PiStorm32-lite does not run on the small PiStorm and vice versa, so choose the right one above. For the Raspberry Pi it only matters whether it is a Pi 5, the files for all others are on the card.\n\nIf you want an Amiga hard disk on the SD card, use the Emu68 Imager.	Op de SD-Kaart kummt blots Emu68 un dien Kickstart, keen Amiga-Fastplaat. De Amiga geiht denn vun de CF-Kaart oder Fastplaat an sien egen IDE-Port an.\n\nDe SD-Kaart kummt in'n Raspberry Pi. De CF-Kaart dorför maakst du in'n eersten Tab: Modell utsöken, bi Perzesser \"PiStorm mit Emu68\" un bi Kickstart de sülve Verschoon as hier.\n\nEmu68 för den PiStorm32-lite löppt nich op den lütten PiStorm un annersrüm, also baven den richtigen nehmen. Bi'n Raspberry Pi tellt blots, of dat en Pi 5 is, för all de annern liggt de Dateien op de Kaart.\n\nEn Amiga-Fastplaat op de SD-Kaart maakt de Emu68 Imager.
+Deine Dateien auf der SD-Karte	Your files on the SD card	Dien Dateien op de SD-Kaart
+Ordner:	Folder:	Orner:
+Der Inhalt kommt auf der SD-Karte in den Ordner FrankyByte. So holst du dir Dateien vom PC auf den Amiga. Kann leer bleiben.	The contents go into the folder FrankyByte on the SD card. That is how you get files from the PC to the Amiga. Can stay empty.	Wat dor in is, kummt op de SD-Kaart in'n Orner FrankyByte. So kriggst du Dateien vun'n PC op den Amiga. Kann leddig blieven.
+Liest die eingesteckten Karten neu ein.	Reads the inserted cards again.	Leest de Kaarten, de instekt, nieg in.
+Lädt Emu68 aus dem Netz und schreibt die Karte. Windows fragt dafür nach Administratorrechten.	Downloads Emu68 and writes the card. Windows will ask for administrator rights.	Haalt Emu68 ut't Nett un beschrifft de Kaart. Windows fraagt dorför na Administrater-Rechten.
+Für PAL sind 50 Hz am besten, sonst ruckelt oder reißt das Bild vom Framethrower. Der Monitor muss 50 Hz können.	50 Hz is best for PAL, otherwise the Framethrower picture stutters or tears. The monitor must support 50 Hz.	För PAL sünd 50 Hz an'n besten, sünst ruckelt oder ritt dat Bild vun'n Framethrower. De Monitor mutt 50 Hz könen.
+Bringt das normale Amiga-Bild über den Raspberry Pi auf HDMI. Dafür muss ein Framethrower oder C790 eingebaut sein.	Shows the normal Amiga picture on HDMI through the Raspberry Pi. This needs a built-in Framethrower or C790.	Bringt dat normale Amiga-Bild över den Raspberry Pi op HDMI. Dorför mutt en Framethrower oder C790 inboot ween.
+Kickstart-ROM wählen	Choose Kickstart ROM	Kickstart-ROM utsöken
+Kickstart (*.rom;*.bin;*.a500;*.a600;*.a1200)|*.rom;*.bin;*.a500;*.a600;*.a1200|Alle Dateien (*.*)|*.*	Kickstart (*.rom;*.bin;*.a500;*.a600;*.a1200)|*.rom;*.bin;*.a500;*.a600;*.a1200|All files (*.*)|*.*	Kickstart (*.rom;*.bin;*.a500;*.a600;*.a1200)|*.rom;*.bin;*.a500;*.a600;*.a1200|All Dateien (*.*)|*.*
+Ordner, dessen Inhalt auf der SD-Karte in FrankyByte landen soll	Folder whose contents go into FrankyByte on the SD card	Orner, de op de SD-Kaart in FrankyByte landen schall
+Der Amiga 500 hat keinen IDE-Port, die Festplatte muss an einer Erweiterung hängen.\n	The Amiga 500 has no IDE port, the hard disk must be connected to an expansion.\n	De Amiga 500 hett keen IDE-Port, de Fastplaat mutt an en Erwiedern hangen.\n
+Der Amiga startet von seinem internen IDE-Port.\n	The Amiga boots from its internal IDE port.\n	De Amiga geiht vun sien egen IDE-Port an.\n
+Die Karte passt nur für Raspberry Pi 5 und CM5, dafür gibt es nur Emu68 26.0.	The card only works in a Raspberry Pi 5 and CM5, and only with Emu68 26.0.	De Kaart passt blots för Raspberry Pi 5 un CM5, dorför gifft dat blots Emu68 26.0.
+Achtung: Am A600 mit Zero 2 W gab es mit 26.0 Fehler beim Laden von Libraries. Mit 1.0.7 lief es.	Caution: on the A600 with Zero 2 W, 26.0 had errors loading libraries. 1.0.7 worked.	Pass op: An'n A600 mit Zero 2 W geev dat mit 26.0 Malöör bi't Laden vun Libraries. Mit 1.0.7 leep dat.
+Die Karte passt für Raspberry Pi Zero 2 W, 3 und 4.	The card works in the Raspberry Pi Zero 2 W, 3 and 4.	De Kaart passt för Raspberry Pi Zero 2 W, 3 un 4.
+Ohne Framethrower bleibt das normale Amiga-Bild am Amiga-Anschluss.	Without a Framethrower the normal Amiga picture stays on the Amiga video port.	Ahn Framethrower blifft dat normale Amiga-Bild an'n Amiga-Anslutt.
+.\nMit einem PAL-Amiga lieber 50 Hz nehmen, sonst reißt das Bild.	.\nWith a PAL Amiga better use 50 Hz, otherwise the picture tears.	.\nMit en PAL-Amiga lever 50 Hz nehmen, sünst ritt dat Bild.
+Dein Kickstart als Datei. Am besten 3.2.3 (47.115) für dein Modell.	Your Kickstart as a file. Best is 3.2.3 (47.115) for your model.	Dien Kickstart as Datei. An'n besten 3.2.3 (47.115) för dien Modell.
+. Darin ist kein IDE-Treiber, der Amiga findet damit seine Festplatte nicht.	. It has no IDE driver, the Amiga will not find its hard disk with it.	. Dor is keen IDE-Driever in, de Amiga finnt dormit sien Fastplaat nich.
+, mit IDE-Treiber.	, with IDE driver.	, mit IDE-Driever.
+Der Amiga darf auf diese SD-Karte zugreifen, weil der Zugriff im Tab Config angehakt ist.	The Amiga may access this SD card, because access is ticked in the Config tab.	De Amiga dörv an düsse SD-Kaart ran, wieldat de Haken dorför in'n Tab Config sett is.
+Achtung: Im Tab Config fehlt der Haken bei \"Zugriff auf die SD-Karte (FAT32)\". Ohne den Treiber sieht der Amiga die Karte nicht.	Caution: \"Access to the SD card (FAT32)\" is not ticked in the Config tab. Without the driver the Amiga cannot see the card.	Pass op: In'n Tab Config fehlt de Haken bi \"An de SD-Kaart rankamen (FAT32)\". Ahn den Driever süht de Amiga de Kaart nich.
+AGA-STORM ist im Tab Config angehakt, geht aber nicht mit dem PiStorm32-lite. Es kommt nicht mit.	AGA-STORM is ticked in the Config tab, but does not work with the PiStorm32-lite. It is left out.	Bi AGA-STORM is in'n Tab Config en Haken, geiht avers nich mit den PiStorm32-lite. Dat blifft weg.
+AGA-STORM ist im Tab Config angehakt, geht hier aber nur mit Emu68 26.0. Es kommt nicht mit.	AGA-STORM is ticked in the Config tab, but only works with Emu68 26.0 here. It is left out.	Bi AGA-STORM is in'n Tab Config en Haken, geiht hier avers blots mit Emu68 26.0. Dat blifft weg.
+AGA-STORM ist im Tab Config angehakt, dort fehlt aber noch die Datei.	AGA-STORM is ticked in the Config tab, but the file is still missing there.	Bi AGA-STORM is in'n Tab Config en Haken, dor fehlt avers noch de Datei.
+AGA-STORM kommt mit auf die Karte, weil es im Tab Config angehakt ist. Der Amiga darf damit auf die SD-Karte schreiben.	AGA-STORM goes onto the card, because it is ticked in the Config tab. It allows the Amiga to write to the SD card.	AGA-STORM kummt mit op de Kaart, wieldat in'n Tab Config de Haken sett is. De Amiga dörv dormit op de SD-Kaart schrieven.
+Suche Karten ...	Searching for cards ...	Ik söök Kaarten ...
+Keine Karte gefunden. SD-Karte einstecken und auf \"Neu suchen\" klicken.	No card found. Insert an SD card and click \"Search again\".	Keen Kaart funnen. SD-Kaart instecken un op \"Nieg söken\" klicken.
+Karte in der Liste anklicken. USB-Sticks stehen auch darin.	Click the card in the list. USB sticks are listed too.	Klick de Kaart in de List an. USB-Sticks staht dor ok in.
+Meldet sich als feste USB-Platte. Bitte genau prüfen, ob das deine SD-Karte ist.	Reports itself as a fixed USB disk. Please check carefully that this is your SD card.	Mellt sik as faste USB-Plaat. Kiek nipp un nau na, of dat dien SD-Kaart is.
+Die Karte wird mit FAT32 formatiert.	The card will be formatted with FAT32.	De Kaart warrt mit FAT32 formateert.
+Werfe die Karte aus ...	Ejecting the card ...	Ik smiet de Kaart rut ...
+Windows fragt dafür nach Administratorrechten.	Windows will ask for administrator rights.	Windows fraagt dorför na Administrater-Rechten.
+Ohne Administratorrechte geht das Auswerfen hier nicht.	Ejecting does not work here without administrator rights.	Ahn Administrater-Rechten geiht dat Rutsmieten hier nich.
+Die Karte ist nicht ausgeworfen.	The card has not been ejected.	De Kaart is nich rutsmeten.
+Den Ordner für FrankyByte gibt es nicht:\n	The folder for FrankyByte does not exist:\n	Den Orner för FrankyByte gifft dat nich:\n
+In diesem Kickstart ist kein IDE-Treiber. Der Amiga findet damit seine interne Festplatte nicht.\n\nTrotzdem weitermachen?	This Kickstart has no IDE driver. The Amiga will not find its internal hard disk with it.\n\nContinue anyway?	In dit Kickstart is keen IDE-Driever. De Amiga finnt dormit sien Fastplaat binnen nich.\n\nLiekers wiedermaken?
+Entpacke 	Unpacking 	Ik pack ut: 
+, das dauert ein paar Sekunden.	, this takes a few seconds.	, dat duert en poor Sekunnen.
+ kommt mit auf die Karte.	 goes onto the card.	 kummt mit op de Kaart.
+ kommt als kick.rom auf die Karte.	 goes onto the card as kick.rom.	 kummt as kick.rom op de Kaart.
+Aus 	Everything in 	Allens ut 
+ kommt alles nach FrankyByte.	 goes to FrankyByte.	 kummt na FrankyByte.
+Windows fragt jetzt nach Administratorrechten.	Windows will now ask for administrator rights.	Windows fraagt nu na Administrater-Rechten.
+AGA-STORM am Amiga fertig machen:\r\n1. Die SD-Karte erscheint auf der Workbench als EMU68. Wenn nicht: Storage/DOSDrivers öffnen, SDPI3 (Pi 3, Zero 2) oder SDPI4 (Pi 4, CM4) doppelt anklicken.\r\n2. Auf Work (oder auf EMU68, das ist die SD-Karte) die Schublade AGA-Storm öffnen und Install starten.\r\n3. Als System \"AmigaOS 3.x / AGS\" wählen, am Ende den Pi neu starten lassen.	Finish AGA-STORM on the Amiga:\r\n1. The SD card appears on the Workbench as EMU68. If not: open Storage/DOSDrivers and double-click SDPI3 (Pi 3, Zero 2) or SDPI4 (Pi 4, CM4).\r\n2. On Work (or on EMU68, that is the SD card) open the drawer AGA-Storm and start Install.\r\n3. As system choose \"AmigaOS 3.x / AGS\", and let the Pi reboot at the end.	AGA-STORM op'n Amiga fardig maken:\r\n1. De SD-Kaart duukt op de Workbench as EMU68 op. Wenn nich: Storage/DOSDrivers opmaken, SDPI3 (Pi 3, Zero 2) oder SDPI4 (Pi 4, CM4) dubbelt anklicken.\r\n2. Op Work (oder op EMU68, dat is de SD-Kaart) de Schuuv AGA-Storm opmaken un Install anmaken.\r\n3. As System \"AmigaOS 3.x / AGS\" nehmen, an't Enn den Pi nieg starten laten.
+Fertig. SD-Karte in den Raspberry Pi stecken, CF-Karte an den IDE-Port und einschalten.	Done. Put the SD card into the Raspberry Pi, the CF card on the IDE port, and switch on.	Fardig. SD-Kaart in'n Raspberry Pi steken, CF-Kaart an'n IDE-Port un anmaken.
+Die Karte ist nicht fertig geworden.	The card was not finished.	De Kaart is nich fardig worrn.
+Der Ordner liegt auf einem Netz- oder Wechsellaufwerk und wird erst auf diesen PC kopiert. Dafür fehlt Platz auf 	The folder is on a network or removable drive and is first copied to this PC. There is not enough space for that on 	De Orner liggt op en Nett- oder Wesselloopwark un warrt eerst op düssen PC kopeert. Dorför fehlt Platz op 
+Hole 	Fetching 	Ik haal 
+Diese Datei ist nicht mehr da:\n	This file is no longer there:\n	Düsse Datei is nich mehr dor:\n
+EasyAmigaHDF: SD-Karte für Emu68	EasyAmigaHDF: SD card for Emu68	EasyAmigaHDF: SD-Kaart för Emu68
+Bereite die Karte vor ...	Preparing the card ...	Ik maak de Kaart praat ...
+Die Karte hat sich geändert. Bitte auf \"Neu suchen\" klicken und noch einmal auswählen.	The card has changed. Please click \"Search again\" and select it once more.	De Kaart is nich mehr de sülve. Klick op \"Nieg söken\" un söök ehr nochmaal ut.
+Die SD-Karte ist fertig und verglichen. Sie kommt in den Raspberry Pi vom PiStorm.\n\nJetzt sicher auswerfen?	The SD card is finished and verified. It goes into the Raspberry Pi of the PiStorm.\n\nEject it safely now?	De SD-Kaart is fardig un nakeken. Se kummt in'n Raspberry Pi vun'n PiStorm.\n\nNu seker rutsmieten?
+Windows lässt das Auswerfen nicht zu.	Windows does not allow ejecting.	Windows lett dat Rutsmieten nich to.
+Zum Schreiben auf die Karte braucht das Tool Administratorrechte.	The tool needs administrator rights to write to the card.	To'n Schrieven op de Kaart bruukt dat Tool Administrater-Rechten.
+C790 (HDMI auf CSI)	C790 (HDMI to CSI)	C790 (HDMI op CSI)
+Die HDF ist kürzer als erwartet.	The HDF is shorter than expected.	De HDF is körter as dacht.
+Die HDF gibt es nicht: 	The HDF does not exist: 	De HDF gifft dat nich: 
+Das ist keine passende HDF: 	This is not a suitable HDF: 	Dat is keen HDF, de passt: 
+In der HDF ist keine Amiga-Partitionstabelle (RDB). Davon kann ein echter Amiga nicht starten:\n	The HDF has no Amiga partition table (RDB). A real Amiga cannot boot from it:\n	In de HDF is keen Amiga-Partitschoonstabell (RDB). Dorvun kann en echten Amiga nich angahn:\n
+Formatiere die Karte mit FAT32	Formatting the card with FAT32	Ik formateer de Kaart mit FAT32
+Lese die Karte zurück und vergleiche	Reading the card back and verifying	Ik lees de Kaart trüch un verglieks
+Kopiere 	Copying 	Ik kopeer 
+Diese Datei hat sich beim Kopieren geändert:\n	This file changed while copying:\n	Düsse Datei hett sik bi't Kopeern ännert:\n
+Beim Vergleich stimmt der Inhalt nicht	Verification failed, the content does not match	Bi't Verglieken passt de Inholt nich
+. Die Karte ist wahrscheinlich defekt. Bitte eine andere nehmen.	. The card is probably defective. Please use another one.	. De Kaart is wohrschienlich twei. Nimm en annere.
+Vergleiche: 	Verifying: 	Verglieken: 
+Schreibe: 	Writing: 	Schrieven: 
+Vergleich stimmt	Verification passed	Vergliek stimmt
+Die HDF ist größer als die Karte.	The HDF is larger than the card.	De HDF is grötter as de Kaart.
+Beim Vergleich stimmt der Inhalt bei 	Verification failed, the content does not match at 	Bi't Verglieken passt de Inholt nich bi 
+ MB nicht. Die Karte ist wahrscheinlich defekt oder kleiner als angegeben. Bitte eine andere nehmen.	 MB. The card is probably defective or smaller than stated. Please use another one.	 MB. De Kaart is wohrschienlich twei oder lütter, as dor op steiht. Nimm en annere.
+Diese Karte wird komplett gelöscht:\n\n	This card will be erased completely:\n\n	Op düsse Kaart warrt ALLENS wegmaakt:\n\n
+\nInhalt: 	\nContents: 	\nInholt: 
+\n\nSie meldet sich als feste USB-Platte. Das machen manche Kartenleser, es kann aber auch eine Festplatte sein!	\n\nIt reports itself as a fixed USB disk. Some card readers do that, but it may also be a hard disk!	\n\nSe mellt sik as faste USB-Plaat. Dat maakt welk Kaartenlesers, dat kann avers ok en Fastplaat ween!
+\n\nIst das die richtige?	\n\nIs this the right one?	\n\nIs dat de richtige?
+ohne Laufwerksbuchstaben	no drive letter	ahn Loopwark-Bookstaav
+Laufwerk 	Drive 	Loopwark 
+  ·  	  ·  fixed USB disk  	  ·  faste USB-Plaat  
+Die Laufwerke lassen sich nicht abfragen: 	The drives cannot be queried: 	De Loopwarken laat sik nich affragen: 
+ MB belegt	 MB used	 MB vull
+Nicht in der Liste: 	Not in the list: 	Nich in de List: 
+. Darauf liegt das Tool, Windows oder die HDF.	. It holds the tool, Windows or the HDF.	. Dor liggt dat Tool, Windows oder de HDF op.
+. Das ist eine USB-Festplatte.	. This is a USB hard disk.	. Dat is en USB-Fastplaat.
+Kartenleser gefunden, aber es steckt keine lesbare Karte darin.	Card reader found, but there is no readable card in it.	Kaartenleser funnen, avers dor stickt keen Kaart in, de sik lesen lett.
+Die Karte ist ausgeworfen und kann heraus.	The card has been ejected and can be removed.	De Kaart is rutsmeten un kann rut.
+Alles ist geschrieben und die Karte ist abgemeldet, du kannst sie herausnehmen. Der Kartenleser kann nicht auswerfen, deshalb bleibt sie in der Liste.	Everything is written and the card is signed off, you can remove it. This card reader cannot eject, so the card stays in the list.	Allens is schreven un de Kaart is afmellt, du kannst ehr rutnehmen. De Kaartenleser kann nich rutsmieten, dorüm blifft se in de List.
+Die Karte lässt sich nicht öffnen: 	The card cannot be opened: 	De Kaart lett sik nich opmaken: 
+Ein anderes Programm benutzt die Karte noch. Bitte alle Fenster schließen, in denen sie offen ist, und noch einmal versuchen.	Another program is still using the card. Please close all windows in which it is open and try again.	En anner Programm is noch mit de Kaart togangen. Maak all Finsters dicht, wo se in op is, un versöök dat nochmaal.
+Die Karte lässt sich nicht abmelden: 	The card cannot be signed off: 	De Kaart lett sik nich afmellen: 
+Die Karte ist nicht mehr da. Bitte auf \"Neu suchen\" klicken.	The card is no longer there. Please click \"Search again\".	De Kaart is weg. Klick op \"Nieg söken\".
+Das Laufwerk auf der Karte lässt sich nicht öffnen	The drive on the card cannot be opened	Dat Loopwark op de Kaart lett sik nich opmaken
+Ein anderes Programm benutzt die Karte gerade. Bitte alle Fenster schließen, in denen sie offen ist, und noch einmal versuchen.	Another program is using the card right now. Please close all windows in which it is open and try again.	En anner Programm is jüst mit de Kaart togangen. Maak all Finsters dicht, wo se in op is, un versöök dat nochmaal.
+Die Karte lässt sich nicht freigeben	The card cannot be unlocked	De Kaart lett sik nich freegeven
+Die Karte lässt sich nicht zum Schreiben öffnen	The card cannot be opened for writing	De Kaart lett sik nich to'n Schrieven opmaken
+\nBei SD-Karten den kleinen Schieber an der Seite prüfen.	\nOn SD cards, check the small slider on the side.	\nKiek bi SD-Kaarten na den lütten Schuver an de Siet.
+Fehler auf der Karte	Error on the card	Malöör op de Kaart
+Die Karte lässt sich bei 	The card cannot be accessed at 	De Kaart will nich bi 
+ MB nicht lesen	 MB (read error)	 MB (Lesen)
+ MB nicht beschreiben	 MB (write error)	 MB (Schrieven)
+EasyAmigaHDF: auf Karte schreiben	EasyAmigaHDF: write to card	EasyAmigaHDF: op Kaart schrieven
+Für original Amiga	For original Amiga	För'n echten Amiga
+ MB, vom 	 MB, created 	 MB, vun'n 
+Auf welche Karte? Es stehen nur Wechseldatenträger in der Liste.	Which card? The list only shows removable drives.	Op wat för'n Kaart? In de List staht blots Wesselloopwarken.
+Karte schreiben	Write card	Kaart schrieven
+Schließen	Close	Dichtmaken
+Sicher auswerfen	Eject safely	Seker rutsmieten
+Die Karte ist fertig geschrieben und wird gerade verglichen. Vergleich abbrechen? Die Karte ist benutzbar, nur eben nicht geprüft.	The card has been written and is being verified. Cancel verification? The card is usable, just not verified.	De Kaart is fardig schreven un warrt jüst vergleken. Vergliek afbreken? De Kaart kannst du bruken, se is blots nich nakeken.
+Die Karte wird gerade beschrieben. Abbrechen? Sie ist dann nicht benutzbar, bis du sie neu schreibst.	The card is being written. Cancel? It will not be usable until you write it again.	De Kaart warrt jüst beschreven. Afbreken? Denn is se nich to bruken, bet du ehr nieg schriffst.
+Keine Karte gefunden. Karte in den Kartenleser stecken und auf \"Neu suchen\" klicken.	No card found. Insert a card into the reader and click \"Search again\".	Keen Kaart funnen. Kaart in'n Kaartenleser steken un op \"Nieg söken\" klicken.
+Karte in der Liste anklicken.	Click the card in the list.	Klick de Kaart in de List an.
+Die HDF passt nicht auf diese Karte. Erstell sie neu mit höchstens 	The HDF does not fit on this card. Create it again with at most 	De HDF passt nich op düsse Kaart. Maak ehr nieg mit höögstens 
+Passt.	Fits.	Passt.
+Die Karte hat sich geändert. Bitte noch einmal auswählen.	The card has changed. Please select it again.	De Kaart is nich mehr de sülve. Söök ehr nochmaal ut.
+Vergleich abbrechen	Cancel verification	Vergliek afbreken
+Fehler: 	Error: 	Malöör: 
+Fertig geschrieben, aber nicht zu Ende verglichen. Die Karte ist benutzbar. Macht der Amiga damit Fehler, schreib sie noch einmal mit Vergleich.	Written, but not fully verified. The card is usable. If the Amiga shows errors with it, write it again with verification.	Fardig schreven, avers nich to Enn vergleken. De Kaart kannst du bruken. Maakt de Amiga dormit Malöör, schriev ehr nochmaal mit Vergliek.
+Abgebrochen. Die Karte ist jetzt nicht benutzbar, schreib sie noch einmal.	Cancelled. The card is not usable now, write it again.	Afbraken. De Kaart is nu nich to bruken, schriev ehr nochmaal.
+Nicht fertig geworden.	Not finished.	Nich fardig worrn.
+Fertig und verglichen. Die Karte kann jetzt in den Amiga.	Written and verified. The card can now go into the Amiga.	Fardig un vergleken. De Kaart kann nu in'n Amiga.
+Die Karte ist fertig, der Vergleich hat gestimmt.\n\nJetzt sicher auswerfen?\n\nWenn Windows fragt, ob es die Karte formatieren soll: Abbrechen. Windows kann das Dateisystem vom Amiga nicht lesen.	The card is finished and verified.\n\nEject it safely now?\n\nIf Windows asks whether to format the card: click Cancel. Windows cannot read the Amiga file system.	De Kaart is fardig, de Vergliek hett stimmt.\n\nNu seker rutsmieten?\n\nFraagt Windows, of dat de Kaart formateern schall: Afbreken. Windows kann dat Dateisystem vun'n Amiga nich lesen.
+Unerwarteter Fehler:\n\n	Unexpected error:\n\n	Dor is wat scheefgahn:\n\n
+RTB-Dateien	RTB files	RTB-Dateien
+CPU-Bibliotheken (68030, 68040, 68060)	CPU libraries (68030, 68040, 68060)	CPU-Bibliotheken (68030, 68040, 68060)
+ ist beschädigt, lade neu.	 is damaged, downloading again.	 is twei, ik laad dat nieg.
+: lade 	: downloading 	: ik laad 
+Die Adresse für 	The address for 	De Adress för 
+ stimmt nicht:\n	 is not valid:\n	 stimmt nich:\n
+\n\nSie muss mit http:// oder https:// anfangen. Ändern kannst du sie in:\n	\n\nIt must start with http:// or https://. You can change it in:\n	\n\nSe mutt mit http:// oder https:// anfangen. Ännern kannst du ehr in:\n
+  geladen, 	  done, 	  laadt, 
+  nicht erreichbar, geht auch ohne	  not reachable, works without it	  nich to kriegen, geiht ok ahn
+  Verbindung gestört (	  Connection disturbed (	  Verbinnen hakt (
+, mache bei 	, resuming at 	, ik maak bi 
+ weiter		 wieder
+, Versuch 	, attempt 	, Versöök 
+ ließ sich nicht laden (	 could not be downloaded (	 leet sik nich laden (
+).\n\nAdresse: 	).\n\nAddress: 	).\n\nAdress: 
+\n\nHat sich die Adresse geändert, trage unter \"Adressen ...\" die neue ein (	\n\nIf the address has changed, enter the new one under \"Addresses ...\" (	\n\nHett sik de Adress ännert, drääg ünner \"Adressen ...\" de niege in (
+). Du kannst die Datei auch im Browser laden und als 	). You can also download the file in your browser and put it as 	). Du kannst de Datei ok in'n Browser laden un as 
+ in diesen Ordner legen:\n	 into this folder:\n	 in düssen Orner leggen:\n
+zu langsam	too slow	to sinnig
+nur 	only 	blots 
+ KB angekommen	 KB received	 KB ankamen
+Im Archiv fehlen Dateien	The archive is missing files	In't Archiv fehlt Dateien
+Im Archiv fehlt 	The archive is missing 	In't Archiv fehlt 
+Im Archiv fehlt die 68030.library	The archive is missing 68030.library	In't Archiv fehlt de 68030.library
+Im Archiv ist kein LhA-Programm	The archive contains no LhA program	In't Archiv is keen LhA-Programm
+  LhA liegt in C:, Aufruf in der Shell: lha x archiv.lha	  LhA is in C:, in the Shell: lha x archive.lha	  LhA liggt in C:, in de Shell: lha x archiv.lha
+  CPU-Bibliotheken für Turbokarten liegen in Libs	  CPU libraries for accelerators are in Libs	  CPU-Bibliotheken för Turbokaarten liggt in Libs
+wie im Spiel vorgesehen	as intended by the game	so as in't Speel vörsehn
+* (Ziffernblock)	* (numeric keypad)	* (Tallenblock)
+PrtSc (dieselbe Taste wie *)	PrtSc (same key as *)	PrtSc (de sülve Tast as *)
+  WHDLoad: Beenden mit 	  WHDLoad: quit with 	  WHDLoad: Sluss maken mit 
+  WHDLoad: Spielstände nach 	  WHDLoad: saved games to 	  WHDLoad: Speelstänn na 
+EasyAddGames ist dabei, damit kommen neue Spiele am Amiga in die Listen	EasyAddGames is included, it adds new games to the lists on the Amiga	EasyAddGames is mit an Boord, dormit kaamt niege Spelen op'n Amiga in de Listen
+Die Schublade für die Spielstände stimmt nicht: 	The drawer for the saved games is not valid: 	De Schuuv för de Speelstänn stimmt nich: 
+\n\nSie braucht ein Laufwerk und einen Namen, zum Beispiel DH1:WHDSaves.	\n\nIt needs a drive and a name, for example DH1:WHDSaves.	\n\nSe bruukt en Loopwark un en Naam, to'n Bispeel DH1:WHDSaves.
+ als 	 as 	 as 
+  Hinweis: Kickstart 1.3 fehlt. Viele Spiele starten ohne nicht.	  Note: Kickstart 1.3 is missing. Many games do not start without it.	  Kiek mol: Kickstart 1.3 fehlt. En Barg Spelen gaht ahn nich an.
+Bitte wählen, wohin die HDF gespeichert werden soll.	Please choose where to save the HDF.	Söök ut, wo de HDF hen schall.
+Die Größe muss zwischen 	The size must be between 	De Grött mutt twüschen 
+ MB und 	 MB and 	 MB un 
+ MB liegen.	 MB.	 MB liggen.
+Die Systempartition passt nicht zur Gesamtgröße.	The system partition does not fit the total size.	De Systempartitschoon passt nich to de hele Grött.
+ClassicWB LITE braucht einen 68020. Mit dem 68000 geht ClassicWB 68K.	ClassicWB LITE needs a 68020. With the 68000 use ClassicWB 68K.	ClassicWB LITE bruukt en 68020. Mit den 68000 geiht ClassicWB 68K.
+Für AmigaOS 3.2.3 muss die Systempartition mindestens 	For AmigaOS 3.2.3 the system partition needs at least 	För AmigaOS 3.2.3 mutt de Systempartitschoon tominnst 
+ MB haben.	 MB.	 MB hebben.
+Bitte den Ordner mit den AmigaOS-Disketten (ADF) wählen.	Please choose the folder with the AmigaOS disks (ADF).	Söök den Orner mit de AmigaOS-Disketten (ADF) ut.
+Für ClassicWB muss die Systempartition mindestens 	For ClassicWB the system partition needs at least 	För ClassicWB mutt de Systempartitschoon tominnst 
+Den Ordner mit den eigenen Dateien gibt es nicht: 	The folder with your own files does not exist: 	Den Orner mit dien egen Dateien gifft dat nich: 
+Den Ordner mit den Spielen gibt es nicht: 	The folder with the games does not exist: 	Den Orner mit de Spelen gifft dat nich: 
+Den Ordner mit den Demos gibt es nicht: 	The folder with the demos does not exist: 	Den Orner mit de Demos gifft dat nich: 
+Den Tools-Ordner gibt es nicht: 	The tools folder does not exist: 	Den Tools-Orner gifft dat nich: 
+Den Kickstart-Ordner gibt es nicht: 	The Kickstart folder does not exist: 	Den Kickstart-Orner gifft dat nich: 
+Den Zielordner gibt es nicht.	The target folder does not exist.	Den Orner, wo dat hen schall, gifft dat nich.
+Das Ziellaufwerk ist mit 	The target drive is formatted with 	Dat Loopwark, wo dat hen schall, is mit 
+ formatiert. Dort passt keine Datei mit 4 GB oder mehr. Bitte exFAT nehmen.	. It cannot hold files of 4 GB or more. Please use exFAT.	 formateert. Dor passt keen Datei mit 4 GB oder mehr op. Nimm exFAT.
+Auf 	Free space on 	Op 
+ sind nur 	: only 	 sünd blots 
+ MB frei.	 MB.	 MB free.
+Suche Disketten in 	Searching for disks in 	Ik söök Disketten in 
+Für Kickstart 	For Kickstart 	För Kickstart 
+ fehlt die Diskette 	 you need the disk 	 fehlt de Diskett 
+.\nOhne sie startet dieser Amiga nicht von der Festplatte. Leg die ADF in den Ordner mit den Disketten.	, which is missing.\nWithout it this Amiga will not boot from the hard disk. Put the ADF into the folder with the disks.	.\nAhn ehr geiht düsse Amiga nich vun de Fastplaat an. Legg de ADF in den Orner mit de Disketten.
+Hinweis: 	Note: 	Kiek mol: 
+ Einträge übersprungen (Name passt nicht zum Amiga).	 entries skipped (name not valid on the Amiga).	 Indrääg weglaten (Naam passt nich to'n Amiga).
+Entpacke AGA-STORM: 	Unpacking AGA-STORM: 	Ik pack AGA-STORM ut: 
+ kommt in die Schublade AGA-Storm	 goes into the drawer AGA-Storm	 kummt in de Schuuv AGA-Storm
+Fertig: 	Done: 	Fardig: 
+Spiele: 	Games: 	Spelen: 
+ in der Datenbank erkannt	 recognised in the database	 in de Datenbank kennt
+ über einen ähnlichen Namen	 by a similar name	 över en lieken Naam
+ von dir zugeordnet	 assigned by you	 vun di todeelt
+ Archive nicht entpackt. 	 archives not unpacked. 	 Archiven nich utpackt. 
+ Einträge stehen nicht in der Liste, ihr Pfad ist zu lang oder enthält ein Semikolon.	 entries are not in the list, their path is too long or contains a semicolon.	 Indrääg staht nich in de List, ehr Padd is to lang oder dor is en Semikolon in.
+ gefunden	 found	 funnen
+, stehen in den Listen von iGame und AGLaunch	, listed in iGame and AGLaunch	, staht in de Listen vun iGame un AGLaunch
+, stehen in der Liste von iGame	, listed in iGame	, staht in de List vun iGame
+, stehen in der Liste von AGLaunch	, listed in AGLaunch	, staht in de List vun AGLaunch
+, iGame ist nicht mit dabei	, iGame is not included	, iGame is nich mit dorbi
+ Favorit	 favourite	 Favorit
+ Favoriten	 favourites	 Favoriten
+Lege HDF an: 	Creating HDF: 	Ik legg de HDF an: 
+ Zylinder, 	 cylinders, 	 Zylinners, 
+ Köpfe, 	 heads, 	 Köpp, 
+ Sektoren)	 sectors)	 Sekters)
+Formatiere 	Formatting 	Ik formateer 
+: als \"	: as \"	: as \"
+\" mit PFS3	\" with PFS3	\" mit PFS3
+Schreibe AmigaOS 3.2.3 auf DH0:	Writing AmigaOS 3.2.3 to DH0:	Ik schriev AmigaOS 3.2.3 op DH0:
+Schreibe nach 	Writing to 	Ik schriev na 
+Prüfe das Dateisystem	Checking the file system	Ik kiek dat Dateisystem na
+Die Prüfung von 	The check of 	Bi't Nakieken vun 
+: hat Fehler gefunden (	: found errors (	: sünd Fehlers opduukt (
+: ist zu klein für 	: is too small for 	: is to lütt för 
+ MB Daten.	 MB of data.	 MB Daten.
+ Schubladen, 	 drawers, 	 Schuven, 
+1  Neue Spiele holen	1  Get new games	1  Niege Spelen halen
+Archive ...	Archives ...	Archiven ...
+Liste leeren	Clear list	Leddig maken
+Zum Beispiel frisch gekaufte Spiele von itch.io. Ordner und Archive (LHA, LZX, ZIP) kannst du auch hierher ziehen. Mehrmals holen geht, alles kommt in dieselbe Liste.	For example games you just bought on itch.io. You can also drag folders and archives (LHA, LZX, ZIP) here. You can add several times, everything goes into the same list.	To'n Bispeel Spelen, de du jüst bi itch.io köfft hest. Orners un Archiven (LHA, LZX, ZIP) kannst du ok hierher trecken. Mehrmaals halen geiht, allens kummt in de sülve List.
+Geht mit WHDLoad-Spielen und mit Spielen, die einfach als Programm starten. Reine Disketten (ADF) gehen nicht.	Works with WHDLoad games and with games that simply start as a program. Plain floppy images (ADF) do not work.	Geiht mit WHDLoad-Spelen un mit Spelen, de eenfach as Programm anloopt. Blots Disketten (ADF) geiht nich.
+Meine Sammlung bei itch.io öffnen	Open my collection on itch.io	Mien Sammeln bi itch.io opmaken
+Ein Ordner mit einem oder mehreren Spielen, Unterordner werden mit gelesen.	A folder with one or more games, subfolders are read too.	En Orner mit een oder mehr Spelen, Ünnerorners warrt mit leest.
+Ein oder mehrere Archive auswählen.	Choose one or more archives.	Een oder mehr Archiven utsöken.
+2  Auswählen und bearbeiten	2  Select and edit	2  Utsöken un bearbeiden
+Bearbeiten ...	Edit ...	Ännern ...
+Alle ankreuzen	Tick all	All ankrüzen
+Keins	None	Keen
+Macht die markierten Spiele zu Favoriten oder nimmt sie wieder heraus. Geht auch mit der Leertaste.	Makes the selected games favourites or removes them again. The space bar works too.	Maakt ut de utsöchten Spelen Favoriten oder nimmt se wedder rut. Geiht ok mit de Leddigtast.
+Merkt sich die markierten Spiele als gekauft, mit dem heutigen Datum.\nIm Tab GAMES kannst du danach filtern.	Marks the selected games as bought, with today's date.\nYou can filter for them in the GAMES tab.	Markt sik de utsöchten Spelen as köfft, mit dat Datum vun hüüt.\nIn'n Tab GAMES kannst du dorna filtern.
+3  Am PC ablegen	3  Store on the PC	3  Op'n PC afleggen
+In den Spiele-Ordner kopieren	Copy to the games folder	In'n Spelen-Orner kopeern
+Unterordner:	Subfolder:	Ünnerorner:
+Unterordner im Ordner mit Spielen aus dem Tab GAMES. Auswählen oder einen neuen Namen eintippen. Leer: direkt hinein.\nAm Amiga heißt die Schublade genauso, auch im LHA-Paket.	Subfolder in the folder with games from the GAMES tab. Choose one or type a new name. Empty: directly into it.\nThe drawer on the Amiga gets the same name, also in the LHA package.	Ünnerorner in den Orner mit Spelen ut'n Tab GAMES. Utsöken oder en niegen Naam intippen. Leddig: liek dor rin.\nOp'n Amiga heet de Schuuv jüst so, ok in't LHA-Paket.
+4  Für den Amiga	4  For the Amiga	4  För den Amiga
+Als LHA exportieren ...	Export as LHA ...	As LHA rutgeven ...
+Ein Paket für EasyAddGames.	A package for EasyAddGames.	En Paket för EasyAddGames.
+Die LHA-Datei aufs Netzlaufwerk, die SD-Karte oder eine CF-Karte legen und am Amiga in EasyAddGames auswählen. Es prüft das Paket, kopiert die Spiele und trägt sie in iGame und AGLaunch ein.	Put the LHA file on the network drive, the SD card or a CF card and choose it on the Amiga in EasyAddGames. It checks the package, copies the games and adds them to iGame and AGLaunch.	De LHA-Datei op't Nettloopwark, de SD-Kaart oder en CF-Kaart leggen un op'n Amiga in EasyAddGames utsöken. Dat kickt dat Paket na, kopeert de Spelen un driggt se in iGame un AGLaunch in.
+Haken: kommt mit. Doppelklick: Titel, Genre und Jahr ändern. Das Tool merkt sich alles in Spiele.ini, also gilt es später auch im Tab GAMES.\nDie Originale bleiben, wo sie sind, es wird nur kopiert.	Ticked: included. Double-click: change title, genre and year. The tool remembers everything in Spiele.ini, so it is also used in the GAMES tab later.\nThe originals stay where they are, they are only copied.	Haken: kummt mit. Dubbelklick: Titel, Genre un Johr ännern. Dat Tool markt sik allens in Spiele.ini, also gellt dat later ok in'n Tab GAMES.\nDe Originalen blievt, wo se sünd, dor warrt blots kopeert.
+Ordner mit neuen Spielen	Folder with new games	Orner mit niege Spelen
+Archive mit neuen Spielen	Archives with new games	Archiven mit niege Spelen
+Archive (*.lha;*.lzx;*.zip)|*.lha;*.lzh;*.lzx;*.zip	Archives (*.lha;*.lzx;*.zip)|*.lha;*.lzh;*.lzx;*.zip	Archiven (*.lha;*.lzx;*.zip)|*.lha;*.lzh;*.lzx;*.zip
+Lese die Spiele ein ...	Reading the games ...	Ik lees de Spelen in ...
+Das Einlesen geht gerade nicht: 	Reading does not work right now: 	Dat Inlesen geiht jüst nich: 
+Noch nichts gewählt.	Nothing chosen yet.	Noch nix utsöcht.
+Darin ist nichts, was von der Festplatte startet.	There is nothing in it that starts from hard disk.	Dor is nix in, wat vun de Fastplaat anlöppt.
+ angekreuzt	 ticked	 ankrüüzt
+ nicht erkannt: Doppelklick und Titel prüfen	 not recognised: double-click and check the title	 nich kennt: Dubbelklick un Titel nakieken
+ geht	 does	 geiht
+ gehen	 do	 gaht
+ nicht	 not work	 nich
+Im Tab GAMES ist noch kein Ordner mit Spielen gewählt. Beim Kopieren fragt das Tool danach.	No folder with games is set in the GAMES tab yet. The tool will ask for it when copying.	In'n Tab GAMES is noch keen Orner mit Spelen utsöcht. Bi't Kopeern fraagt dat Tool dorna.
+Kommt nach: 	Goes to: 	Kummt na: 
+Der Unterordner geht so nicht. Ohne Sonderzeichen wie : ? * und höchstens 30 Zeichen.	This subfolder name does not work. No special characters like : ? * and at most 30 characters.	De Ünnerorner geiht so nich. Ahn Sünnerteken as : ? * un höögstens 30 Teken.
+Darin sind nur Disketten-Images. Die starten nicht von der Festplatte. Für viele Spiele gibt es ein WHDLoad-Paket auf whdload.de, damit geht es.	It only contains disk images. They do not start from the hard disk. For many games there is a WHDLoad package on whdload.de that does.	Dor sünd blots Disketten-Images in. De loopt nich vun de Fastplaat an. För en Barg Spelen gifft dat en WHDLoad-Paket op whdload.de, dormit geiht dat.
+Archiv im Archiv	archive inside archive	Archiv in't Archiv
+Pack das äußere Archiv am PC aus und hol dann den Ordner.	Unpack the outer archive on the PC and then add the folder.	Pack dat bütelste Archiv op'n PC ut un haal denn den Orner.
+Das Archiv lässt sich nicht lesen. Lade es neu herunter.	The archive cannot be read. Download it again.	Dat Archiv lett sik nich lesen. Laad dat nieg daal.
+Darin ist weder ein WHDLoad-Spiel noch ein Amiga-Programm.	It contains neither a WHDLoad game nor an Amiga program.	Dor is keen WHDLoad-Speel in un ok keen Amiga-Programm.
+Wähle zuerst im Tab GAMES den Ordner mit deinen Spielen.	First choose the folder with your games in the GAMES tab.	Söök toeerst in'n Tab GAMES den Orner mit dien Spelen ut.
+Es gibt schon den Ordner 	There is already the folder 	Dat gifft al den Orner 
+.\n\nSoll ich ihn in 	.\n\nShall I rename it to 	.\n\nSchall ik em ümnömen in 
+ umbenennen? Dann liegen alle gekauften Spiele zusammen.	? Then all bought games are in one place.	? Denn liggt all köfften Spelen tosamen.
+Das Umbenennen geht gerade nicht: 	Renaming does not work right now: 	Dat Ümnömen geiht jüst nich: 
+ nach 	 to 	 na 
+ kopiert.	 copied.	 kopeert.
+\n\nSchon vorhanden und nicht angerührt:\n	\n\nAlready there and left untouched:\n	\n\nWeer al dor, heff ik nich anfaat:\n
+Der Spiele-Ordner liegt in dem Ordner, der kopiert werden soll:\n	The games folder is inside the folder to be copied:\n	De Spelen-Orner liggt in den Orner, de kopeert warrn schall:\n
+ lässt sich nicht lesen.	 cannot be read.	 lett sik nich lesen.
+Den Namen kann Windows nicht speichern: 	Windows cannot store this name: 	Den Naam kann Windows nich spiekern: 
+\nExportiere das Spiel als LHA, dort geht er.	\nExport the game as LHA, it works there.	\nGiff dat Speel as LHA rut, dor geiht he.
+Paket für EasyAddGames	Package for EasyAddGames	Paket för EasyAddGames
+LHA-Archiv (*.lha)|*.lha	LHA archive (*.lha)|*.lha	LHA-Archiv (*.lha)|*.lha
+Das Paket ist fertig: 	The package is ready: 	Dat Paket is fardig: 
+\n\nKopiere es dorthin, wo der Amiga es lesen kann, und wähle es dort in EasyAddGames aus.\n\nOrdner öffnen?	\n\nCopy it to a place the Amiga can read and choose it there in EasyAddGames.\n\nOpen the folder?	\n\nKopeer dat dorhen, wo de Amiga dat lesen kann, un söök dat dor in EasyAddGames ut.\n\nOrner opmaken?
+Darin ist kein Spiel, das von der Festplatte startet.	There is no game in it that starts from the hard disk.	Dor is keen Speel in, dat vun de Fastplaat anlöppt.
+Ein Pfad ist zu lang für iGame oder enthält ein Semikolon. Nimm einen kürzeren Unterordner.	A path is too long for iGame or contains a semicolon. Use a shorter subfolder.	En Padd is to lang för iGame oder dor is en Semikolon in. Nimm en körteren Ünnerorner.
+Bitte warten ...	Please wait ...	Sinnig, ik maak ja al ...
+Darin sind keine WHDLoad-Spiele, weder als Archiv noch entpackt.	No WHDLoad games in there, neither as archive nor unpacked.	Dor sünd keen WHDLoad-Spelen in, nich as Archiv un ok nich utpackt.
+ Archiv	 archive	 Archiv
+ entpacktes Spiel	 unpacked game	 utpackt Speel
+ entpackte Spiele	 unpacked games	 utpackte Spelen
+  Übersprungen, lässt sich nicht entpacken: 	  Skipped, cannot be unpacked: 	  Weglaten, lett sik nich utpacken: 
+ Archive entpackt	 archives unpacked	 Archiven utpackt
+Die Spiele passen nicht auf die Festplatte. Dafür sind höchstens 	The games do not fit on the hard disk. The limit is 	De Spelen passt nich op de Fastplaat. Dorför sünd höögstens 
+ MB da.\n\nNimm eine größere HDF oder weniger Spiele.	 MB.\n\nUse a larger HDF or fewer games.	 MB dor.\n\nNimm en grötter HDF oder weniger Spelen.
+nur Disketten (ADF) darin	only floppy images (ADF)	blots Disketten (ADF) in
+nichts zum Starten darin	nothing to start	nix to'n Anmaken in
+ohne WHDLoad	without WHDLoad	ahn WHDLoad
+in der Datenbank	in the database	in de Datenbank
+Archiv im Archiv, erst auspacken	archive inside archive, unpack first	Archiv in't Archiv, eerst utpacken
+kein WHDLoad-Spiel darin	no WHDLoad game	keen WHDLoad-Speel in
+von dir zugeordnet	assigned by you	vun di todeelt
+eigene igame.data	own igame.data	egen igame.data
+ähnlicher Name	similar name	lieke Naam
+nicht in der Datenbank	not in the database	nich in de Datenbank
+startet ohne WHDLoad	starts without WHDLoad	löppt ahn WHDLoad an
+Spiele-Datenbank	games database	Spelen-Datenbank
+  nehme die Datenbank vom letzten Mal	  using the database from last time	  ik nehm de Datenbank vun't letzte Maal
+  Die Spiele-Datenbank hat einen unbekannten Aufbau, es geht ohne weiter.	  The games database has an unknown format, continuing without it.	  De Spelen-Datenbank süht anners ut as dacht, dat geiht ahn wieder.
+Spiel zuordnen: 	Assign game: 	Speel todelen: 
+In der Datenbank suchen:	Search the database:	In de Datenbank söken:
+Titel	Title	Titel
+Archiv in der Sammlung	Archive in the collection	Archiv in de Sammeln
+Die Datenbank ist nicht geladen. Du kannst die Angaben hier selbst eintragen.	The database is not loaded. You can enter the details here yourself.	De Datenbank is nich laadt. Du kannst dat hier sülvst indregen.
+Ein Spiel anklicken übernimmt die Angaben nach unten. Dort kannst du alles ändern oder ganz selbst eintragen.	Click a game to copy its details below. There you can change everything or enter it all yourself.	Klick en Speel an, denn kummt allens na ünnen. Dor kannst du dat ännern oder heel un deel sülvst indregen.
+Titel in iGame:	Title in iGame:	Titel in iGame:
+Jahr:	Year:	Johr:
+Spieler:	Players:	Spelers:
+Chipsatz:	Chipset:	Chipsatz:
+Übernehmen	Apply	Övernehmen
+Meine Zuordnung löschen	Delete my assignment	Mien Todeel wegdoon
+Der Titel fehlt noch.	The title is missing.	De Titel fehlt noch.
+ Profil	 profile	 Profil
+ Profile	 profiles	 Profilen
+Beim Beenden sichert das Tool deine Spiele-Zuordnungen und Profile, wenn sich etwas geändert hat. Eine Kopie liegt im Benutzerordner, eine im Ordner Sicherung neben der EXE. Importiert wird aus dem Benutzerordner.	When closing, the tool backs up your game assignments and profiles if anything has changed. One copy is stored in the user folder, one in the folder Sicherung next to the EXE. Importing uses the user folder.	Bi't Dichtmaken sekert dat Tool dien Speel-Todelen un Profilen, wenn sik wat ännert hett. Een Kopie liggt in'n Bruker-Orner, een in'n Orner Sicherung blangen de EXE. Inhaalt warrt ut den Bruker-Orner.
+Gesichert am	Saved on	Sekert an'n
+Bearbeitete Spiele	Edited games	Ännerte Spelen
+Profile	Profiles	Profilen
+Importieren holt die Einträge aus der Sicherung zurück. Was du seitdem neu angelegt hast, bleibt. Vorher sichert das Tool den jetzigen Stand.	Import restores the entries from the backup. Anything you added since then stays. The tool backs up the current state first.	Inhalen bringt de Indrääg ut de Sekern trüch. Wat du siet de Tiet nieg anleggt hest, blifft. Vörher sekert dat Tool, wat nu dor is.
+Importieren	Import	Inhalen
+Jetzt sichern	Back up now	Nu sekern
+Der jetzige Stand ist gesichert.	The current state is backed up.	Allens in'n drögen.
+In einen der beiden Ordner ließ sich nicht schreiben:\n	One of the two folders could not be written:\n	In een vun de beiden Orners leet sik nich schrieven:\n
+Aus altem Ordner ...	From old folder ...	Ut olen Orner ...
+Ordner öffnen	Open folder	Orner opmaken
+Ordner einer älteren Version, in dem die alte EasyAmigaHDF.exe liegt	Folder of an older version that contains the old EasyAmigaHDF.exe	Orner vun en öller Verschoon, wo de ole EasyAmigaHDF.exe in liggt
+In diesem Ordner liegen keine Daten von EasyAmigaHDF.	This folder has no data from EasyAmigaHDF.	In düssen Orner liggt keen Daten vun EasyAmigaHDF.
+Importiert: 	Imported: 	Inhaalt: 
+, dazu 	, plus 	, dorto 
+ geladenes Archiv	 downloaded archive	 daallaadt Archiv
+ geladene Archive	 downloaded archives	 daallaadte Archiven
+Oberfläche, die viele Amiga-Programme brauchen, zum Beispiel iGame.	User interface that many Amiga programs need, for example iGame.	Böversiet, de en Barg Amiga-Programmen bruukt, to'n Bispeel iGame.
+Startet deine WHDLoad-Spiele aus einer Liste. Braucht MUI, WHDLoad und einen 68020.	Starts your WHDLoad games from a list. Needs MUI, WHDLoad and a 68020.	Smitt dien WHDLoad-Spelen ut en List an. Bruukt MUI, WHDLoad un en 68020.
+Zeigt Prozessor, Speicher und Tempo.	Shows processor, memory and speed.	Wiest Perzesser, Spieker un Tempo.
+Befehl für die Shell: kopiert das Bild eines Icons auf andere Icons.	Command for the Shell: copies the image of an icon to other icons.	Befehl för de Shell: kopeert dat Bild vun en Icon op annere Icons.
+Mehrere virtuelle Workbench-Oberflächen. Startet mit der Workbench, Einstellungen unter Prefs/GoVD-conf.	Several virtual Workbench screens. Starts with the Workbench, settings in Prefs/GoVD-conf.	Mehrere virtuelle Workbenches. Geiht mit de Workbench an, Instellungen ünner Prefs/GoVD-conf.
+Eigene Menüs in der Workbench. Die installierten Programme stehen schon drin, ändern kannst du sie mit Prefs/ToolsPrefs.	Your own menus in the Workbench. The installed programs are already in them, change them with Prefs/ToolsPrefs.	Egen Menüs in de Workbench. De Programmen staht dor al in, ännern kannst du se mit Prefs/ToolsPrefs.
+Grafiktreiber für den PiStorm: Programme können damit in hoher Auflösung über den HDMI-Anschluss des Raspberry Pi laufen.\nDarunter wählst du, ob auch die Workbench dort erscheint oder weiter am Amiga-Monitor.	Graphics driver for the PiStorm: lets programs run in high resolution on the HDMI port of the Raspberry Pi.\nBelow you choose whether the Workbench appears there too or stays on the Amiga monitor.	Grafikdriever för den PiStorm: Programmen köönt dormit in hoge Oplösung över den HDMI-Anslutt vun'n Raspberry Pi lopen.\nDor ünner söchst du ut, of ok de Workbench dor opduukt oder an'n Amiga-Monitor blifft.
+SD-Karte (FAT32)	SD card (FAT32)	SD-Kaart (FAT32)
+Der Amiga kann damit die FAT32-Karte im Raspberry Pi lesen und beschreiben, gut zum Übertragen von Dateien vom PC.\nTreiber ist fat95. Danach die SD-Karte im Tab EMU68 Turbokarte neu erstellen, sonst bleibt sie vor dem Amiga versteckt.	Lets the Amiga read and write the FAT32 card in the Raspberry Pi, handy for transferring files from the PC.\nThe driver is fat95. Afterwards create the SD card again in the tab EMU68 accelerator, otherwise it stays hidden from the Amiga.	De Amiga kann dormit de FAT32-Kaart in'n Raspberry Pi lesen un beschrieven, goot to'n Dateien röverbringen vun'n PC.\nDriever is fat95. Dorna de SD-Kaart in'n Tab EMU68 Turbokaart nieg maken, sünst süht de Amiga ehr nich.
+Der Amiga kommt über das WLAN vom Raspberry Pi ins Netz. Name und Passwort trägst du darunter ein.\nDer Router braucht WPA2 mit AES, am besten 2,4 GHz.	Connects the Amiga to the network through the Raspberry Pi's Wi-Fi. Enter name and password below.\nThe router needs WPA2 with AES, preferably 2.4 GHz.	De Amiga kummt över dat WLAN vun'n Raspberry Pi in't Nett. Naam un Passwoort driggst du dor ünner in.\nDe Router bruukt WPA2 mit AES, an'n besten 2,4 GHz.
+Der Menüpunkt Network - Netzlaufwerk verbindet den Amiga mit einem freigegebenen Ordner auf dem PC oder NAS (SMB 2 und 3).\nBraucht WLAN. Adresse, Freigabe, Nutzer und Passwort trägst du darunter ein.	The menu item Network - Netzlaufwerk connects the Amiga to a shared folder on the PC or NAS (SMB 2 and 3).\nNeeds Wi-Fi. Enter address, share, user and password below.	De Menüpunkt Network - Netzlaufwerk verbinnt den Amiga mit en freegeven Orner op'n PC oder NAS (SMB 2 un 3).\nBruukt WLAN. Adress, Freegaav, Bruker un Passwoort driggst du dor ünner in.
+Stellt Emu68 vor jedem WHDLoad-Spiel passend ein, zum Beispiel langsamer, wenn ein Spiel das braucht. Die Einstellungen stehen in einer Liste.\nBraucht WHDLoad und Emu68 ab 1.0. Das Spiel sollte aus der Retroplay-Sammlung sein, sonst erkennt er es vielleicht nicht.	Sets up Emu68 before every WHDLoad game, for example slower if a game needs that. The settings come from a list.\nNeeds WHDLoad and Emu68 1.0 or later. The game should be from the Retroplay collection, otherwise it may not be recognised.	Stellt Emu68 vör elkeen WHDLoad-Speel passlich in, to'n Bispeel sinniger, wenn en Speel dat bruukt. De Instellungen staht in en List.\nBruukt WHDLoad un Emu68 af 1.0. Dat Speel schull ut de Retroplay-Sammeln ween, sünst kennt he dat villicht nich.
+Fenster mit den Reglern von Emu68, dazu Tempo normal, gebremst und langsam im Menü Tools.\nGut für Spiele von Diskette und Demos, denen der PiStorm zu schnell ist. MUI kommt automatisch mit.	Window with the sliders of Emu68, plus normal, reduced and slow speed in the Tools menu.\nGood for games from floppy and demos that find the PiStorm too fast. MUI is added automatically.	Finster mit de Reglers vun Emu68, dorto Tempo normaal, bremst un sinnig in't Menü Tools.\nGoot för Spelen vun Diskett un Demos, de den PiStorm nich achteran kaamt. MUI kummt vun alleen mit.
+Das Diskettenlaufwerk klickt nicht mehr, wenn keine Diskette drin ist. Startet bei jedem Einschalten mit.\nKlickt es danach immer noch, nimm den Haken wieder weg, sonst kann das Laufwerk Schaden nehmen.	The floppy drive stops clicking when it is empty. Starts every time the Amiga is switched on.\nIf it still clicks, remove the tick again, otherwise the drive may be damaged.	Dat Diskettenloopwark höört op mit Klickern, wenn keen Diskett in is. Löppt bi elkeen Anmaken mit.\nKlickert dat jümmers noch, nimm den Haken wedder weg, sünst kann dat Loopwark tweigahn.
+Der Amiga 600 und 1200 lesen und beschreiben damit eine CF-Karte im PCMCIA-Schacht an der Seite, gut zum Übertragen von Dateien vom PC.\nDie Karte muss mit FAT32 oder FAT16 formatiert sein. Treiber: compactflash.device und fat95.	Lets the Amiga 600 and 1200 read and write a CF card in the PCMCIA slot on the side, handy for transferring files from the PC.\nThe card must be formatted with FAT32 or FAT16. Drivers: compactflash.device and fat95.	De Amiga 600 un 1200 leest un beschrieft dormit en CF-Kaart in'n PCMCIA-Slitz an de Siet, goot to'n Dateien röverbringen vun'n PC.\nDe Kaart mutt mit FAT32 oder FAT16 formateert ween. Drievers: compactflash.device un fat95.
+Browser fürs Internet, auch für https-Seiten. MUI, AmiSSL und OpenURL kommen automatisch mit.\nBraucht ein Netzwerk, mit PiStorm also WLAN aus dem Tab Config. Ohne Key-Datei läuft er als Demo.	Web browser, also for https pages. MUI, AmiSSL and OpenURL are added automatically.\nNeeds a network, with a PiStorm that is the Wi-Fi from the Config tab. Without a key file it runs as a demo.	Browser för't Internet, ok för https-Sieden. MUI, AmiSSL un OpenURL kaamt vun alleen mit.\nBruukt en Nettwark, mit PiStorm also WLAN ut'n Tab Config. Ahn Key-Datei löppt he as Demo.
+Bereitet die Platte für AGA-STORM vor: Picasso96, WHDLoad und Zugriff auf die SD-Karte im Raspberry Pi.\nDie SD-Karte dazu machst du im Tab EMU68 Turbokarte. Nur für Amiga 500 und 600.	Prepares the disk for AGA-STORM: Picasso96, WHDLoad and access to the SD card in the Raspberry Pi.\nYou make the SD card in the tab EMU68 accelerator. Only for Amiga 500 and 600.	Maakt de Plaat för AGA-STORM praat: Picasso96, WHDLoad un Togriep op de SD-Kaart in'n Raspberry Pi.\nDe SD-Kaart dorto maakst du in'n Tab EMU68 Turbokaart. Blots för Amiga 500 un 600.
+In Emu68-tools fehlt EmuControl.	Emu68-tools does not contain EmuControl.	In Emu68-tools fehlt EmuControl.
+Der WHDLoadWrapper braucht WHDLoad. Hak es im ersten Tab mit an.	WHDLoadWrapper needs WHDLoad. Tick it in the first tab too.	De WHDLoadWrapper bruukt WHDLoad. Sett dor in'n eersten Tab ok en Haken bi.
+Roadshow (gekauft): 	Roadshow (purchased): 	Roadshow (köfft): 
+ installiert	 installed	 inricht
+ lässt sich nicht entpacken (	 cannot be unpacked (	 lett sik nich utpacken (
+).\n\nNimm die Datei aus dem Tools-Ordner und versuche es noch einmal.	).\n\nTake the file out of the tools folder and try again.	).\n\nNimm de Datei ut'n Tools-Orner un versöök dat nochmaal.
+Eigenes Programm: 	Own program: 	Egen Programm: 
+ToolsDaemon 2.2 passt nicht zu ToolsDaemon 2.1a. Bitte beide Archive neu laden.	ToolsDaemon 2.2 does not match ToolsDaemon 2.1a. Please download both archives again.	ToolsDaemon 2.2 passt nich to ToolsDaemon 2.1a. Laad beide Archiven nieg daal.
+AmiTCP_NG (frei)	AmiTCP_NG (free)	AmiTCP_NG (free)
+Roadshow Demo (15 Minuten)	Roadshow demo (15 minutes)	Roadshow Demo (15 Minuten)
+Roadshow (gekauft)	Roadshow (purchased)	Roadshow (köfft)
+WLAN-Treiber (Emu68-tools 1.1)	Wi-Fi driver (Emu68-tools 1.1)	WLAN-Driever (Emu68-tools 1.1)
+sntp (Uhrzeit)	sntp (clock)	sntp (Klock)
+Die gekaufte Roadshow-Datei fehlt. Bitte im Tab Config den Ordner wählen, in dem Roadshow als .lha liegt.	The purchased Roadshow file is missing. In the Config tab, please choose the folder that contains Roadshow as .lha.	De köffte Roadshow-Datei fehlt. Söök in'n Tab Config den Orner ut, wo Roadshow as .lha in liggt.
+\n\nlässt sich nicht lesen: 	\n\ncannot be read: 	\n\nlett sik nich lesen: 
+\n\nist kein Roadshow-Archiv, das ich kenne. Es fehlt Workbench/Libs/bsdsocket.library.	\n\nis not a Roadshow archive that I know. Workbench/Libs/bsdsocket.library is missing.	\n\nis keen Roadshow-Archiv, dat ik kenn. Dor fehlt Workbench/Libs/bsdsocket.library.
+\n\nist die Demo von Roadshow. Wähle bei TCP/IP-Stack die Demo oder nimm die gekaufte Datei.	\n\nis the Roadshow demo. Choose the demo as TCP/IP stack or use the purchased file.	\n\nis de Demo vun Roadshow. Söök bi TCP/IP-Stack de Demo ut oder nimm de köffte Datei.
+Bitte den Namen vom WLAN eintragen.	Please enter the name of the Wi-Fi.	Drääg den Naam vun't WLAN in.
+Der WLAN-Name ist zu lang, höchstens 32 Zeichen.	The Wi-Fi name is too long, at most 32 characters.	De WLAN-Naam is to lang, höögstens 32 Teken.
+Ein WLAN-Passwort hat 8 bis 63 Zeichen.	A Wi-Fi password has 8 to 63 characters.	En WLAN-Passwoort hett 8 bet 63 Teken.
+smb2fs (Netzlaufwerke)	smb2fs (network drives)	smb2fs (Nettloopwarken)
+Bitte die IP-Adresse vom PC oder NAS eintragen.	Please enter the IP address of the PC or NAS.	Drääg de IP-Adress vun'n PC oder NAS in.
+Die IP-Adresse vom Netzlaufwerk stimmt nicht.	The IP address of the network drive is not valid.	De IP-Adress vun't Nettloopwark stimmt nich.
+Bitte den Namen der Freigabe eintragen.	Please enter the name of the share.	Drääg den Naam vun de Freegaav in.
+Im Namen der Freigabe ist ein Zeichen, das nicht geht.	The share name contains a character that does not work.	In den Naam vun de Freegaav is en Teken, dat nich geiht.
+Im Nutzernamen ist ein Zeichen, das nicht geht.	The user name contains a character that does not work.	In den Brukernaam is en Teken, dat nich geiht.
+Zum Passwort fehlt der Nutzer.	There is a password but no user.	To dat Passwoort fehlt de Bruker.
+Für das Netzlaufwerk fehlt ein Icon auf der Workbench-Diskette.	An icon for the network drive is missing on the Workbench disk.	För dat Nettloopwark fehlt en Icon op de Workbench-Diskett.
+Amiga-Monitor	Amiga monitor	Amiga-Monitor
+Das Icon hat ein unbekanntes Format.	The icon has an unknown format.	Dat Icon hett en Format, dat ik nich kenn.
+Heruntergeladene Datei von AGA-STORM wählen (AGA-Storm_universal_...)	Choose the downloaded AGA-STORM file (AGA-Storm_universal_...)	De daallaadte Datei vun AGA-STORM utsöken (AGA-Storm_universal_...)
+AGA-STORM (*.7z;*.zip)|*.7z;*.zip|Alle Dateien (*.*)|*.*	AGA-STORM (*.7z;*.zip)|*.7z;*.zip|All files (*.*)|*.*	AGA-STORM (*.7z;*.zip)|*.7z;*.zip|All Dateien (*.*)|*.*
+Der Browser startet nicht. Die Adresse ist:\n	The browser does not start. The address is:\n	De Browser kummt nich in'e Gangen. De Adress is:\n
+Das Archiv von AGA-STORM lässt sich nicht lesen (	The AGA-STORM archive cannot be read (	Dat Archiv vun AGA-STORM lett sik nich lesen (
+).\n\nLade es bitte noch einmal von 	).\n\nPlease download it again from 	).\n\nLaad dat nochmaal daal vun 
+Das ist nicht das Archiv von AGA-STORM, oder es ist anders aufgebaut als Version 1.129.\n\nGesucht ist die Datei AGA-Storm_universal_... von 	This is not the AGA-STORM archive, or its structure differs from version 1.129.\n\nYou need the file AGA-Storm_universal_... from 	Dat is nich dat Archiv vun AGA-STORM, oder dat is anners opboot as Verschoon 1.129.\n\nSöcht warrt de Datei AGA-Storm_universal_... vun 
+Die Key-Datei für IBrowse gibt es nicht:\n	The key file for IBrowse does not exist:\n	De Key-Datei för IBrowse gifft dat nich:\n
+Das ist keine Key-Datei für IBrowse:\n	This is not a key file for IBrowse:\n	Dat is keen Key-Datei för IBrowse:\n
+Die ZIP-Datei ist beschädigt.	The ZIP file is damaged.	De ZIP-Datei is twei.
+Die ZIP-Datei ist unvollständig.	The ZIP file is incomplete.	Bi de ZIP-Datei fehlt wat.
+Unbekannte Packmethode in der ZIP-Datei.	Unknown compression method in the ZIP file.	De ZIP-Datei is op en Aart packt, de ik nich kenn.
+Installiere ClassicWB 	Installing ClassicWB 	Ik richt in: ClassicWB 
+In der Startup-Sequence fehlt 	The Startup-Sequence is missing 	In de Startup-Sequence fehlt 
+. ClassicWB lässt sich so nicht einbauen.	. ClassicWB cannot be added like this.	. So lett sik ClassicWB nich inboen.
+Es fehlen Disketten: 	Missing disks: 	Dor fehlt Disketten: 
+Für die bunten Symbole fehlt die Diskette GlowIcons3.2.	The disk GlowIcons3.2 is missing, it holds the coloured icons.	För de bunten Icons fehlt de Diskett GlowIcons3.2.
+Lese 	Reading 	Ik lees 
+Auf der Diskette 	The disk 	Op de Diskett 
+ fehlt 	 is missing 	 fehlt 
+Installiere AmigaOS 3.2	Installing AmigaOS 3.2	Ik richt AmigaOS 3.2 in
+Hinweis: keine Modul-Disketten gefunden. Die HDF braucht dann ein Kickstart 3.2.3.	Note: no modules disks found. The HDF then needs a Kickstart 3.2.3.	Kiek mol: keen Modul-Disketten funnen. De HDF bruukt denn en Kickstart 3.2.3.
+Installiere Update 3.2.3	Installing update 3.2.3	Ik richt Update 3.2.3 in
+Stelle Sprache und Tastatur auf Deutsch	Setting language and keyboard to German	Ik stell Spraak un Tastatur op Hoochdüütsch
+Datei fehlt nach dem Kopieren: 	File missing after copying: 	Datei fehlt na't Kopeern: 
+Die Datei deutschland.country auf der Locale-Diskette ist beschädigt.	The file deutschland.country on the Locale disk is damaged.	De Datei deutschland.country op de Locale-Diskett is twei.
+Installiere Directory Opus 	Installing Directory Opus 	Ik richt in: Directory Opus 
+ nach Tools	 in Tools	 na Tools
+Der Pfad ist zu lang für ein LHA-Archiv:\n	The path is too long for an LHA archive:\n	De Padd is to lang för en LHA-Archiv:\n
+Das Paket wäre größer als 2 GB, das kann der Amiga nicht lesen. Nimm weniger Spiele auf einmal.	The package would be larger than 2 GB, the Amiga cannot read that. Use fewer games at once.	Dat Paket weer grötter as 2 GB, dat kann de Amiga nich lesen. Nimm nich so veel Spelen op eenmaal.
+Die Datei hat sich beim Lesen geändert: 	The file changed while reading: 	De Datei hett sik bi't Lesen ännert: 
+7z-Archiv ist zu kurz	7z archive is too short	7z-Archiv is to kort
+7z-Archiv ist beschädigt	7z archive is damaged	7z-Archiv is twei
+kein 7z-Archiv	not a 7z archive	keen 7z-Archiv
+7z-Archiv ist nicht vollständig	7z archive is incomplete	7z-Archiv is nich vullstännig
+7z-Archiv: Namen fehlen	7z archive: names are missing	7z-Archiv: Naams fehlt
+7z-Archiv hat ein unbekanntes Format	7z archive has an unknown format	7z-Archiv hett en Format, dat ik nich kenn
+Prüfsumme stimmt nicht: 	Checksum does not match: 	Pröövsumm stimmt nich: 
+Das 7z-Archiv ist auf eine Art gepackt, die das Tool nicht kennt	The 7z archive is packed in a way the tool does not know	Dat 7z-Archiv is op en Aart packt, de dat Tool nich kennt
+Die Karte ist zu klein, sie braucht mindestens 100 MB.	The card is too small, it needs at least 100 MB.	De Kaart is to lütt, se bruukt tominnst 100 MB.
+Die Dateien passen nicht auf die Karte.	The files do not fit on the card.	De Dateien passt nich op de Kaart.
+Ist eine Datei, keine Schublade: 	Is a file, not a drawer: 	Is en Datei, keen Schuuv: 
+Ist eine Schublade: 	Is a drawer: 	Is en Schuuv: 
+Lesefehler in 	Read error in 	Lesefehler in 
+Unbekanntes .Z-Format	Unknown .Z format	.Z-Format, dat ik nich kenn
+.Z-Datei beschädigt	.Z file damaged	.Z-Datei is twei
+EasyAmigaHDF by FrankyByte: Adressen der Amiga-Programme\n	EasyAmigaHDF by FrankyByte: addresses of the Amiga programs\n	EasyAmigaHDF by FrankyByte: Adressen vun de Amiga-Programmen\n
+Stimmt eine Adresse nicht mehr, trage hier die neue ein und speichere die Datei.\n	If an address no longer works, enter the new one here and save the file.\n	Stimmt en Adress nich mehr, drääg hier de niege in un spieker de Datei.\n
+Im Tool danach auf \"Neu laden\" klicken oder es neu starten.\n	Then click \"Reload\" in the tool or restart it.\n	Dorna in't Tool op \"Nieg laden\" klicken oder dat nieg anmaken.\n
+Die Adresse muss direkt auf das Archiv zeigen (.lha, .lzx oder .zip), nicht auf eine Webseite.\n	The address must point directly to the archive (.lha, .lzx or .zip), not to a web page.\n	De Adress mutt liek op dat Archiv wiesen (.lha, .lzx oder .zip), nich op en Websiet.\n
+Ist ein Eintrag leer, nimmt das Tool seine eingebaute Adresse.\n	If an entry is empty, the tool uses its built-in address.\n	Is en Indrag leddig, nimmt dat Tool sien egen Adress.\n
+Alles wieder wie am Anfang: diese Datei löschen, das Tool legt sie neu an.	To reset everything: delete this file, the tool creates it again.	Allens wedder as an'n Anfang: düsse Datei wegdoon, dat Tool leggt ehr nieg an.
+Sicher\nauswerfen	Eject\nsafely	Seker\nrutsmieten
+B-Wert:	B value:	B-Weert:
+C-Wert:	C value:	C-Weert:
+Sicherung	Backup	Sekern

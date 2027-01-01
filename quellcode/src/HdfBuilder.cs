@@ -97,30 +97,30 @@ namespace EasyAmigaHdf
 
         public static void Check(HdfJob j)
         {
-            if (string.IsNullOrWhiteSpace(j.Target)) throw new UserException("Bitte wählen, wohin die HDF gespeichert werden soll.");
-            if (j.SizeMb < MinMb || j.SizeMb > MaxMb) throw new UserException("Die Größe muss zwischen " + MinMb + " MB und " + MaxMb + " MB liegen.");
-            if (j.SystemMb != 0 && (j.SystemMb < 32 || j.SystemMb > j.SizeMb - 32)) throw new UserException("Die Systempartition passt nicht zur Gesamtgröße.");
+            if (string.IsNullOrWhiteSpace(j.Target)) throw new UserException(L.T("Bitte wählen, wohin die HDF gespeichert werden soll."));
+            if (j.SizeMb < MinMb || j.SizeMb > MaxMb) throw new UserException(L.T("Die Größe muss zwischen ") + MinMb + L.T(" MB und ") + MaxMb + L.T(" MB liegen."));
+            if (j.SystemMb != 0 && (j.SystemMb < 32 || j.SystemMb > j.SizeMb - 32)) throw new UserException(L.T("Die Systempartition passt nicht zur Gesamtgröße."));
             var se = j.For.SizeError(j.SizeMb, j.SystemMb); if (se != null) throw new UserException(se);
-            if (j.InstallOs && j.ClassicWb == "LITE" && j.For.Cpu == 0) throw new UserException("ClassicWB LITE braucht einen 68020. Mit dem 68000 geht ClassicWB 68K.");
-            if (j.InstallOs && (j.SystemMb == 0 ? j.SizeMb : j.SystemMb) < MinOsMb) throw new UserException("Für AmigaOS 3.2.3 muss die Systempartition mindestens " + MinOsMb + " MB haben.");
-            if (j.InstallOs && !Directory.Exists(j.AdfFolder ?? "")) throw new UserException("Bitte den Ordner mit den AmigaOS-Disketten (ADF) wählen.");
-            if (j.InstallOs && j.ClassicWb != null && (j.SystemMb == 0 ? j.SizeMb : j.SystemMb) < MinCwbMb) throw new UserException("Für ClassicWB muss die Systempartition mindestens " + MinCwbMb + " MB haben.");
-            if (!string.IsNullOrEmpty(j.ExtraFolder) && !Directory.Exists(j.ExtraFolder)) throw new UserException("Den Ordner mit den eigenen Dateien gibt es nicht: " + j.ExtraFolder);
-            if (!string.IsNullOrEmpty(j.GamesFolder) && !Directory.Exists(j.GamesFolder)) throw new UserException("Den Ordner mit den Spielen gibt es nicht: " + j.GamesFolder);
-            if (!string.IsNullOrEmpty(j.DemosFolder) && !Directory.Exists(j.DemosFolder)) throw new UserException("Den Ordner mit den Demos gibt es nicht: " + j.DemosFolder);
-            if (j.InstallOs && !string.IsNullOrEmpty(j.ToolsFolder) && !Directory.Exists(j.ToolsFolder)) throw new UserException("Den Tools-Ordner gibt es nicht: " + j.ToolsFolder);
-            if (j.InstallOs && j.Whdload && !string.IsNullOrEmpty(j.KickFolder) && !Directory.Exists(j.KickFolder)) throw new UserException("Den Kickstart-Ordner gibt es nicht: " + j.KickFolder);
+            if (j.InstallOs && j.ClassicWb == "LITE" && j.For.Cpu == 0) throw new UserException(L.T("ClassicWB LITE braucht einen 68020. Mit dem 68000 geht ClassicWB 68K."));
+            if (j.InstallOs && (j.SystemMb == 0 ? j.SizeMb : j.SystemMb) < MinOsMb) throw new UserException(L.T("Für AmigaOS 3.2.3 muss die Systempartition mindestens ") + MinOsMb + L.T(" MB haben."));
+            if (j.InstallOs && !Directory.Exists(j.AdfFolder ?? "")) throw new UserException(L.T("Bitte den Ordner mit den AmigaOS-Disketten (ADF) wählen."));
+            if (j.InstallOs && j.ClassicWb != null && (j.SystemMb == 0 ? j.SizeMb : j.SystemMb) < MinCwbMb) throw new UserException(L.T("Für ClassicWB muss die Systempartition mindestens ") + MinCwbMb + L.T(" MB haben."));
+            if (!string.IsNullOrEmpty(j.ExtraFolder) && !Directory.Exists(j.ExtraFolder)) throw new UserException(L.T("Den Ordner mit den eigenen Dateien gibt es nicht: ") + j.ExtraFolder);
+            if (!string.IsNullOrEmpty(j.GamesFolder) && !Directory.Exists(j.GamesFolder)) throw new UserException(L.T("Den Ordner mit den Spielen gibt es nicht: ") + j.GamesFolder);
+            if (!string.IsNullOrEmpty(j.DemosFolder) && !Directory.Exists(j.DemosFolder)) throw new UserException(L.T("Den Ordner mit den Demos gibt es nicht: ") + j.DemosFolder);
+            if (j.InstallOs && !string.IsNullOrEmpty(j.ToolsFolder) && !Directory.Exists(j.ToolsFolder)) throw new UserException(L.T("Den Tools-Ordner gibt es nicht: ") + j.ToolsFolder);
+            if (j.InstallOs && j.Whdload && !string.IsNullOrEmpty(j.KickFolder) && !Directory.Exists(j.KickFolder)) throw new UserException(L.T("Den Kickstart-Ordner gibt es nicht: ") + j.KickFolder);
             var full = Path.GetFullPath(j.Target);
-            if (!Directory.Exists(Path.GetDirectoryName(full))) throw new UserException("Den Zielordner gibt es nicht.");
+            if (!Directory.Exists(Path.GetDirectoryName(full))) throw new UserException(L.T("Den Zielordner gibt es nicht."));
             DriveInfo di = null;
             try { di = new DriveInfo(Path.GetPathRoot(full)); } catch (ArgumentException) { }
             if (di != null && di.IsReady)
             {
                 var need = ImageBytes(j.SizeMb);
                 if (di.DriveFormat.StartsWith("FAT", StringComparison.OrdinalIgnoreCase) && need >= 4L * 1073741824 - 1)
-                    throw new UserException("Das Ziellaufwerk ist mit " + di.DriveFormat + " formatiert. Dort passt keine Datei mit 4 GB oder mehr. Bitte exFAT nehmen.");
+                    throw new UserException(L.T("Das Ziellaufwerk ist mit ") + di.DriveFormat + L.T(" formatiert. Dort passt keine Datei mit 4 GB oder mehr. Bitte exFAT nehmen."));
                 var free = di.AvailableFreeSpace + (File.Exists(full) ? new FileInfo(full).Length : 0);
-                if (free < need) throw new UserException("Auf " + di.Name + " sind nur " + free / 1048576 + " MB frei.");
+                if (free < need) throw new UserException(L.T("Auf ") + di.Name + L.T(" sind nur ") + free / 1048576 + L.T(" MB frei."));
             }
         }
 
@@ -131,10 +131,10 @@ namespace EasyAmigaHdf
             Progress(1);
             if (j.InstallOs)
             {
-                Log("Suche Disketten in " + j.AdfFolder);
+                Log(L.T("Suche Disketten in ") + j.AdfFolder);
                 var disks = Workbench.Scan(j.AdfFolder);
                 foreach (var m in j.For.Modules) if (disks.All(d => !d.Needed || d.Path != null) && disks.Any(d => d.Volume == m && d.Path == null))
-                    throw new UserException("Für Kickstart " + Target.Kicks[j.For.Kick] + " fehlt die Diskette " + m + ".\nOhne sie startet dieser Amiga nicht von der Festplatte. Leg die ADF in den Ordner mit den Disketten.");
+                    throw new UserException(L.T("Für Kickstart ") + Target.Kicks[j.For.Kick] + L.T(" fehlt die Diskette ") + m + L.T(".\nOhne sie startet dieser Amiga nicht von der Festplatte. Leg die ADF in den Ordner mit den Disketten."));
                 os = await Workbench.Build(disks, j.GlowIcons && j.ClassicWb == null, Log, p => { Progress(1 + p * 24 / 100); Cancel.ThrowIfCancellationRequested(); });
                 var places = Package.Places(j.ToolsFolder);
                 // Was ClassicWB schon hat oder nicht verträgt, wird nie zusätzlich installiert
@@ -176,12 +176,12 @@ namespace EasyAmigaHdf
                 skipped = 0;
                 ReadHostDir(new DirectoryInfo(j.ExtraFolder), extra.MakeDir("FrankyByte"), 0);
                 extra.Put(new Node { Name = "FrankyByte.info", Data = Resource("FrankyByte.info") });
-                if (skipped > 0) Log("Hinweis: " + skipped + " Einträge übersprungen (Name passt nicht zum Amiga).");
+                if (skipped > 0) Log(L.T("Hinweis: ") + skipped + L.T(" Einträge übersprungen (Name passt nicht zum Amiga)."));
             }
 
             if (j.InstallOs && j.AgaStormPath != null && j.Addons.Contains("agastorm") && !j.For.Blocked(j.ClassicWb).ContainsKey("agastorm"))
             {
-                Log("Entpacke AGA-STORM: " + j.AgaStormPath); var a = await Task.Run(() => AgaStorm.Read(j.AgaStormPath)); Log("  AGA-STORM " + a.Version + " kommt in die Schublade AGA-Storm");
+                Log(L.T("Entpacke AGA-STORM: ") + j.AgaStormPath); var a = await Task.Run(() => AgaStorm.Read(j.AgaStormPath)); Log("  AGA-STORM " + a.Version + L.T(" kommt in die Schublade AGA-Storm"));
                 if (extra == null) extra = Node.Dir("Work"); extra.Merge(AgaStorm.ForDisk(a));
             }
 
@@ -201,7 +201,7 @@ namespace EasyAmigaHdf
             }
             finally { foreach (var f in new[] { gtmp, gtmp + "2" }) try { File.Delete(f); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
             Progress(100);
-            Log("Fertig: " + j.Target);
+            Log(L.T("Fertig: ") + j.Target);
         }
 
         SpieleDb db; bool dbTried;
@@ -215,23 +215,23 @@ namespace EasyAmigaHdf
             var s = new Spiele { Log = Log, Cancel = Cancel, Own = SpieleEigene.Load() }; var room = (one ? j.SizeMb : j.SizeMb - j.SystemMb) * 1048576;
             Func<string, string, string, Task<Node>> read = async (from, name, file) =>
             {
-                if (string.IsNullOrEmpty(from)) return null; Log((name == "Games" ? "Spiele: " : "Demos: ") + from); var d = top.MakeDir(name);
+                if (string.IsNullOrEmpty(from)) return null; Log((name == "Games" ? L.T("Spiele: ") : "Demos: ") + from); var d = top.MakeDir(name);
                 if (os != null) AddonContext.Icon(os, top, name);
                 if (top.Find(name + ".info") == null) top.Put(new Node { Name = name + ".info", Data = Resource("FrankyByte.info") });
                 await s.Read(from, d, file, room); return d;
             };
             var g = await read(j.GamesFolder, "Games", tmp); var q = await read(j.DemosFolder, "Demos", tmp + "2");
             var db = await Db(j); if (g != null) s.Describe(g, db); if (q != null) s.Describe(q, db);
-            if (db != null) Log("  " + s.Known + " in der Datenbank erkannt" + (s.Like > 0 ? ", davon " + s.Like + " über einen ähnlichen Namen" : ""));
-            if (s.Mine > 0) Log("  " + s.Mine + " von dir zugeordnet");
+            if (db != null) Log("  " + s.Known + L.T(" in der Datenbank erkannt") + (s.Like > 0 ? L.T(", davon ") + s.Like + L.T(" über einen ähnlichen Namen") : ""));
+            if (s.Mine > 0) Log("  " + s.Mine + L.T(" von dir zugeordnet"));
             int n; string gp = root + "Games", dp = root + "Demos"; var list = s.List(g, gp, q, dp, out n);
-            if (s.Bad + s.Skipped > 0) Log("Hinweis: " + (s.Bad > 0 ? s.Bad + " Archive nicht entpackt. " : "") + (s.Skipped > 0 ? s.Skipped + " Einträge übersprungen (Name passt nicht zum Amiga)." : ""));
-            if (s.Clipped > 0) Log("Hinweis: " + s.Clipped + " Einträge stehen nicht in der Liste, ihr Pfad ist zu lang oder enthält ein Semikolon.");
+            if (s.Bad + s.Skipped > 0) Log(L.T("Hinweis: ") + (s.Bad > 0 ? s.Bad + L.T(" Archive nicht entpackt. ") : "") + (s.Skipped > 0 ? s.Skipped + L.T(" Einträge übersprungen (Name passt nicht zum Amiga).") : ""));
+            if (s.Clipped > 0) Log(L.T("Hinweis: ") + s.Clipped + L.T(" Einträge stehen nicht in der Liste, ihr Pfad ist zu lang oder enthält ein Semikolon."));
             var i = os == null ? null : os.Find("Programs/iGame");
             if (i != null && n > 0) i.PutText("spiele.csv", list);   // iGame bildet den Namen aus der Sammlung "Spiele"
             var ag = n > 0 && AgLaunch.In(os); if (ag) AgLaunch.Write(os, s.Items(gp, dp), g == null ? null : gp, q == null ? null : dp);
-            int m = s.Demos, k = n - m; var what = (g != null || k > 0 ? k + (k == 1 ? " Spiel" : " Spiele") : "") + (g != null && q != null ? " und " : "") + (q != null ? m + (m == 1 ? " Demo" : " Demos") : "");
-            Log("  " + what + " gefunden" + (n == 0 ? "" : i != null && ag ? ", stehen in den Listen von iGame und AGLaunch" : i != null ? ", stehen in der Liste von iGame" : ag ? ", stehen in der Liste von AGLaunch" : ", iGame ist nicht mit dabei") + (s.Favs > 0 ? ", " + s.Favs + (s.Favs == 1 ? " Favorit" : " Favoriten") : ""));
+            int m = s.Demos, k = n - m; var what = (g != null || k > 0 ? k + (k == 1 ? L.T(" Spiel") : L.T(" Spiele")) : "") + (g != null && q != null ? L.T(" und ") : "") + (q != null ? m + (m == 1 ? L.T(" Demo") : L.T(" Demos")) : "");
+            Log("  " + what + L.T(" gefunden") + (n == 0 ? "" : i != null && ag ? L.T(", stehen in den Listen von iGame und AGLaunch") : i != null ? L.T(", stehen in der Liste von iGame") : ag ? L.T(", stehen in der Liste von AGLaunch") : L.T(", iGame ist nicht mit dabei")) + (s.Favs > 0 ? ", " + s.Favs + (s.Favs == 1 ? L.T(" Favorit") : L.T(" Favoriten")) : ""));
         }
 
         private async Task Write(HdfJob j, string path, Node os, Node extra)
@@ -243,7 +243,7 @@ namespace EasyAmigaHdf
             if (j.SystemMb > 0) rdb.AddPartition("DH0", j.SystemMb * 1048576, bootable: true).AddPartition("DH1");
             else rdb.AddPartition("DH0", bootable: true);
 
-            Log("Lege HDF an: " + rdb.DiskSize / 1048576 + " MB (" + rdb.Cylinders + " Zylinder, " + rdb.Heads + " Köpfe, " + rdb.Sectors + " Sektoren)");
+            Log(L.T("Lege HDF an: ") + rdb.DiskSize / 1048576 + " MB (" + rdb.Cylinders + L.T(" Zylinder, ") + rdb.Heads + L.T(" Köpfe, ") + rdb.Sectors + L.T(" Sektoren)"));
             using (var f = new FileStream(path, System.IO.FileMode.Create, FileAccess.ReadWrite, FileShare.None, 1 << 16))
             {
                 int r;
@@ -256,25 +256,25 @@ namespace EasyAmigaHdf
                 {
                     Cancel.ThrowIfCancellationRequested();
                     var name = i == 0 ? "Workbench" : "Work";
-                    Log("Formatiere " + parts[i].DriveName + ": als \"" + name + "\" mit PFS3");
+                    Log(L.T("Formatiere ") + parts[i].DriveName + L.T(": als \"") + name + L.T("\" mit PFS3"));
                     await Pfs3Formatter.FormatPartition(f, parts[i], name);
                 }
                 Progress(30);
-                if (os != null) { Log("Schreibe AmigaOS 3.2.3 auf DH0:"); await CopyTo(f, parts[0], os, 30, extra == null ? 92 : 65); }
+                if (os != null) { Log(L.T("Schreibe AmigaOS 3.2.3 auf DH0:")); await CopyTo(f, parts[0], os, 30, extra == null ? 92 : 65); }
                 if (extra != null)
                 {
                     var p = parts[parts.Count - 1];
-                    Log("Schreibe nach " + p.DriveName + ": " + string.Join(", ", extra.Children.Values.Where(q => q.IsDir).Select(q => q.Name)));
+                    Log(L.T("Schreibe nach ") + p.DriveName + ": " + string.Join(", ", extra.Children.Values.Where(q => q.IsDir).Select(q => q.Name)));
                     await CopyTo(f, p, extra, os == null ? 30 : 65, 92);
                 }
                 f.Flush(true);
 
-                Log("Prüfe das Dateisystem");
+                Log(L.T("Prüfe das Dateisystem"));
                 foreach (var p in parts)
                 {
                     var vol = Pfs3Doctor.OpenVolume(f, p);
                     var doc = await Pfs3Doctor.Run(vol, Mode.Check);
-                    if (!Healthy(doc)) throw new UserException("Die Prüfung von " + p.DriveName + ": hat Fehler gefunden (" + doc.Result + ").");
+                    if (!Healthy(doc)) throw new UserException(L.T("Die Prüfung von ") + p.DriveName + L.T(": hat Fehler gefunden (") + doc.Result + ").");
                 }
                 Progress(99);
             }
@@ -289,7 +289,7 @@ namespace EasyAmigaHdf
             var vol = await Pfs3Volume.Mount(f, part);
             try
             {
-                if (bytes + (files + dirs) * 1024L > vol.Free) throw new UserException(part.DriveName + ": ist zu klein für " + bytes / 1048576 + " MB Daten.");
+                if (bytes + (files + dirs) * 1024L > vol.Free) throw new UserException(part.DriveName + L.T(": ist zu klein für ") + bytes / 1048576 + L.T(" MB Daten."));
                 long done = 0; int last = -1;
                 await CopyDir(vol, "/", tree, n =>
                 {
@@ -299,7 +299,7 @@ namespace EasyAmigaHdf
                 });
             }
             finally { await vol.DisposeAsync(); }
-            Log("  " + files + " Dateien, " + dirs + " Schubladen, " + (bytes / 1048576.0).ToString("0.0") + " MB");
+            Log("  " + files + L.T(" Dateien, ") + dirs + L.T(" Schubladen, ") + (bytes / 1048576.0).ToString("0.0") + " MB");
         }
 
         private async Task CopyDir(IFileSystemVolume vol, string path, Node dir, Action<long> done)

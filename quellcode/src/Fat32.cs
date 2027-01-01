@@ -27,7 +27,7 @@ namespace EasyAmigaHdf
         {
             var total = Math.Min(cardSize / Sector, uint.MaxValue - 1L);
             var size = (uint)((total - Start) / 2048 * 2048);
-            if (total < Start || size < 131072) throw new UserException("Die Karte ist zu klein, sie braucht mindestens 100 MB.");
+            if (total < Start || size < 131072) throw new UserException(L.T("Die Karte ist zu klein, sie braucht mindestens 100 MB."));
             var mb = size / 2048;
             var spc = mb <= 260 ? 1 : mb <= 8192 ? 8 : mb <= 16384 ? 16 : mb <= 32768 ? 32 : 64;
             var f = new Fat32(spc * Sector);
@@ -38,7 +38,7 @@ namespace EasyAmigaHdf
 
             f.Dir(files, 0, true, label);
             var used = f.next - Root;
-            if (used + 10 > clusters) throw new UserException("Die Dateien passen nicht auf die Karte.");
+            if (used + 10 > clusters) throw new UserException(L.T("Die Dateien passen nicht auf die Karte."));
 
             var id = (uint)f.rnd.Next(1, int.MaxValue);
             var bs = new byte[Sector];

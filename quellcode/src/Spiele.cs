@@ -32,7 +32,7 @@ namespace EasyAmigaHdf
         public static string Info(string folder)
         {
             int a = 0, s = 0, n = 200000; Look(new DirectoryInfo(folder), 0, ref a, ref s, ref n);
-            return a == 0 && s == 0 ? "Darin sind keine WHDLoad-Spiele, weder als Archiv noch entpackt." : "Gefunden: " + (a > 0 ? a + (a == 1 ? " Archiv" : " Archive") : "") + (a > 0 && s > 0 ? " und " : "") + (s > 0 ? s + (s == 1 ? " entpacktes Spiel" : " entpackte Spiele") : "") + ".";
+            return a == 0 && s == 0 ? L.T("Darin sind keine WHDLoad-Spiele, weder als Archiv noch entpackt.") : L.T("Gefunden: ") + (a > 0 ? a + (a == 1 ? L.T(" Archiv") : L.T(" Archive")) : "") + (a > 0 && s > 0 ? L.T(" und ") : "") + (s > 0 ? s + (s == 1 ? L.T(" entpacktes Spiel") : L.T(" entpackte Spiele")) : "") + ".";
         }
 
         static void Look(DirectoryInfo d, int depth, ref int arch, ref int games, ref int budget)
@@ -80,16 +80,16 @@ namespace EasyAmigaHdf
                     a = x == ".zip" ? await Task.Run(() => ZipFile.Read(b)) : x == ".lzx" ? await Task.Run(() => Opus.ReadLzx(b)) : await Task.Run(() => LhaFile.Read(b));
                     if (a.Children.Count == 0) throw new InvalidDataException("leer");
                 }
-                catch (Exception ex) when (!(ex is OperationCanceledException || ex is OutOfMemoryException)) { Bad++; Log("  Übersprungen, lässt sich nicht entpacken: " + e.Name + " (" + ex.Message + ")"); continue; }
+                catch (Exception ex) when (!(ex is OperationCanceledException || ex is OutOfMemoryException)) { Bad++; Log(L.T("  Übersprungen, lässt sich nicht entpacken: ") + e.Name + " (" + ex.Message + ")"); continue; }
                 Merge(a, Path.GetFileNameWithoutExtension(e.Name), dir, e.Name);
-                if (++Unpacked % 50 == 0) Log("  " + Unpacked + " Archive entpackt");
+                if (++Unpacked % 50 == 0) Log("  " + Unpacked + L.T(" Archive entpackt"));
             }
         }
 
         static bool IsArchive(FileSystemInfo f, bool game) { return !game && f is FileInfo && Archive.IsMatch(f.Name); }
         static bool Good(string s) { return s.Length > 0 && s.Length <= 100 && s.All(c => c >= 32 && c <= 255 && c != ':' && c != '/'); }
 
-        void Add(long n) { bytes += n + 1024; if (bytes > limit) throw new UserException("Die Spiele passen nicht auf die Festplatte. Dafür sind höchstens " + limit / 1048576 + " MB da.\n\nNimm eine größere HDF oder weniger Spiele."); }
+        void Add(long n) { bytes += n + 1024; if (bytes > limit) throw new UserException(L.T("Die Spiele passen nicht auf die Festplatte. Dafür sind höchstens ") + limit / 1048576 + L.T(" MB da.\n\nNimm eine größere HDF oder weniger Spiele.")); }
 
         /// <summary>Ein Archiv einsortieren. Meist steckt darin genau eine Schublade mit ihrem Icon daneben. Lose Dateien bekommen eine eigene Schublade.</summary>
         void Merge(Node a, string name, Node dir, string file)
@@ -172,16 +172,16 @@ namespace EasyAmigaHdf
             var l = new List<Row>();
             foreach (var p in sources)
             {
-                if (File.Exists(p)) await One(new FileInfo(p), System.IO.Path.GetFileName(p), db, own, l, true); else if (Directory.Exists(p)) { var d = new DirectoryInfo(p); var was = l.Count; await Look(d, d.Name, 0, db, own, cancel, l, true); if (l.Count == was) l.Add(new Row { Key = d.Name, Broken = true, Bad = true, File = d.Name, Title = d.Name, State = HasDisk(d, 0) ? "nur Disketten (ADF) darin" : "nichts zum Starten darin" }); else try
+                if (File.Exists(p)) await One(new FileInfo(p), System.IO.Path.GetFileName(p), db, own, l, true); else if (Directory.Exists(p)) { var d = new DirectoryInfo(p); var was = l.Count; await Look(d, d.Name, 0, db, own, cancel, l, true); if (l.Count == was) l.Add(new Row { Key = d.Name, Broken = true, Bad = true, File = d.Name, Title = d.Name, State = HasDisk(d, 0) ? L.T("nur Disketten (ADF) darin") : L.T("nichts zum Starten darin") }); else try
                     {
                         // Unterordner, in denen nur Disketten liegen, sollen nicht einfach fehlen
                         foreach (var x in d.GetDirectories().Where(x => !l.Skip(was).Any(r => (r.Path + System.IO.Path.DirectorySeparatorChar).StartsWith(x.FullName + System.IO.Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || r.Path == d.FullName) && HasDisk(x, 1)).ToList())
-                            l.Add(new Row { Key = x.Name, Broken = true, Bad = true, File = d.Name + "/" + x.Name, Title = x.Name, State = "nur Disketten (ADF) darin" });
+                            l.Add(new Row { Key = x.Name, Broken = true, Bad = true, File = d.Name + "/" + x.Name, Title = x.Name, State = L.T("nur Disketten (ADF) darin") });
                     }
                     catch (IOException) { } catch (UnauthorizedAccessException) { } }
             }
             l = l.GroupBy(r => r.Path + "|" + r.File + "|" + r.Title, StringComparer.OrdinalIgnoreCase).Select(g => g.First()).ToList(); Marks(l, own);
-            foreach (var r in l.Where(q => !q.Mine && !q.Broken)) { if (r.Prog) { r.Genre = ""; r.State = "ohne WHDLoad"; } else if (r.Bad && r.Genre == "Demo") r.Genre = ""; }
+            foreach (var r in l.Where(q => !q.Mine && !q.Broken)) { if (r.Prog) { r.Genre = ""; r.State = L.T("ohne WHDLoad"); } else if (r.Bad && r.Genre == "Demo") r.Genre = ""; }
             return l.OrderBy(r => r.Title, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
@@ -222,7 +222,7 @@ namespace EasyAmigaHdf
         static async Task Peek(FileInfo e, string name, SpieleDb db, SpieleEigene own, List<Row> l, bool demo)
         {
                 var mine = own.Find(e.Name); var g = mine ?? (db == null ? null : db.Archive(e.Name));
-                if (g != null) { l.Add(new Row { Key = e.Name, Mine = mine != null, File = name, Title = g.Title, Genre = g.Genre, Chipset = g.Chipset, Year = g.Year, Players = g.Players, State = mine != null ? MineText : "in der Datenbank" }); return; }
+                if (g != null) { l.Add(new Row { Key = e.Name, Mine = mine != null, File = name, Title = g.Title, Genre = g.Genre, Chipset = g.Chipset, Year = g.Year, Players = g.Players, State = mine != null ? MineText : L.T("in der Datenbank") }); return; }
                 try
                 {
                     Node a; var x = e.Extension.ToLowerInvariant();
@@ -233,9 +233,9 @@ namespace EasyAmigaHdf
                     a.Name = Path.GetFileNameWithoutExtension(e.Name);
                     if (Rows(a, name, e.Name, db, own, l, false, demo)) return;
                     if (demo && x == ".lha" || demo && x == ".lzh") { a = await LhaFile.Read(File.ReadAllBytes(e.FullName)); a.Name = Path.GetFileNameWithoutExtension(e.Name); }   // Demos ohne WHDLoad erkennt man nur am Inhalt
-                    if (!demo || !Rows(a, name, e.Name, db, own, l, true)) l.Add(new Row { Key = e.Name, Broken = true, File = name, Title = a.Name, State = Within(a, Archive) ? "Archiv im Archiv, erst auspacken" : Within(a, Disk) ? "nur Disketten (ADF) darin" : demo ? "nichts zum Starten darin" : "kein WHDLoad-Spiel darin", Bad = true });
+                    if (!demo || !Rows(a, name, e.Name, db, own, l, true)) l.Add(new Row { Key = e.Name, Broken = true, File = name, Title = a.Name, State = Within(a, Archive) ? L.T("Archiv im Archiv, erst auspacken") : Within(a, Disk) ? L.T("nur Disketten (ADF) darin") : demo ? L.T("nichts zum Starten darin") : L.T("kein WHDLoad-Spiel darin"), Bad = true });
                 }
-                catch (Exception ex) when (!(ex is OperationCanceledException || ex is OutOfMemoryException)) { l.Add(new Row { Key = e.Name, Broken = true, File = name, Title = Path.GetFileNameWithoutExtension(e.Name), State = "Archiv ist kaputt", Bad = true }); }
+                catch (Exception ex) when (!(ex is OperationCanceledException || ex is OutOfMemoryException)) { l.Add(new Row { Key = e.Name, Broken = true, File = name, Title = Path.GetFileNameWithoutExtension(e.Name), State = L.T("Archiv ist kaputt"), Bad = true }); }
         }
 
         static bool HasDisk(DirectoryInfo d, int depth)
@@ -245,20 +245,20 @@ namespace EasyAmigaHdf
         static readonly Regex Disk = new Regex(@"\.(adf|adz|dms|ipf|hdf)$", RegexOptions.IgnoreCase);
         static bool Within(Node n, Regex r) { return n.Children.Values.Any(c => c.IsDir ? Within(c, r) : r.IsMatch(c.Name)); }
 
-        public const string MineText = "von dir zugeordnet";
+        public static readonly string MineText = L.T("von dir zugeordnet");
 
         static bool Rows(Node n, string file, string archive, SpieleDb db, SpieleEigene own, List<Row> l, bool demo, bool genre = false)
         {
             var s = new Spiele { limit = long.MaxValue, Own = own }; var data = Has(n); s.Describe(n, db, archive);
             var es = new List<Entry>(); s.Scan(n, "Work:Games", es, archive, demo);
             foreach (var e in es) l.Add(demo && !IsSlave(e.File) && !data ? Alone(archive ?? n.Name, file, e.Title, own) : new Row { Key = archive ?? n.Name, File = file, Title = e.Title, Genre = e.Genre == "Unknown" ? demo || genre ? "Demo" : "" : e.Genre, Chipset = e.Chipset, Year = e.Year, Players = e.Players, From = s.last, Mine = s.Mine > 0, Like = s.Mine == 0 && s.Like > 0,
-                State = s.Mine > 0 ? MineText : data ? "eigene igame.data" : s.Like > 0 ? "ähnlicher Name" : s.Known > 0 ? "in der Datenbank" : db == null ? "" : "nicht in der Datenbank", Bad = db != null && !data && s.Mine + s.Known == 0 });
+                State = s.Mine > 0 ? MineText : data ? L.T("eigene igame.data") : s.Like > 0 ? L.T("ähnlicher Name") : s.Known > 0 ? L.T("in der Datenbank") : db == null ? "" : L.T("nicht in der Datenbank"), Bad = db != null && !data && s.Mine + s.Known == 0 });
             return es.Count > 0;
         }
 
         static Row Alone(string key, string file, string title, SpieleEigene own)
         {
-            var g = own.Find(key); return new Row { Prog = true, Key = key, File = file, Title = g == null ? title : g.Title, Genre = g == null ? "Demo" : g.Genre, Year = g == null ? 0 : g.Year, Players = g == null ? 0 : g.Players, Chipset = g == null ? "" : g.Chipset, Mine = g != null, State = g != null ? MineText : "startet ohne WHDLoad" };
+            var g = own.Find(key); return new Row { Prog = true, Key = key, File = file, Title = g == null ? title : g.Title, Genre = g == null ? "Demo" : g.Genre, Year = g == null ? 0 : g.Year, Players = g == null ? 0 : g.Players, Chipset = g == null ? "" : g.Chipset, Mine = g != null, State = g != null ? MineText : L.T("startet ohne WHDLoad") };
         }
 
         static bool Has(Node n) { return n.Children.Values.Any(c => c.IsDir ? Has(c) : c.Name.Equals("igame.data", StringComparison.OrdinalIgnoreCase)); }

@@ -4,5 +4,5 @@ using System.Reflection;
 [assembly: AssemblyCompany("FrankyByte")]
 [assembly: AssemblyVersion("27.1.4.0")]
 [assembly: AssemblyFileVersion("27.1.4.0")]
-[assembly: AssemblyInformationalVersion("27/01/b4")]
+[assembly: AssemblyInformationalVersion("27/01/b5")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]

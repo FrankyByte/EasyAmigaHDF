@@ -12,7 +12,7 @@ namespace EasyAmigaHdf
     public class SpieleDb
     {
         public const string Page = "https://github.com/MrV2K/WHDLoad-Database";
-        public static readonly Package Source = new Package { Key = "WHDLoad_Database", Name = "Spiele-Datenbank", Files = new[] { "WHDLoad_Database.csv" }, DefaultUrl = "https://raw.githubusercontent.com/MrV2K/WHDLoad-Database/main/WHDLoad_Database.csv", Raw = true, Optional = true, Ok = n => n.Children.Count > 0 };
+        public static readonly Package Source = new Package { Key = "WHDLoad_Database", Name = L.T("Spiele-Datenbank"), Files = new[] { "WHDLoad_Database.csv" }, DefaultUrl = "https://raw.githubusercontent.com/MrV2K/WHDLoad-Database/main/WHDLoad_Database.csv", Raw = true, Optional = true, Ok = n => n.Children.Count > 0 };
 
         public class Game { public string Title, Genre, By, Chipset, Lemon, Hol, Pouet, Full, Brief, File, Folder, Slave; public int Year, Players; public bool Real, Like; }   // Like: nur über einen ähnlichen Namen gefunden
 
@@ -29,13 +29,13 @@ namespace EasyAmigaHdf
             var n = await Source.Open(places, log);
             try
             {
-                if (n == null && File.Exists(old)) { if (File.Exists(own)) File.Delete(own); File.Move(old, own); log("  nehme die Datenbank vom letzten Mal"); n = await Source.Open(places, log); }
+                if (n == null && File.Exists(old)) { if (File.Exists(own)) File.Delete(own); File.Move(old, own); log(L.T("  nehme die Datenbank vom letzten Mal")); n = await Source.Open(places, log); }
                 else if (n != null) File.Delete(old);
             }
             catch (IOException) { } catch (UnauthorizedAccessException) { }
             var f = n == null ? null : n.Children.Values.FirstOrDefault(x => !x.IsDir); if (f == null) return null;
             var db = new SpieleDb(); db.Parse(f.Data); if (db.Count > 0) return db;
-            log("  Die Spiele-Datenbank hat einen unbekannten Aufbau, es geht ohne weiter."); return null;
+            log(L.T("  Die Spiele-Datenbank hat einen unbekannten Aufbau, es geht ohne weiter.")); return null;
         }
 
         void Parse(byte[] b)

@@ -27,11 +27,11 @@ namespace EasyAmigaHdf
         public bool Raw;   // einzelne Datei ohne Archiv
         public bool Zip;   // normales ZIP, kein ClassicWB-Paket
         public static readonly Package Whd = new Package { Key = "WHDLoad", Name = "WHDLoad", Files = new[] { "WHDLoad_usr.lha", "Whdload_usr.lha" }, DefaultUrl = "http://whdload.de/whdload/WHDLoad_usr.lha", Must = "WHDLoad/C/WHDLoad" };
-        public static readonly Package Rtb = new Package { Key = "Kickstart_RTB", Name = "RTB-Dateien", Files = new[] { "skick346.lha" }, DefaultUrl = "https://aminet.net/util/boot/skick346.lha", Must = "Kickstarts/kick34005.A500.RTB" };
+        public static readonly Package Rtb = new Package { Key = "Kickstart_RTB", Name = L.T("RTB-Dateien"), Files = new[] { "skick346.lha" }, DefaultUrl = "https://aminet.net/util/boot/skick346.lha", Must = "Kickstarts/kick34005.A500.RTB" };
         public static readonly Package Lha = new Package { Key = "LHA", Name = "LHA", Files = new[] { "lha_68k.lha", "lha_40.lha" }, DefaultUrl = "https://aminet.net/util/arc/lha_68k.lha", Must = null };
 
         // Ohne 68030/68040/68060.library hält die Startup-Sequence von AmigaOS 3.2 mit solchen Prozessoren an
-        public static readonly Package CpuLibs = new Package { Key = "CPU_LIBS", Name = "CPU-Bibliotheken (68030, 68040, 68060)", Files = new[] { "Mu680x0Libs.lha" }, DefaultUrl = "https://aminet.net/util/sys/Mu680x0Libs.lha", Must = null };
+        public static readonly Package CpuLibs = new Package { Key = "CPU_LIBS", Name = L.T("CPU-Bibliotheken (68030, 68040, 68060)"), Files = new[] { "Mu680x0Libs.lha" }, DefaultUrl = "https://aminet.net/util/sys/Mu680x0Libs.lha", Must = null };
 
         // Directory Opus: 4.16 aus dem Aminet ist die Grundlage, 4.17 liefert neuere Programmdateien und darf fehlen
         public static readonly Package Opus = new Package { Key = "DirectoryOpus", Name = "Directory Opus", Files = new[] { "DOpus416JRbin.lha" }, DefaultUrl = "https://aminet.net/util/dopus/DOpus416JRbin.lha", Ok = n => EasyAmigaHdf.Opus.IsBase(n) };
@@ -114,12 +114,12 @@ namespace EasyAmigaHdf
             if (f != null)
             {
                 try { var n = await Read(f); log(Name + ": " + f); return n; }
-                catch (Exception e) when (e is IOException || e is InvalidDataException || e is UserException) { log(Name + ": " + f + " ist beschädigt, lade neu."); }
+                catch (Exception e) when (e is IOException || e is InvalidDataException || e is UserException) { log(Name + ": " + f + L.T(" ist beschädigt, lade neu.")); }
             }
-            log(Name + ": lade " + Url);
+            log(Name + L.T(": lade ") + Url);
             Uri uri;
             if (!Uri.TryCreate(Url, UriKind.Absolute, out uri) || !(uri.Scheme == "http" || uri.Scheme == "https" || uri.Scheme == "ftp"))
-                throw new UserException("Die Adresse für " + Name + " stimmt nicht:\n" + Url + "\n\nSie muss mit http:// oder https:// anfangen. Ändern kannst du sie in:\n" + Downloads.FilePath);
+                throw new UserException(L.T("Die Adresse für ") + Name + L.T(" stimmt nicht:\n") + Url + L.T("\n\nSie muss mit http:// oder https:// anfangen. Ändern kannst du sie in:\n") + Downloads.FilePath);
             var to = Path.Combine(Cache, Names[0]);
             var part = new Part(); try { File.Delete(to + ".neu"); } catch (IOException) { } catch (UnauthorizedAccessException) { }
             for (var go = 1; ; go++)
@@ -130,7 +130,7 @@ namespace EasyAmigaHdf
                     Directory.CreateDirectory(Cache);
                     ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
                     var got = await Task.Run(() => Fetch(uri, to + ".neu", part, log)); whole = part.Total >= 0;
-                    log("  geladen, " + SizeText(got));
+                    log(L.T("  geladen, ") + SizeText(got));
                     var n = await Read(to + ".neu");
                     if (File.Exists(to)) File.Delete(to);
                     File.Move(to + ".neu", to);
@@ -142,9 +142,9 @@ namespace EasyAmigaHdf
                     if (part.New > 0) go = 1;   // es kam etwas an, also dranbleiben
                     var again = !Optional && go < 4 && !whole && !gone && !(e is UnauthorizedAccessException);
                     if (!again) try { File.Delete(to + ".neu"); } catch (IOException) { } catch (UnauthorizedAccessException) { }
-                    if (Optional) { log("  nicht erreichbar, geht auch ohne"); return null; }
-                    if (again) { log("  Verbindung gestört (" + e.Message + ")" + (part.Have > 0 ? ", mache bei " + SizeText(part.Have) + " weiter" : ", Versuch " + (go + 1))); await Task.Delay(1000 * go, Cancel); continue; }
-                    throw new UserException(Name + " ließ sich nicht laden (" + e.Message + ").\n\nAdresse: " + Url + "\n\nHat sich die Adresse geändert, trage unter \"Adressen ...\" die neue ein (" + Key + "). Du kannst die Datei auch im Browser laden und als " + Names[0] + " in diesen Ordner legen:\n" + Cache);
+                    if (Optional) { log(L.T("  nicht erreichbar, geht auch ohne")); return null; }
+                    if (again) { log(L.T("  Verbindung gestört (") + e.Message + ")" + (part.Have > 0 ? L.T(", mache bei ") + SizeText(part.Have) + L.T(" weiter") : L.T(", Versuch ") + (go + 1))); await Task.Delay(1000 * go, Cancel); continue; }
+                    throw new UserException(Name + L.T(" ließ sich nicht laden (") + e.Message + L.T(").\n\nAdresse: ") + Url + L.T("\n\nHat sich die Adresse geändert, trage unter \"Adressen ...\" die neue ein (") + Key + L.T("). Du kannst die Datei auch im Browser laden und als ") + Names[0] + L.T(" in diesen Ordner legen:\n") + Cache);
                 }
             }
         }
@@ -168,11 +168,11 @@ namespace EasyAmigaHdf
                     for (int n; (n = i.Read(b, 0, b.Length)) > 0;)
                     {
                         Cancel.ThrowIfCancellationRequested(); o.Write(b, 0, n); p.Have += n; p.New += n;
-                        if (Optional && DateTime.UtcNow > end) throw new IOException("zu langsam");
-                        if (p.Have / 1048576 >= told) { told = p.Have / 1048576 + step; log("  " + p.Have / 1048576 + (p.Total > 0 ? " von " + (p.Total / 1048576.0).ToString("0.0") : "") + " MB"); }
+                        if (Optional && DateTime.UtcNow > end) throw new IOException(L.T("zu langsam"));
+                        if (p.Have / 1048576 >= told) { told = p.Have / 1048576 + step; log("  " + p.Have / 1048576 + (p.Total > 0 ? L.T(" von ") + (p.Total / 1048576.0).ToString("0.0") : "") + " MB"); }
                     }
             }
-            if (p.Total >= 0 && p.Have != p.Total) throw new IOException("nur " + p.Have / 1024 + " von " + p.Total / 1024 + " KB angekommen");
+            if (p.Total >= 0 && p.Have != p.Total) throw new IOException(L.T("nur ") + p.Have / 1024 + L.T(" von ") + p.Total / 1024 + L.T(" KB angekommen"));
             return p.Have;
         }
 
@@ -183,10 +183,10 @@ namespace EasyAmigaHdf
         private async Task<Node> Read(string file)
         {
             var root = Raw ? Single(file) : Zip ? ZipFile.Read(File.ReadAllBytes(file)) : Files[0].EndsWith(".zip") ? ClassicWb.ReadRepo(File.ReadAllBytes(file)) : file.EndsWith(".lzx", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".lzx.neu", StringComparison.OrdinalIgnoreCase) ? await EasyAmigaHdf.Opus.ReadLzx(File.ReadAllBytes(file)) : await LhaFile.Read(File.ReadAllBytes(file));
-            if (Ok != null) { if (!Ok(root)) throw new UserException("Im Archiv fehlen Dateien"); return root; }
-            if (Must != null && root.Find(Must) == null) throw new UserException("Im Archiv fehlt " + Must);
-            if (this == CpuLibs) { if (Extras.Libs(root) == null) throw new UserException("Im Archiv fehlt die 68030.library"); return root; }
-            if (Must == null && LhaBinary(root) == null) throw new UserException("Im Archiv ist kein LhA-Programm");
+            if (Ok != null) { if (!Ok(root)) throw new UserException(L.T("Im Archiv fehlen Dateien")); return root; }
+            if (Must != null && root.Find(Must) == null) throw new UserException(L.T("Im Archiv fehlt ") + Must);
+            if (this == CpuLibs) { if (Extras.Libs(root) == null) throw new UserException(L.T("Im Archiv fehlt die 68030.library")); return root; }
+            if (Must == null && LhaBinary(root) == null) throw new UserException(L.T("Im Archiv ist kein LhA-Programm"));
             return root;
         }
 
@@ -306,7 +306,7 @@ namespace EasyAmigaHdf
         {
             var a = await Package.Lha.Open(places, log);
             sys.MakeDir("C").Put(Package.LhaBinary(a), "LhA");
-            log("  LhA liegt in C:, Aufruf in der Shell: lha x archiv.lha");
+            log(L.T("  LhA liegt in C:, Aufruf in der Shell: lha x archiv.lha"));
         }
 
         public static async Task InstallCpuLibs(Node sys, List<string> places, Action<string> log)
@@ -314,7 +314,7 @@ namespace EasyAmigaHdf
             var a = await Package.CpuLibs.Open(places, log);
             var l = Libs(a);
             sys.MakeDir("Libs").Merge(l, n => n.IsDir ? false : n.Name.EndsWith(".library", StringComparison.OrdinalIgnoreCase));
-            log("  CPU-Bibliotheken für Turbokarten liegen in Libs");
+            log(L.T("  CPU-Bibliotheken für Turbokarten liegen in Libs"));
         }
 
         internal static Node Libs(Node n)
@@ -323,7 +323,7 @@ namespace EasyAmigaHdf
             return n.Children.Values.Where(c => c.IsDir).Select(Libs).FirstOrDefault(x => x != null);
         }
 
-        public static readonly string[] QuitNames = { "wie im Spiel vorgesehen", "F8", "F10", "ESC", "Help", "* (Ziffernblock)", "PrtSc (dieselbe Taste wie *)" }, QuitValues = { "spiel", "f8", "f10", "esc", "help", "stern", "prtsc" };
+        public static readonly string[] QuitNames = { L.T("wie im Spiel vorgesehen"), "F8", "F10", "ESC", "Help", L.T("* (Ziffernblock)"), L.T("PrtSc (dieselbe Taste wie *)") }, QuitValues = { "spiel", "f8", "f10", "esc", "help", "stern", "prtsc" };
         public static readonly int[] QuitCodes = { 0, 0x57, 0x59, 0x45, 0x5F, 0x5D, 0x5D };
 
         /// <summary>Taste zum Beenden und Schublade für die Spielstände in S:WHDLoad.prefs, dazu das Programm, mit dem man beides am Amiga ändert.</summary>
@@ -331,8 +331,8 @@ namespace EasyAmigaHdf
         {
             if (sys.Find("C/WHDLoad") == null) return;
             foreach (var f in new[] { "WHDPrefs", "WHDPrefs.info" }) sys.MakeDir("Prefs").Put(new Node { Name = f, Data = HdfBuilder.Resource(f) });
-            if (quit > 0) { Option(sys, "QuitKey", "$" + quit.ToString("x2")); log("  WHDLoad: Beenden mit " + QuitNames[Array.IndexOf(QuitCodes, quit)]); }
-            if (save != "") { Option(sys, "SavePath", save); log("  WHDLoad: Spielstände nach " + save); }
+            if (quit > 0) { Option(sys, "QuitKey", "$" + quit.ToString("x2")); log(L.T("  WHDLoad: Beenden mit ") + QuitNames[Array.IndexOf(QuitCodes, quit)]); }
+            if (save != "") { Option(sys, "SavePath", save); log(L.T("  WHDLoad: Spielstände nach ") + save); }
         }
 
         /// <summary>EasyAddGames kopiert am Amiga neue Spiele auf die Platte und trägt sie in iGame und AGLaunch ein.</summary>
@@ -343,7 +343,7 @@ namespace EasyAmigaHdf
             var p = sys.MakeDir("Programs"); var d = p.MakeDir("EasyAddGames"); AddonContext.Icon(sys, p, "EasyAddGames");
             foreach (var f in new[] { "EasyAddGames", "EasyAddGames.info" }) d.Put(new Node { Name = f, Data = HdfBuilder.Resource(f) });
             if (db != null) d.Put(new Node { Name = "Spiele.db", Data = db.Small() });
-            log("EasyAddGames ist dabei, damit kommen neue Spiele am Amiga in die Listen");
+            log(L.T("EasyAddGames ist dabei, damit kommen neue Spiele am Amiga in die Listen"));
         }
 
         static void Option(Node sys, string key, string value)
@@ -359,7 +359,7 @@ namespace EasyAmigaHdf
         }
 
         /// <summary>null: in Ordnung.</summary>
-        public static string CheckSave(string p) { return p == "" || Regex.IsMatch(p, @"^[^:/;""]+:[^:;""]*[^:;""/ ]$") && p.Length < 190 && p.All(c => c >= 32 && c < 256) ? null : "Die Schublade für die Spielstände stimmt nicht: " + p + "\n\nSie braucht ein Laufwerk und einen Namen, zum Beispiel DH1:WHDSaves."; }
+        public static string CheckSave(string p) { return p == "" || Regex.IsMatch(p, @"^[^:/;""]+:[^:;""]*[^:;""/ ]$") && p.Length < 190 && p.All(c => c >= 32 && c < 256) ? null : L.T("Die Schublade für die Spielstände stimmt nicht: ") + p + L.T("\n\nSie braucht ein Laufwerk und einen Namen, zum Beispiel DH1:WHDSaves."); }
 
         public static async Task InstallWhdload(Node sys, string kickFolder, List<string> places, Action<string> log)
         {
@@ -371,8 +371,8 @@ namespace EasyAmigaHdf
             var k = sys.MakeDir("Devs/Kickstarts");
             k.Merge(rtb.Find("Kickstarts"), n => n.Name.StartsWith("kick", StringComparison.OrdinalIgnoreCase) && n.Name.IndexOf("BETA", StringComparison.OrdinalIgnoreCase) < 0);
             var roms = string.IsNullOrEmpty(kickFolder) ? new List<KickRom>() : KickRom.Scan(kickFolder);
-            foreach (var r in roms) { k.Put(new Node { Name = r.WhdName, Data = r.Data }); log("  Kickstart " + r.Label + " als " + r.WhdName); }
-            if (roms.All(r => r.WhdName != "kick34005.A500")) log("  Hinweis: Kickstart 1.3 fehlt. Viele Spiele starten ohne nicht.");
+            foreach (var r in roms) { k.Put(new Node { Name = r.WhdName, Data = r.Data }); log("  Kickstart " + r.Label + L.T(" als ") + r.WhdName); }
+            if (roms.All(r => r.WhdName != "kick34005.A500")) log(L.T("  Hinweis: Kickstart 1.3 fehlt. Viele Spiele starten ohne nicht."));
         }
     }
 }

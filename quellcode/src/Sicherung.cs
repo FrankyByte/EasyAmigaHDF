@@ -74,7 +74,7 @@ namespace EasyAmigaHdf
             }
             return Text(n[0], n[1]);
         }
-        public static string Text(int games, int profiles) { return games + (games == 1 ? " Spiel" : " Spiele") + " und " + profiles + (profiles == 1 ? " Profil" : " Profile"); }
+        public static string Text(int games, int profiles) { return games + (games == 1 ? L.T(" Spiel") : L.T(" Spiele")) + L.T(" und ") + profiles + (profiles == 1 ? L.T(" Profil") : L.T(" Profile")); }
         public static bool Usable(string dir) { return Files.Take(2).Any(f => File.Exists(Path.Combine(dir, f))) || Directory.Exists(Path.Combine(dir, "Pakete")); }
 
         /// <summary>Kopiert schon geladene Archive einer älteren Version, dann müssen sie nicht noch einmal aus dem Netz.</summary>
@@ -93,17 +93,17 @@ namespace EasyAmigaHdf
 
         public SicherungForm(Font font)
         {
-            Text = "Sicherung"; Font = font; AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi; ClientSize = new Size(600, 400); BackColor = Color.FromArgb(217, 217, 217);
+            Text = L.T("Sicherung"); Font = font; AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi; ClientSize = new Size(600, 400); BackColor = Color.FromArgb(217, 217, 217);
             FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = ShowInTaskbar = false; StartPosition = FormStartPosition.CenterParent;
-            Controls.Add(new Label { Text = "Beim Beenden sichert das Tool deine Spiele-Zuordnungen und Profile, wenn sich etwas geändert hat. Eine Kopie liegt im Benutzerordner, eine im Ordner Sicherung neben der EXE. Importiert wird aus dem Benutzerordner.", Bounds = new Rectangle(14, 12, 572, 50) });
+            Controls.Add(new Label { Text = L.T("Beim Beenden sichert das Tool deine Spiele-Zuordnungen und Profile, wenn sich etwas geändert hat. Eine Kopie liegt im Benutzerordner, eine im Ordner Sicherung neben der EXE. Importiert wird aus dem Benutzerordner."), Bounds = new Rectangle(14, 12, 572, 50) });
             lv.View = View.Details; lv.FullRowSelect = true; lv.HideSelection = false; lv.MultiSelect = false; lv.SetBounds(14, 66, 572, 210); Controls.Add(lv);
-            lv.Columns.Add("Gesichert am", 220); lv.Columns.Add("Bearbeitete Spiele", 160); lv.Columns.Add("Profile", 160);
-            Controls.Add(new Label { Text = "Importieren holt die Einträge aus der Sicherung zurück. Was du seitdem neu angelegt hast, bleibt. Vorher sichert das Tool den jetzigen Stand.", ForeColor = Color.FromArgb(90, 90, 90), Bounds = new Rectangle(14, 284, 572, 36) });
-            var imp = Btn("Importieren", 14, 326, 130); imp.Click += (s, e) => { if (lv.SelectedItems.Count > 0) Import(((Sicherung.Entry)lv.SelectedItems[0].Tag).Dir); };
-            Btn("Jetzt sichern", 152, 326, 130).Click += (s, e) => { var ok = Sicherung.Run(); Fill(); Say(ok ? "Der jetzige Stand ist gesichert." : "In einen der beiden Ordner ließ sich nicht schreiben:\n" + Sicherung.UserRoot + "\n" + Sicherung.HereRoot); };
-            Btn("Aus altem Ordner ...", 290, 326, 150).Click += (s, e) => Old();
-            Btn("Ordner öffnen", 448, 326, 138).Click += (s, e) => { try { Directory.CreateDirectory(Sicherung.UserRoot); Process.Start("explorer.exe", "\"" + Sicherung.UserRoot + "\""); } catch (Exception x) when (x is IOException || x is UnauthorizedAccessException || x is System.ComponentModel.Win32Exception) { Say(Sicherung.UserRoot); } };
-            var close = Btn("Schließen", 448, 362, 138); close.DialogResult = DialogResult.OK; CancelButton = close;
+            lv.Columns.Add(L.T("Gesichert am"), 220); lv.Columns.Add(L.T("Bearbeitete Spiele"), 160); lv.Columns.Add(L.T("Profile"), 160);
+            Controls.Add(new Label { Text = L.T("Importieren holt die Einträge aus der Sicherung zurück. Was du seitdem neu angelegt hast, bleibt. Vorher sichert das Tool den jetzigen Stand."), ForeColor = Color.FromArgb(90, 90, 90), Bounds = new Rectangle(14, 284, 572, 36) });
+            var imp = Btn(L.T("Importieren"), 14, 326, 130); imp.Click += (s, e) => { if (lv.SelectedItems.Count > 0) Import(((Sicherung.Entry)lv.SelectedItems[0].Tag).Dir); };
+            Btn(L.T("Jetzt sichern"), 152, 326, 130).Click += (s, e) => { var ok = Sicherung.Run(); Fill(); Say(ok ? L.T("Der jetzige Stand ist gesichert.") : L.T("In einen der beiden Ordner ließ sich nicht schreiben:\n") + Sicherung.UserRoot + "\n" + Sicherung.HereRoot); };
+            Btn(L.T("Aus altem Ordner ..."), 290, 326, 150).Click += (s, e) => Old();
+            Btn(L.T("Ordner öffnen"), 448, 326, 138).Click += (s, e) => { try { Directory.CreateDirectory(Sicherung.UserRoot); Process.Start("explorer.exe", "\"" + Sicherung.UserRoot + "\""); } catch (Exception x) when (x is IOException || x is UnauthorizedAccessException || x is System.ComponentModel.Win32Exception) { Say(Sicherung.UserRoot); } };
+            var close = Btn(L.T("Schließen"), 448, 362, 138); close.DialogResult = DialogResult.OK; CancelButton = close;
             lv.SelectedIndexChanged += (s, e) => imp.Enabled = lv.SelectedItems.Count > 0; Fill(); imp.Enabled = lv.SelectedItems.Count > 0;
         }
 
@@ -119,18 +119,18 @@ namespace EasyAmigaHdf
 
         void Old()
         {
-            using (var d = new FolderBrowserDialog { Description = "Ordner einer älteren Version, in dem die alte EasyAmigaHDF.exe liegt", ShowNewFolderButton = false })
+            using (var d = new FolderBrowserDialog { Description = L.T("Ordner einer älteren Version, in dem die alte EasyAmigaHDF.exe liegt"), ShowNewFolderButton = false })
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return;
-                if (!Sicherung.Usable(d.SelectedPath)) { Say("In diesem Ordner liegen keine Daten von EasyAmigaHDF."); return; }
+                if (!Sicherung.Usable(d.SelectedPath)) { Say(L.T("In diesem Ordner liegen keine Daten von EasyAmigaHDF.")); return; }
                 Import(d.SelectedPath);
             }
         }
 
         void Import(string dir)
         {
-            try { Sicherung.Run(); var t = Sicherung.Import(dir); var n = Sicherung.Packages(dir); Changed = true; Fill(); Say("Importiert: " + t + (n == 0 ? "" : ", dazu " + n + (n == 1 ? " geladenes Archiv" : " geladene Archive")) + "."); }
-            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Say("Das Importieren hat nicht geklappt:\n" + e.Message); }
+            try { Sicherung.Run(); var t = Sicherung.Import(dir); var n = Sicherung.Packages(dir); Changed = true; Fill(); Say(L.T("Importiert: ") + t + (n == 0 ? "" : L.T(", dazu ") + n + (n == 1 ? L.T(" geladenes Archiv") : L.T(" geladene Archive"))) + "."); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Say(L.T("Das Importieren hat nicht geklappt:\n") + e.Message); }
         }
     }
 }

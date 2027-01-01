@@ -35,7 +35,7 @@ namespace EasyAmigaHdf
         /// <summary>Dateiauswahl, beginnt im Ordner der bisherigen Datei.</summary>
         public static string Pick(IWin32Window w, string now)
         {
-            using (var d = new OpenFileDialog { Title = "Heruntergeladene Datei von AGA-STORM wählen (AGA-Storm_universal_...)", Filter = "AGA-STORM (*.7z;*.zip)|*.7z;*.zip|Alle Dateien (*.*)|*.*" })
+            using (var d = new OpenFileDialog { Title = L.T("Heruntergeladene Datei von AGA-STORM wählen (AGA-Storm_universal_...)"), Filter = L.T("AGA-STORM (*.7z;*.zip)|*.7z;*.zip|Alle Dateien (*.*)|*.*") })
             {
                 try { var p = Directory.Exists(now) ? now : Path.GetDirectoryName(now); if (Directory.Exists(p)) d.InitialDirectory = p; } catch (ArgumentException) { }
                 return d.ShowDialog(w) == DialogResult.OK ? d.FileName : null;
@@ -53,7 +53,7 @@ namespace EasyAmigaHdf
         public static void OpenPage(IWin32Window w)
         {
             try { System.Diagnostics.Process.Start(Page); }
-            catch (Exception e) when (e is System.ComponentModel.Win32Exception || e is IOException) { MessageBox.Show(w, "Der Browser startet nicht. Die Adresse ist:\n" + Page, "EasyAmigaHDF"); }
+            catch (Exception e) when (e is System.ComponentModel.Win32Exception || e is IOException) { MessageBox.Show(w, L.T("Der Browser startet nicht. Die Adresse ist:\n") + Page, "EasyAmigaHDF"); }
         }
 
         /// <summary>Schublade für die Amiga-Platte.</summary>
@@ -63,10 +63,10 @@ namespace EasyAmigaHdf
         {
             Node z;
             try { z = Directory.Exists(path) ? Disk(path) : path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) ? ZipFile.Read(File.ReadAllBytes(path)) : SevenZip.Read(File.ReadAllBytes(path)); }
-            catch (Exception e) when (e is IOException || e is InvalidDataException || e is UnauthorizedAccessException || e is IndexOutOfRangeException || e is ArgumentException) { throw new UserException("Das Archiv von AGA-STORM lässt sich nicht lesen (" + e.Message + ").\n\nLade es bitte noch einmal von " + Page + "."); }
+            catch (Exception e) when (e is IOException || e is InvalidDataException || e is UnauthorizedAccessException || e is IndexOutOfRangeException || e is ArgumentException) { throw new UserException(L.T("Das Archiv von AGA-STORM lässt sich nicht lesen (") + e.Message + L.T(").\n\nLade es bitte noch einmal von ") + Page + "."); }
             var a = Look(z, 3); var s = a == null ? null : a.Find("AGA-Storm/Install");
             if (a == null || new[] { "Files/Kernel/Emu68-classic-aga.gz", "Files/Kernel/Emu68-classic-aga-pi3.gz", "Files/Overlays/sdhc.dtbo", "Files/Overlays/emmc.dtbo", "Files/C/agaboot" }.Any(f => a.Find("AGA-Storm/" + f) == null))
-                throw new UserException("Das ist nicht das Archiv von AGA-STORM, oder es ist anders aufgebaut als Version 1.129.\n\nGesucht ist die Datei AGA-Storm_universal_... von " + Page + ".");
+                throw new UserException(L.T("Das ist nicht das Archiv von AGA-STORM, oder es ist anders aufgebaut als Version 1.129.\n\nGesucht ist die Datei AGA-Storm_universal_... von ") + Page + ".");
             var v = Regex.Match(Encoding.GetEncoding(28591).GetString(s.Data), @"\$VER: Install AGA-STORM (\S+)");
             return new Pack { Amiga = a, Version = v.Success ? v.Groups[1].Value : "?" };
         }

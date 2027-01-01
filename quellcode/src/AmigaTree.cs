@@ -45,7 +45,7 @@ namespace EasyAmigaHdf
             {
                 Node c;
                 if (!n.Children.TryGetValue(p, out c)) n.Children[p] = c = Dir(p);
-                if (!c.IsDir) throw new IOException("Ist eine Datei, keine Schublade: " + path);
+                if (!c.IsDir) throw new IOException(L.T("Ist eine Datei, keine Schublade: ") + path);
                 n = c;
             }
             return n;
@@ -56,7 +56,7 @@ namespace EasyAmigaHdf
         {
             var name = newName ?? src.Name;
             Node old;
-            if (Children.TryGetValue(name, out old)) { if (old.IsDir) throw new IOException("Ist eine Schublade: " + name); name = old.Name; }
+            if (Children.TryGetValue(name, out old)) { if (old.IsDir) throw new IOException(L.T("Ist eine Schublade: ") + name); name = old.Name; }
             Children[name] = new Node { Name = name, Data = src.Data, Bits = src.Bits, Date = src.Date, Comment = src.Comment };
         }
 
@@ -142,7 +142,7 @@ namespace EasyAmigaHdf
                         while (p < data.Length)
                         {
                             var r = s.Read(data, p, data.Length - p);
-                            if (r <= 0) throw new IOException("Lesefehler in " + path + e.Name);
+                            if (r <= 0) throw new IOException(L.T("Lesefehler in ") + path + e.Name);
                             p += r;
                         }
                         n.Data = data;
@@ -164,7 +164,7 @@ namespace EasyAmigaHdf
         public static byte[] Unpack(byte[] d)
         {
             int maxBits = d[2] & 0x1f; bool block = (d[2] & 0x80) != 0;
-            if (maxBits < 9 || maxBits > 16) throw new InvalidDataException("Unbekanntes .Z-Format");
+            if (maxBits < 9 || maxBits > 16) throw new InvalidDataException(L.T("Unbekanntes .Z-Format"));
             var prefix = new int[1 << maxBits]; var suffix = new byte[1 << maxBits]; var stack = new byte[(1 << maxBits) + 1];
             for (int i = 0; i < 256; i++) suffix[i] = (byte)i;
             var o = new MemoryStream(d.Length * 3);
@@ -186,10 +186,10 @@ namespace EasyAmigaHdf
                 int c = code, sp = 0;
                 if (prev < 0)
                 {
-                    if (code > 255) throw new InvalidDataException(".Z-Datei beschädigt");
+                    if (code > 255) throw new InvalidDataException(L.T(".Z-Datei beschädigt"));
                     first = (byte)code; o.WriteByte(first); prev = code; continue;
                 }
-                if (c >= free) { if (c > free) throw new InvalidDataException(".Z-Datei beschädigt"); stack[sp++] = first; c = prev; }
+                if (c >= free) { if (c > free) throw new InvalidDataException(L.T(".Z-Datei beschädigt")); stack[sp++] = first; c = prev; }
                 while (c > 255) { stack[sp++] = suffix[c]; c = prefix[c]; }
                 first = (byte)c; stack[sp++] = first;
                 while (sp > 0) o.WriteByte(stack[--sp]);

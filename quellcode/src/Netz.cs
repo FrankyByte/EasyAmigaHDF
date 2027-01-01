@@ -11,13 +11,13 @@ namespace EasyAmigaHdf
     /// <summary>WLAN vom Raspberry Pi am Amiga: Treiber, Anmeldung am Router und TCP/IP, wahlweise AmiTCP_NG oder Roadshow.</summary>
     public static class Netz
     {
-        public static readonly string[] Stacks = { "amitcp_ng", "roadshow", "roadshow_gekauft" }, StackNames = { "AmiTCP_NG (frei)", "Roadshow Demo (15 Minuten)", "Roadshow (gekauft)" };
+        public static readonly string[] Stacks = { "amitcp_ng", "roadshow", "roadshow_gekauft" }, StackNames = { L.T("AmiTCP_NG (frei)"), L.T("Roadshow Demo (15 Minuten)"), L.T("Roadshow (gekauft)") };
         const string Hatcher = "https://raw.githubusercontent.com/rootrootde/emu68hatcher/e03271821507e97fb0702d830d4acca5794bda25/src/main/python/emu68hatcher/data/local_packages/";
 
-        public static readonly Package Driver = new Package { Key = "Emu68_Tools", Name = "WLAN-Treiber (Emu68-tools 1.1)", Files = new[] { "Emu68-tools-1.1.zip" }, DefaultUrl = "https://github.com/michalsc/Emu68-tools/releases/download/v1.1/Emu68-tools.zip", Zip = true, Ok = n => n.Find("Emu68-WiFi/Devs/Networks/wifipi.device") != null && n.Find("WaitUntilConnected/WaitUntilConnected") != null };
+        public static readonly Package Driver = new Package { Key = "Emu68_Tools", Name = L.T("WLAN-Treiber (Emu68-tools 1.1)"), Files = new[] { "Emu68-tools-1.1.zip" }, DefaultUrl = "https://github.com/michalsc/Emu68-tools/releases/download/v1.1/Emu68-tools.zip", Zip = true, Ok = n => n.Find("Emu68-WiFi/Devs/Networks/wifipi.device") != null && n.Find("WaitUntilConnected/WaitUntilConnected") != null };
         // Prism2v2 2.8 mit WirelessManager 1.3. Der neuere (1.5) schafft laut Emu68 Hatcher mit wifipi.device keine WPA-Anmeldung.
         public static readonly Package Manager = new Package { Key = "WirelessManager", Name = "WirelessManager 1.3", Files = new[] { "Prism2v2-2.8.lha" }, DefaultUrl = Hatcher + "Prism2v2.lha", Ok = n => n.Find("prism2v2/C/WirelessManager") != null };
-public static readonly Package Sntp = new Package { Key = "SNTP", Name = "sntp (Uhrzeit)", Files = new[] { "sntp.lha" }, DefaultUrl = "https://aminet.net/comm/net/sntp.lha", Ok = n => n.Find("sntp/sntp") != null };
+public static readonly Package Sntp = new Package { Key = "SNTP", Name = L.T("sntp (Uhrzeit)"), Files = new[] { "sntp.lha" }, DefaultUrl = "https://aminet.net/comm/net/sntp.lha", Ok = n => n.Find("sntp/sntp") != null };
         // ARexx rechnet aus, ob Sommerzeit ist: letzter Sonntag im März bis letzter Sonntag im Oktober. Das Programm sntp kennt nur den festen Abstand.
         const string Up = "C:GetNetStatus >NIL: CHECK=INTERFACES,DEFAULTROUTE\n";   // meldet WARN, solange kein Netz da ist
         const string IpScript = @"/* Zeigt die eigene Adresse aus T:WLAN.txt (EasyAmigaHDF) */
@@ -101,11 +101,11 @@ Sommer: PROCEDURE
 
         public static async Task<Node> ReadBought(string file)
         {
-            Node n; if (file == null) throw new UserException("Die gekaufte Roadshow-Datei fehlt. Bitte im Tab Config den Ordner wählen, in dem Roadshow als .lha liegt.");
+            Node n; if (file == null) throw new UserException(L.T("Die gekaufte Roadshow-Datei fehlt. Bitte im Tab Config den Ordner wählen, in dem Roadshow als .lha liegt."));
             try { n = await LhaFile.Read(File.ReadAllBytes(file)); }
-            catch (Exception e) when (e is IOException || e is InvalidDataException || e is UnauthorizedAccessException) { throw new UserException(file + "\n\nlässt sich nicht lesen: " + e.Message); }
-            var r = Root(n); if (r == null) throw new UserException(file + "\n\nist kein Roadshow-Archiv, das ich kenne. Es fehlt Workbench/Libs/bsdsocket.library.");
-            if (r.Name.IndexOf("demo", StringComparison.OrdinalIgnoreCase) >= 0) throw new UserException(file + "\n\nist die Demo von Roadshow. Wähle bei TCP/IP-Stack die Demo oder nimm die gekaufte Datei.");
+            catch (Exception e) when (e is IOException || e is InvalidDataException || e is UnauthorizedAccessException) { throw new UserException(file + L.T("\n\nlässt sich nicht lesen: ") + e.Message); }
+            var r = Root(n); if (r == null) throw new UserException(file + L.T("\n\nist kein Roadshow-Archiv, das ich kenne. Es fehlt Workbench/Libs/bsdsocket.library."));
+            if (r.Name.IndexOf("demo", StringComparison.OrdinalIgnoreCase) >= 0) throw new UserException(file + L.T("\n\nist die Demo von Roadshow. Wähle bei TCP/IP-Stack die Demo oder nimm die gekaufte Datei."));
             return n;
         }
 
@@ -113,11 +113,11 @@ Sommer: PROCEDURE
         public static string Check(string ssid, string key)
         {
             var n = Encoding.UTF8.GetByteCount(ssid);
-            if (n == 0) return "Bitte den Namen vom WLAN eintragen.";
-            if (n > 32) return "Der WLAN-Name ist zu lang, höchstens 32 Zeichen.";
+            if (n == 0) return L.T("Bitte den Namen vom WLAN eintragen.");
+            if (n > 32) return L.T("Der WLAN-Name ist zu lang, höchstens 32 Zeichen.");
             if (key == "") return null;
             var k = Encoding.UTF8.GetByteCount(key);
-            return k < 8 || k > 63 ? "Ein WLAN-Passwort hat 8 bis 63 Zeichen." : null;
+            return k < 8 || k > 63 ? L.T("Ein WLAN-Passwort hat 8 bis 63 Zeichen.") : null;
         }
 
         /// <summary>Schlüssel nach WPA2: PBKDF2 mit SHA-1, 4096 Runden. Das Passwort selbst steht damit nicht auf der Amiga-Platte.</summary>
