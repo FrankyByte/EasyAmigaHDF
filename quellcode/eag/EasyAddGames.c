@@ -86,7 +86,7 @@ enum { NEU, EINTRAG, DA };
 struct Name { struct Name *next; char s[2]; };
 struct Game {
     APTR succ, pred; UBYTE type, pri; STR line;     /* struct Node f\374r die Liste im Fenster */
-    UBYTE mark, state, match, own, twin, fav; ULONG at, num, kb; STR src, rel; struct Name *slaves; WORD year, players;
+    UBYTE mark, state, match, own, twin, fav; ULONG at, num, kb; STR src, rel, org; struct Name *slaves; WORD year, players;
     char title[102], genre[32], chip[16], by[62], lemon[10], hol[10], pouet[10], text[84];
 };
 struct Key { struct Key *next; ULONG h; struct Game *g; UBYTE kind; };
@@ -174,13 +174,45 @@ static void info(struct Game *g, const char *dir)
 static int grow(void)
 { struct Game **a; if(count<room) return 1; a=Alloc((room+500)*4); if(!a){ nomem=1; return 0; } if(games){ memcpy(a,games,count*4); Free(games); } games=a; room+=500; return 1; }
 
+static int letter(const char *t);
+/* Gibt es im Ziel schon Schubladen 0_9 oder A bis Z (so legt sie EasyAmigaHDF an), kommen neue Spiele auch dorthin. abc: Name f\374r die Ziffern, leer: nicht sortiert */
+static char abc[6];
+static void sorted(void)
+{
+    char p[300]; int i; abc[0]=0; if(!dst[0]) return;
+    join(p,dst,"0-9"); if(exists(p)){ put(abc,"0-9"); return; } join(p,dst,"0_9"); if(exists(p)){ put(abc,"0_9"); return; }
+    for(i='A';i<='Z'&&!abc[0];i++){ char c[2]; c[0]=i; c[1]=0; join(p,dst,c); if(exists(p)) put(abc,"0_9"); }
+}
+/* Turrican wird T/Turrican. Xenon2/Xenon21Disk ist eine von mehreren Fassungen desselben Spiels und wird X/Xenon2/Xenon21Disk, wie am PC (Spiele.Group).
+   Liegt es schon ohne Buchstaben da oder in einer eigenen Unterschublade, bleibt der Pfad */
+static STR place(STR rel)
+{
+    char p[300]; STR o, l=leaf(rel); int c; if(!dst[0]||slen(rel)>110) return rel; join(p,dst,rel); if(exists(p)) return rel;
+    if(l!=rel)
+    {
+        LONG n=l-rel-1, i; char a[70], b[70]; STR f; for(i=0;i<n;i++) if(rel[i]=='/') return rel;
+        plain(a,rel,rel+n); plain(b,l,l+slen(l)); if(slen(a)<2||!pre(b,a)) return rel;
+        f=place(l); join(p,dst,f); if(exists(p)) return f;      /* hat EasyAddGames bis 1.2 ohne den gemeinsamen Ordner kopiert */
+        cpy(a,rel,n+1<70?n+1:70); join(p,dst,a); if(exists(p)) return rel;
+    }
+    if(!abc[0]) return rel;
+    o=p; c=letter(rel); if(c=='0') o=put(o,abc); else { *o++=c; *o=0; } *o++='/'; put(o,rel); o=dup(p); return o?o:rel;
+}
+/* Fangen alle Unterschubladen so an wie die Schublade selbst, sind es Fassungen von einem Spiel */
+static int family(const char *base, struct Name *sub)
+{
+    char a[70], b[70]; int n=0; plain(a,base,base+slen(base)); if(slen(a)<2) return 0;
+    for(;sub;sub=sub->next,n++){ plain(b,sub->s,sub->s+slen(sub->s)); if(!pre(b,a)) return 0; }
+    return n>1;
+}
+
 static void add(const char *dir, const char *rel, struct Name *slaves, int inside)
 {
     struct Game *g=mem(sizeof *g); struct Name *s; char k[70], *n;
     if(!g) return;
     memset(g,0,sizeof *g); g->src=dup(dir); g->rel=dup(rel); g->slaves=slaves; g->line=g->text; if(nomem) return;
     n=leaf(g->rel); nice(g->title,n,101); clean(g->title); put(g->genre,"Unknown");
-    if(inside) g->state=EINTRAG; else { char p[300]; join(p,dst,rel); if(exists(p)) g->state=EINTRAG; }
+    if(inside) g->state=EINTRAG; else { char p[300]; g->rel=place(g->rel); join(p,dst,g->rel); if(exists(p)) g->state=EINTRAG; }
     info(g,dir);
     if(!g->match){ key(g,1,n,0); for(s=slaves;s;s=s->next) key(g,2,s->s,0); plain(k,n,n+slen(n)); if(k[0]) key(g,3,k,0); }
     key(g,5,g->rel,0);
@@ -227,17 +259,17 @@ static int addPack(const char *file)
         if(!c[0][0]||!c[1][0]||slen(c[0])>160||slen(c[1])>108||find(c[0],":",slen(c[0]))>=0||find(c[0],"//",slen(c[0]))>=0||c[0][0]=='/') continue;
         x=mem(slen(c[1])+6); if(!x) break; x->next=0; put(x->s,c[1]);
         if(last&&!cmpi(pack,c[0])){ struct Name *y=last->slaves; while(y->next) y=y->next; y->next=x; continue; }
-        g=mem(sizeof *g); if(!g) break; memset(g,0,sizeof *g); g->src=path; g->rel=dup(c[0]); g->slaves=x; g->line=g->text; if(nomem) break;
+        g=mem(sizeof *g); if(!g) break; memset(g,0,sizeof *g); g->src=path; g->rel=g->org=dup(c[0]); g->slaves=x; g->line=g->text; if(nomem) break;
         g->at=base+val(c[2]); g->num=val(c[3]); g->kb=val(c[4]); cpy(g->title,c[5],101); cpy(g->genre,c[6][0]?c[6]:"Unknown",32); g->year=val(c[7]); g->players=val(c[8]); cpy(g->chip,c[9],16); g->fav=c[10][0]=='1';
         clean(g->title); clean(g->genre); clean(g->chip); g->match=9; g->own=1; last=g; pack=g->rel;
-        join(p,dst,g->rel); if(exists(p)) g->state=EINTRAG; else { join(p,dst,leaf(g->rel)); if(dst[0]&&exists(p)){ g->rel=leaf(g->rel); g->state=EINTRAG; } }
+        join(p,dst,g->rel); if(exists(p)) g->state=EINTRAG; else { join(p,dst,leaf(g->rel)); if(dst[0]&&exists(p)){ g->rel=leaf(g->rel); g->state=EINTRAG; } else { g->rel=place(g->rel); join(p,dst,g->rel); if(exists(p)) g->state=EINTRAG; } }
         key(g,5,g->rel,0); if(!grow()) break; games[count++]=g;
     }
     Free(b); return 1;
 }
 
 /* Eine Schublade mit einem Slave ist ein Spiel. Sonst geht es in die Unterschubladen. */
-static void scan(const char *dir, const char *rel, int inside, int depth)
+static void scan(const char *dir, const char *rel, int inside, int depth, const char *fam)
 {
     LONG *fib; ULONG l; struct Name *sub=0, *sl=0, *x; char *w; int data=0;
     if(cancel||nomem||depth>9) return;
@@ -258,8 +290,8 @@ static void scan(const char *dir, const char *rel, int inside, int depth)
     if(!sl && data) sl=program(dir);
     if(sl && !rel[0]){ /* die gew\344hlte Schublade ist selbst das Spiel */
         STR n=leaf((STR)dir); cpy(w,n,100); if(!w[0]){ cpy(w,dir,100); w[slen(w)-1]=0; } add(dir,w,sl,0); }
-    else if(sl) add(dir, inside ? rel : leaf((STR)rel), sl, inside);
-    else for(x=sub;x;x=x->next) if(slen(dir)+slen(x->s)<230){ join(w,dir,x->s); if(rel[0]) join(w+300,rel,x->s); else put(w+300,x->s); scan(w,w+300,inside,depth+1); }
+    else if(sl){ if(fam&&!inside&&slen(fam)<100){ join(w,fam,leaf((STR)rel)); add(dir,w,sl,0); } else add(dir, inside ? rel : leaf((STR)rel), sl, inside); }
+    else { const char *base=leaf((STR)(rel[0]?rel:dir)); if(!family(base,sub)) base=0; for(x=sub;x;x=x->next) if(slen(dir)+slen(x->s)<230){ join(w,dir,x->s); if(rel[0]) join(w+300,rel,x->s); else put(w+300,x->s); scan(w,w+300,inside,depth+1,base); } }
     Free(w);
 }
 
@@ -515,6 +547,37 @@ static int toAgl(struct Game *g)
     Free(w); return ok;
 }
 
+/* ---------- Men\374 RUN von ClassicWB: je Zeile ein Icon ohne .info ---------- */
+#define BMENU "SYS:System/BMenu/Files/"
+static int menu(const char *file, const char *path)
+{
+    LONG n, k=slen(path); STR b=loadFile(file,&n,0), z, e, at=0, out, o, l=leaf((STR)path); int ok=1; if(!b) return 0;
+    for(z=b;*z;z=e)
+    {
+        STR q; LONG m; char t[110]; for(e=z;*e&&*e!='\n';e++); m=e-z; if(m&&z[m-1]=='\r') m--;
+        if(m==k&&pre(z,path)){ Free(b); return 1; }      /* steht schon drin */
+        for(q=z+m;q>z&&q[-1]!='/'&&q[-1]!=':';) q--; { LONG i=0; while(q<z+m&&i<108) t[i++]=*q++; t[i]=0; } if(m&&!at&&cmpi(t,l)>0) at=z;
+        if(*e) e++;
+    }
+    out=Alloc(n+k+6); if(!out){ Free(b); return 0; }
+    if(!at) at=b+n; memcpy(out,b,at-b); o=out+(at-b); if(o>out&&o[-1]!='\n') *o++='\n'; o=put(o,path); *o++='\n'; o=put(o,at);
+    ok=saveFile(file,out,o-out); Free(out); Free(b); return ok;
+}
+/* 0: Fehler, 1: steht drin, 2: kein solches Men\374 oder kein Icon */
+static int toRun(struct Game *g)
+{
+    struct Name *s; int ok=2, demo=!cmpi(leaf(dst),"Demos"); const char *file=demo?BMENU "DemosMenu/DemosMenu.menu":BMENU "GamesMenu/GamesMenu.menu";
+    char *w; UBYTE *me=(UBYTE*)A1(Sys,-294,0); APTR old; int ass;
+    if(!exists(file)) return 2; w=Alloc(1000); if(!w) return 0;
+    target(w,g); old=*(APTR*)(me+184); *(APTR*)(me+184)=(APTR)-1; put(put(w+300,demo?"A-Demos:":"A-Games:"),g->rel); ass=exists(w+300); *(APTR*)(me+184)=old;
+    for(s=g->slaves;s;s=s->next) if(icon(w,s->s,w+600))
+    {
+        join(w+720,ass?w+300:w,w+600); if(ok==2) ok=1; if(!menu(file,w+720)) ok=0;
+        if(g->fav&&exists(BMENU "FrankyFav/FrankyFav.menu")){ if(!menu(BMENU "FrankyFav/FrankyFav.menu",w+720)) ok=0; if(exists(BMENU "OtherMenu/OtherMenu.menu")&&!menu(BMENU "OtherMenu/OtherMenu.menu",w+720)) ok=0; }
+    }
+    Free(w); return ok;
+}
+
 /* ---------- Kopieren ---------- */
 static ULONG doneK, allK, files; static char what[80]; static APTR cbuf; static LONG cbufLen; static LONG err;
 static void progress(void)
@@ -582,7 +645,7 @@ static int need(LONG n)
 /* Ein Spiel aus dem Paket. Jede Datei hat eine Pr\374fsumme, err=-1 hei\337t: Paket besch\344digt */
 static int copyPack(struct Game *g, STR w)
 {
-    ULONG i; int ok=1, icon=0; char nm[270], p[520]; STR rel=g->rel; LONG rl=slen(rel), wl=slen(w);
+    ULONG i; int ok=1, icon=0; char nm[270], p[520]; STR rel=g->org; LONG rl=slen(rel), wl=slen(w);
     pf=Open(g->src,1005); if(!pf){ err=C(Dos,-132,0,0,0,0,0,0,0,0); return 0; }
     ppos=pend=0; D123(Dos,-66,pf,g->at,-1); parents(w); err=-1;
     for(i=0;ok&&i<g->num;i++)
@@ -665,10 +728,10 @@ static void search(void)
     char a[260], b[260], t[160]; STR o; LONG i,n[3]={0,0,0}; int inside=0; const char *rel="";
     show(0); count=0; archives=dirs=0; cancel=0; memset(keys,0,sizeof keys); freeAll();
     if(!name(src,a)){ show(1); say("Die Schublade oder das Paket gibt es nicht."); return; }
-    busy(1); say("Suche ...");
+    busy(1); say("Suche ..."); sorted();
     if(dst[0]&&name(dst,b)){ LONG l=slen(b); if(pre(a,b)&&(!a[l]||a[l]=='/'||b[l-1]==':')){ inside=1; rel=a+l; if(*rel=='/') rel++; } cpy(full,b,256); }
     /* Liegt das Ziel in der Quelle (zum Beispiel ganz Work:), werden vorhandene Spiele an ihrem Platz erkannt */
-    why=0; if(isFile(src)){ if(!addPack(src)) why="Das ist kein Paket von EasyAmigaHDF. Andere Archive bitte vorher entpacken."; } else scan(src,rel,inside,0);
+    why=0; if(isFile(src)){ if(!addPack(src)) why="Das ist kein Paket von EasyAmigaHDF. Andere Archive bitte vorher entpacken."; } else scan(src,rel,inside,0,0);
     if(!inside&&dst[0]){ char *q=Alloc(260); LONG l=slen(b); if(q){ for(i=0;i<count;i++) if(!games[i]->num&&name(games[i]->src,q)&&pre(q,b)&&q[l]=='/'){ games[i]->rel=dup(q+l+1); games[i]->state=EINTRAG; if(nomem) break; key(games[i],5,games[i]->rel,0); } Free(q); } }
     if(count&&!cancel&&!nomem){ say("Suche Titel und Genre ..."); database(); listed(); }
     if(nomem){ count=0; show(1); busy(0); say("Zu wenig Speicher. W\344hle eine Schublade mit weniger Spielen."); return; }
@@ -695,7 +758,7 @@ static void describe(struct Game *g)
 
 static void go(void)
 {
-    LONG i, todo=0, copied=0, entered=0, failed=0, ig=0, ag=0, nr=0; ULONG fr; char *w; STR o; static char bad[110]; int listErr=0;
+    LONG i, todo=0, copied=0, entered=0, failed=0, ig=0, ag=0, ru=0, nr=0; ULONG fr; char *w; STR o; static char bad[110]; int listErr=0;
     for(i=0;i<count;i++) if(games[i]->mark) todo++;
     if(!todo){ ask("Es ist kein Spiel angekreuzt.","Ok",0); return; }
     if(!dst[0]){ ask("Bitte eine Schublade zum Kopieren eintragen.","Ok",0); return; }
@@ -718,7 +781,7 @@ static void go(void)
             LONG n; progress(); target(w,g);
             if(exists(w)){ ok=0; err=203; } else
             {
-                ok = g->num ? copyPack(g,w) : copyDir(g->src,w,0);
+                if(!g->num) parents(w); ok = g->num ? copyPack(g,w) : copyDir(g->src,w,0);
                 if(ok&&g->num) copied++;
                 else if(ok)
                 {
@@ -734,13 +797,14 @@ static void go(void)
         describe(g);
         if(csv[0]){ if(toIgame(g)) ig++; else listErr=1; }
         if(agl==1){ if(toAgl(g)) ag++; else listErr=1; }
+        { int k=toRun(g); if(k==1) ru++; else if(!k) listErr=1; }
         if(g->state!=NEU) entered++;
         g->state=DA; g->mark=0; row(g);
     }
     if(aglNew) if(!mainPage(aglNew)) listErr=1;
     Free(cbuf); Free(w); show(1); busy(0);
     { char t[200]; o=t; if(cancel) o=put(o,"Abgebrochen. "); o=num(o,copied); o=put(o,copied==1?" Spiel kopiert":" Spiele kopiert"); if(entered){ o=put(o,", "); o=num(o,entered); o=put(o," nur eingetragen"); } if(failed){ o=put(o,", "); o=num(o,failed); o=put(o," nicht"); }
-      if(copied+entered) o=put(o,ig&&ag?". Stehen in iGame und AGLaunch.":ig?". Stehen in iGame.":ag?". Stehen in AGLaunch.":". Keine Spieleliste gefunden."); say(t); }
+      if(copied+entered) { STR nm[3]; int k=0, x; if(ig) nm[k++]="iGame"; if(ag) nm[k++]="AGLaunch"; if(ru) nm[k++]="RUN"; if(!k) o=put(o,". Keine Spieleliste gefunden."); else { o=put(o,". Jetzt in "); for(x=0;x<k;x++){ if(x) o=put(o,x==k-1?" und ":", "); o=put(o,nm[x]); } *o++='.'; *o=0; } } say(t); }
     cancel=0;
     if(failed) ask(err==221?"Der Datentr\344ger ist voll.\nNicht kopiert ab: %s":err==-1?"Nicht alles lie\337 sich kopieren.\nZuerst: %s\nDas Paket ist besch\344digt. Bitte noch einmal vom PC kopieren.":err==203?"Nicht alles lie\337 sich kopieren.\nZuerst: %s\nEine Schublade mit dem Namen gibt es schon.":"Nicht alles lie\337 sich kopieren.\nZuerst: %s\nHalbe Spiele hat EasyAddGames wieder gel\366scht.","Ok",bad);
     if(listErr) ask("Eine Spieleliste lie\337 sich nicht \344ndern.\nDie Spiele sind trotzdem da. In iGame hilft:\nrechte Amiga-Taste und R, dann liest es neu ein.","Ok",0);
@@ -808,7 +872,7 @@ static void gui(void)
             i=0;
             #define T(a,b) t[i].t=(a); t[i++].d=(ULONG)(b)
             T(WA+1,0); T(WA+2,20); T(WA+3,X+600+8+((UBYTE*)scr)[37]); T(WA+4,top+155+15+5+((UBYTE*)scr)[38]);
-            T(WA+7,0x40|0x20|0x10|8|4|0x200|0x200000|0x400000); T(WA+8,2|4|8|0x1000); T(WA+9,gl); T(WA+11,"EasyAddGames 1.1 by FrankyByte"); T(WA+22,scr); T(0,0);
+            T(WA+7,0x40|0x20|0x10|8|4|0x200|0x200000|0x400000); T(WA+8,2|4|8|0x1000); T(WA+9,gl); T(WA+11,"EasyAddGames 1.3 by FrankyByte"); T(WA+22,scr); T(0,0);
             win=(APTR)A01(Int,-606,0,t);
         }
         if(!win) { shell=0; ask("Das Fenster geht nicht auf. Der Bildschirm mu\337\nmindestens 640 Punkte breit sein.","Ok",0); }
@@ -835,7 +899,7 @@ static void gui(void)
                     case G_DSTD: readPaths(); if(pick("Wohin kopieren?",dst,200,0)){ setString(gDst,dst); if(src[0]) search(); } break;
                     case G_GO: { char a[256], b[256]; cpy(a,src,256); cpy(b,dst,256); readPaths(); if(cmpi(a,src)||cmpi(b,dst)) search(); else go(); } break;
                     case G_ALL: case G_NONE: show(0); for(i=0;i<count;i++){ games[i]->mark = todo==G_ALL && games[i]->state!=DA; row(games[i]); } show(1); break;
-                    case G_HELP: ask("Oben ein Paket vom PC (.lha aus EasyAmigaHDF) w\344hlen oder eine\nSchublade mit neuen Spielen: Netzlaufwerk, SD-Karte, CF-Karte\noder Festplatte. Unterschubladen werden mit durchsucht.\n\nEin Klick auf ein Spiel setzt das Kreuz oder nimmt es weg.\n\"Kopieren und eintragen\" kopiert die angekreuzten Spiele und\nschreibt sie in die Listen von iGame und AGLaunch.\n\nLiegen Spiele schon auf der Festplatte und fehlen nur in der\nListe, w\344hle oben dieselbe Schublade wie unten.\n\nVon jeder ge\344nderten Liste bleibt die alte als .bak.","Ok",0); break;
+                    case G_HELP: ask("Oben ein Paket vom PC (.lha aus EasyAmigaHDF) w\344hlen oder eine\nSchublade mit neuen Spielen: Netzlaufwerk, SD-Karte, CF-Karte\noder Festplatte. Unterschubladen werden mit durchsucht.\n\nEin Klick auf ein Spiel setzt das Kreuz oder nimmt es weg.\n\"Kopieren und eintragen\" kopiert die angekreuzten Spiele und\nschreibt sie in die Listen von iGame, AGLaunch und RUN.\n\nLiegen Spiele schon auf der Festplatte und fehlen nur in der\nListe, w\344hle oben dieselbe Schublade wie unten.\n\nVon jeder ge\344nderten Liste bleibt die alte als .bak.","Ok",0); break;
                     case G_QUIT: quit=1; break;
                 }
             }
@@ -875,4 +939,4 @@ __attribute__((used)) LONG main_(void)
     if(wb){ C(Sys,-132,0,0,0,0,0,0,0,0); A1(Sys,-378,wb); }
     return rc;
 }
-static const char ver[] __attribute__((used)) = "$VER: EasyAddGames 1.1 (1.1.2027) by FrankyByte";
+static const char ver[] __attribute__((used)) = "$VER: EasyAddGames 1.3 (1.1.2027) by FrankyByte";
