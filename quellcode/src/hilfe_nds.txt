@@ -56,6 +56,7 @@ De Tabs
 Amiga-Fastplaat (HDF): Modell, AmigaOS, Grött un Programmen. Hier warrt de HDF un de CF-Kaart maakt.
 Config: allens, wat blots mit en PiStorm geiht: WLAN, Nettloopwark, Picasso96 un de SD-Kaart. Hest du wat ännert, maak de HDF nieg.
 GAMES: de Orners mit dien Spelen un Demos, de Favoriten, WHDLoadWrapper un EmuControl.
+itch.io: dien Sammeln vun itch.io ansehn un Spelen dalladen.
 ADD NEW Games: niege Spelen praat maken un för EasyAddGames rutgeven.
 EMU68 Turbokaart: de SD-Kaart för den Raspberry Pi.
 
@@ -111,6 +112,13 @@ Spelen
 Söök in'n Tab GAMES den Orner mit dien WHDLoad-Spelen ut. Archiven (LHA, LZX, ZIP) packt dat Tool sülvst ut. De Spelen kaamt na Work:Games un staht foorts in iGame, bi ClassicWB ok in AGLaunch. Demos kaamt na Work:Demos.
 Titel, Genre un Johr kaamt ut de WHDLoad-Database vun MrV2K. Root heet nich kennt oder twei, Orange heet över en lieken Naam funnen. Stimmt en oranget Speel, söök dat ut un klick op "Passt so". Mit en Dubbelklick driggst du allens sülvst in.
 Favoriten: Speel utsöken un op "Favorit" klicken oder de Leddigtast drücken.
+
+Spelen vun itch.io halen
+
+In'n Tab itch.io mellst du di mit dien Konto vun itch.io an. Dorför geiht de Browser op, dien Passwoort giffst du blots dor in. Köpen oder ännern kann dat Tool nix. De Slötel liggt verslötelt op dien PC, mit "Afmellen" is he ungüllig.
+Baven söchst du de Sammeln ut. Laden kannst du, wat nix köst oder di tohöört. Griese Spelen musst du eerst bi itch.io köpen.
+Spelen ankrüzen un op "Dalladen" klicken. Denn wiest dat Tool all Dateien un haakt de för de Fastplaat an. Kiek dor kort röver. Dorna geiht dat in'n Tab ADD NEW Games wieder.
+Gröön is, wat in de lesten 14 Daag nieg in de Sammeln keem. "niege Utgaav dor" steiht bi en Speel, dat du al laadt hest, wenn dat dor wat Nieges to gifft.
 
 Niege Spelen: ADD NEW Games un EasyAddGames
 

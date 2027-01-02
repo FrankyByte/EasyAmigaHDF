@@ -875,3 +875,88 @@ Nur die Laufwerke und rechts Games und Demos. Der Rest liegt in den Schubladen.	
 Minimal legt MyFiles, Files, Temp, Icons, CXHdler, Shell, Help, ClearRAM und Run zurück in ihre Schubladen.\nGames und Demos bleiben, sie stehen dann rechts.	Minimal puts MyFiles, Files, Temp, Icons, CXHdler, Shell, Help, ClearRAM and Run back into their drawers.\nGames and Demos stay, they are then on the right.	Minimal leggt MyFiles, Files, Temp, Icons, CXHdler, Shell, Help, ClearRAM un Run trüch in ehr Schuuvladen.\nGames un Demos blievt, de staht denn rechts.
 Schubladen 0-9 und A bis Z	Drawers 0-9 and A to Z	Schuuvladen 0-9 un A bet Z
 Sortiert Spiele und Demos am Amiga in Schubladen nach dem Alphabet, so wie bei ClassicWB.\nOrdner, die mit _ anfangen, und Ordner mit mehreren Spielen bleiben, wie sie sind. Am PC ändert sich nichts.	Sorts games and demos on the Amiga into drawers by letter, the way ClassicWB does.\nFolders starting with _ and folders with several games stay as they are. Nothing changes on the PC.	Sorteert Spelen un Demos op'n Amiga in Schuuvladen na't Alphabet, so as bi ClassicWB.\nOrners, de mit _ anfangt, un Orners mit mehrere Spelen blievt, as se sünd. An'n PC ännert sik nix.
+itch.io hat keinen Zugang geschickt. Versuch es noch einmal.	itch.io did not send an access key. Please try again.	itch.io hett keen Togang schickt. Versöök dat noch eenmaal.
+Angemeldet. Du kannst dieses Fenster schließen und zurück zu EasyAmigaHDF gehen.	Logged in. You can close this window and go back to EasyAmigaHDF.	Anmellt. Du kannst dit Finster dichtmaken un torüch na EasyAmigaHDF gahn.
+Die Anmeldung hat nicht geklappt. Geh zurück zu EasyAmigaHDF und versuch es noch einmal.	The login did not work. Go back to EasyAmigaHDF and try again.	Dat Anmellen hett nich klappt. Gah torüch na EasyAmigaHDF un versöök dat noch eenmaal.
+Du hast den Zugriff bei itch.io abgelehnt.	You denied access on itch.io.	Du hest den Togriep bi itch.io aflehnt.
+itch.io meldet: 	itch.io says: 	itch.io seggt: 
+Die Anmeldung bei itch.io gilt nicht mehr. Melde dich neu an.	Your itch.io login is no longer valid. Please log in again.	Dien Anmellen bi itch.io gellt nich mehr. Mell di nieg an.
+itch.io lehnt die Anfrage ab (	itch.io refuses the request (	itch.io lehnt de Anfraag af (
+itch.io ist gerade nicht erreichbar: 	itch.io cannot be reached right now: 	itch.io is jüst nich to kriegen: 
+Die Antwort von itch.io lässt sich nicht lesen.	The answer from itch.io cannot be read.	De Antwoort vun itch.io lett sik nich lesen.
+liegt auf einer anderen Seite, nur im Browser	on another website, browser only	liggt op en anner Siet, blots in'n Browser
+Anleitung, Bild oder Musik	manual, picture or music	Anleiden, Bild oder Musik
+für PC, Mac oder Handy	for PC, Mac or phone	för PC, Mac oder Ackersnacker
+für den C64	for the C64	för den C64
+CD-Fassung	CD version	CD-Utgaav
+ganze Festplatte (HDF)	whole hard disk (HDF)	hele Fastplaat (HDF)
+Diskette (ADF), startet nicht von der Festplatte	floppy (ADF), does not start from hard disk	Diskett (ADF), löppt nich vun de Fastplaat an
+musst du am PC selbst auspacken	you have to unpack it on the PC	musst du an'n PC sülvst utpacken
+ ließ sich nicht laden: 	 could not be downloaded: 	 leet sik nich laden: 
+ liegt auf einer unsicheren Adresse, das Tool lädt sie nicht.	 is on an insecure address, the tool does not download it.	 liggt op en unseker Adress, dat Tool laadt ehr nich.
+ gibt es nur im Browser.	 is only available in the browser.	 gifft dat blots in'n Browser.
+nur ein Teil kam an	only a part arrived	blots en Deel keem an
+die Prüfsumme stimmt nicht	the checksum is wrong	de Pröövsumm stimmt nich
+zu viele Weiterleitungen	too many redirects	to veel Wiederleiden
+EasyAmigaHDF by FrankyByte: itch.io. Der Zugang ist verschlüsselt und gilt nur für dieses Windows-Konto.	EasyAmigaHDF by FrankyByte: itch.io. The access key is encrypted and only works with this Windows account.	EasyAmigaHDF by FrankyByte: itch.io. De Togang is verslötelt un gellt blots för dit Windows-Konto.
+Welche Dateien?	Which files?	Welke Dateien?
+Vorgeschlagen sind die Fassungen für die Festplatte. Was sonst noch dabei ist, kannst du anhaken.	The versions for the hard disk are suggested. You can tick anything else you want.	Vörslahn sünd de Utgaven för de Fastplaat. Wat sünst noch dorbi is, kannst du anhaken.
+Spiel	Game	Speel
+Datei	File	Datei
+Größe	Size	Grött
+Hinweis	Note	Henwies
+schon geladen	already downloaded	al laadt
+Herunterladen	Download	Dalladen
+Nichts angehakt.	Nothing ticked.	Nix anhaakt.
+1  Bei itch.io anmelden	1  Log in to itch.io	1  Bi itch.io anmellen
+Sammlung:	Collection:	Sammeln:
+Im Browser zeigen	Show in browser	In'n Browser wiesen
+Die Anmeldung läuft im Browser auf der Seite von itch.io. Dein Passwort sieht das Tool nicht, und es kann bei itch.io nichts kaufen oder ändern.	You log in on the itch.io website in your browser. The tool never sees your password, and it cannot buy or change anything on itch.io.	Dat Anmellen löppt in'n Browser op de Siet vun itch.io. Dien Passwoort süht dat Tool nich, un dat kann bi itch.io nix köpen oder ännern.
+2  Spiele auswählen	2  Choose games	2  Spelen utsöken
+nur was ich laden kann	only what I can download	blots wat ik laden kann
+nur Neues	only new	blots Nieges
+Von	By	Vun
+Preis	Price	Pries
+Zugriff	Access	Togriep
+Stand	Status	Stand
+In der Liste seit	In the list since	In de List siet
+Spiele, die in den letzten 14 Tagen dazugekommen sind, und geladene Spiele, von denen es eine neue Fassung gibt.	Games added in the last 14 days, and downloaded games that have a new version.	Spelen, de in de lesten 14 Daag dortokamen sünd, un laadte Spelen, vun de dat en niege Utgaav gifft.
+3  Herunterladen	3  Download	3  Dalladen
+In den Ordner:	To the folder:	In'n Orner:
+Herunterladen ...	Download ...	Dalladen ...
+Danach im Tab ADD NEW Games zeigen, dort kommen die Spiele auf den Amiga	Then show them in the tab ADD NEW Games, from there they go to the Amiga	Dorna in'n Tab ADD NEW Games wiesen, vun dor kaamt de Spelen op'n Amiga
+Beim Start vom Tool nach Neuem sehen	Look for new games when the tool starts	Bi'n Start vun't Tool na Nieges kieken
+Jedes Spiel bekommt einen eigenen Ordner. Vorher fragt das Tool, welche Dateien du willst.	Every game gets its own folder. The tool first asks which files you want.	Elk Speel kriggt en egen Orner. Vörher fraagt dat Tool, welke Dateien du wullt.
+Doppelklick: Seite vom Spiel im Browser öffnen. Laden kannst du, was kostenlos ist oder dir gehört.\nGekauft wird nur bei itch.io selbst. Danach hier auf \"Neu laden\" klicken.	Double-click: open the page of the game in the browser. You can download what is free or what you own.\nYou can only buy on itch.io itself. Afterwards click \"Reload\" here.	Dubbelklick: Siet vun't Speel in'n Browser opmaken. Laden kannst du, wat nix köst oder di tohöört.\nKöfft warrt blots bi itch.io sülvst. Dorna hier op \"Nieg laden\" klicken.
+Ordner für die Spiele von itch.io	Folder for the games from itch.io	Orner för de Spelen vun itch.io
+Warte auf die Anmeldung im Browser ...	Waiting for the login in the browser ...	Tööv op dat Anmellen in'n Browser ...
+Bei itch.io abmelden? Deine geladenen Spiele bleiben.	Log out of itch.io? Your downloaded games stay.	Bi itch.io afmellen? Dien laadten Spelen blievt.
+Melde ab ...	Logging out ...	Mell af ...
+Lese deine Sammlung ...	Reading your collection ...	Lees dien Sammeln ...
+Alles, was mir gehört	Everything I own	Allens, wat mi tohöört
+ neu)	 new)	 nieg)
+neue Fassung da	new version available	niege Utgaav dor
+geladen am 	downloaded on 	laadt an'n 
+neu in der Sammlung	new in the collection	nieg in de Sammeln
+gekauft	bought	köfft
+gehört dir	you own it	höört di to
+kostenlos	free	ümsünst
+nicht gekauft	not bought	nich köfft
+Erst bei itch.io kaufen. Doppelklick öffnet die Seite.	Buy it on itch.io first. Double-click opens the page.	Eerst bi itch.io köpen. Dubbelklick maakt de Siet op.
+Abmelden	Log out	Afmellen
+Anmelden ...	Log in ...	Anmellen ...
+Angemeldet als 	Logged in as 	Anmellt as 
+Nicht angemeldet	Not logged in	Nich anmellt
+Melde dich oben an, dann steht hier deine Sammlung.	Log in above, then your collection appears here.	Mell di baven an, denn steiht hier dien Sammeln.
+Klick auf \"Neu laden\".	Click \"Reload\".	Klick op \"Nieg laden\".
+Die Sammlung ist leer.	The collection is empty.	De Sammeln is leddig.
+ angekreuzt, 	 ticked, 	 ankrüüzt, 
+ kannst du laden.	 can be downloaded.	 kannst du laden.
+Sehe nach, welche Dateien es gibt ...	Checking which files there are ...	Kiek na, welke Dateien dat gifft ...
+Dazu gibt es bei itch.io keine Dateien, die das Tool laden kann:\n	itch.io has no files for these that the tool can download:\n	Dorto gifft dat bi itch.io keen Dateien, de dat Tool laden kann:\n
+Auf dem Laufwerk ist zu wenig Platz. Gebraucht werden 	There is not enough space on the drive. Needed: 	Op dat Loopwark is to wenig Platz. Bruukt warrt 
+ Datei ist da:\n	 file is here:\n	 Datei is dor:\n
+ Dateien sind da:\n	 files are here:\n	 Dateien sünd dor:\n
+\n\nNicht geklappt hat:\n	\n\nThis did not work:\n	\n\nNich klappt hett:\n
+\n\nOhne Dateien für das Tool:\n	\n\nWithout files for the tool:\n	\n\nAhn Dateien för dat Tool:\n
+\n\nWeiter geht es im Tab ADD NEW Games.	\n\nContinue in the tab ADD NEW Games.	\n\nWieder geiht dat in'n Tab ADD NEW Games.

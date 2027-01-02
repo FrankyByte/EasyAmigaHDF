@@ -62,6 +62,7 @@ The tabs
 Amiga hard disk (HDF): model, AmigaOS, size and programs. This is where the HDF and the CF card are made.
 Config: everything that only works with a PiStorm: Wi-Fi, network drive, Picasso96, access to the SD card. These settings go onto the Amiga hard disk. If you change something, create the HDF again.
 GAMES: the folders with your games and demos for iGame and AGLaunch, their details, your favourites, WHDLoadWrapper and EmuControl.
+itch.io: see your itch.io collection and download games.
 ADD NEW Games: prepare new games and export them for EasyAddGames.
 EMU68 accelerator: the SD card for the Raspberry Pi.
 
@@ -246,6 +247,14 @@ German games: in the GAMES tab, games in German have a flag and are marked in th
 Demos: the second folder in the GAMES tab goes to Work:Demos (with a single partition to FrankyByte/Demos), A-Demos: points there. In AGLaunch demos have their own page, in iGame they are listed under the genre Demo. Demos without WHDLoad work too if they simply start as a program. If a drawer holds several programs, the tool takes the one with an icon or the one named like the drawer. Disk images (ADF, DMS) are only copied.
 
 Favourites: in the GAMES tab select a game or demo and click "Favourite" or press the space bar. On the Amiga they are on the first page of AGLaunch. In iGame, click the button at the top left in front of "zeige alles" (show all), then the favourites appear. They are stored in Spiele.ini next to the program.
+
+Getting games from itch.io
+
+In the tab itch.io you log in with your itch.io account. Your browser opens for that, and you enter your password only there. The tool gets a key that lets it read and download your collections and the games you own. It cannot buy or change anything. The key is stored encrypted on your PC, "Log out" makes it invalid.
+At the top you choose the collection. If one is called "Amiga", the tool takes it by itself. "Everything I own" shows the games you bought and the free ones you claimed.
+You can download what is free or what you own. Grey games have to be bought on itch.io first, a double-click opens the page. Then click "Reload".
+Tick the games and click "Download". The tool then shows all files of these games and ticks the ones for the hard disk, usually the LHA. It can only go by the file name, so have a quick look. Every game gets its own folder. After that you continue in the tab ADD NEW Games.
+What is new: games added to the collection in the last 14 days are green. If you already downloaded a game and the developer adds or replaces a file, it says "new version available". The number on the tab counts both. The tool checks this when it starts, you can switch that off.
 
 New games on the PC: ADD NEW Games
 

@@ -54,6 +54,8 @@ Die vier Tabs
 Amiga-Festplatte (HDF): Modell, AmigaOS, Größe und Programme. Hier entsteht die HDF und die CF-Karte.
 Config: alles, was nur mit einem PiStorm geht, also WLAN, Netzlaufwerk, Picasso96, Zugriff auf die SD-Karte. Diese Einstellungen kommen mit auf die Amiga-Festplatte. Hast du etwas geändert, erstelle die HDF neu.
 GAMES: die Ordner mit deinen Spielen und Demos für iGame und AGLaunch, die Angaben dazu, deine Favoriten, der WHDLoadWrapper und EmuControl.
+itch.io: deine Sammlung von itch.io ansehen und Spiele herunterladen.
+ADD NEW Games: neue Spiele vorbereiten und für EasyAddGames exportieren.
 EMU68 Turbokarte: die SD-Karte für den Raspberry Pi.
 
 EMU68 Turbokarte (vierter Tab)
@@ -237,6 +239,14 @@ Alphabet: Mit dem Haken "Schubladen 0-9 und A bis Z" im Tab GAMES liegt jedes Sp
 Ansicht: Im Tab Config kannst du den Bildschirm von ClassicWB aufräumen. "Minimal" legt MyFiles, Files, Temp, Icons, CXHdler, Shell, Help, ClearRAM und Run zurück in ihre Schubladen. Games und Demos stehen dann rechts untereinander. Gelöscht wird nichts, am Amiga holst du ein Icon mit "Auslagern" wieder auf den Bildschirm. "Classic" lässt alles so, wie ClassicWB es mitbringt.
 
 Deutsche Spiele: Im Tab GAMES haben Spiele auf Deutsch eine Flagge und stehen in der Spalte Sprache. Das Tool erkennt sie am Namen vom Archiv (_De), in der Datenbank oder daran, dass sie in einem Ordner _Deutsch liegen. Fehlt eins, markieren und auf "Deutsch" klicken. Der Filter "Deutsch" zeigt nur diese Spiele.
+
+Spiele von itch.io holen
+
+Im Tab itch.io meldest du dich mit deinem Konto von itch.io an. Dafür geht der Browser auf, dein Passwort gibst du nur dort ein. Das Tool bekommt einen Schlüssel, mit dem es deine Sammlungen und deine gekauften Spiele lesen und herunterladen kann. Kaufen oder ändern kann es nichts. Der Schlüssel liegt verschlüsselt auf deinem PC, mit "Abmelden" wird er ungültig.
+Oben wählst du die Sammlung. Heißt eine "Amiga", nimmt das Tool sie von selbst. "Alles, was mir gehört" zeigt deine gekauften und deine kostenlos geholten Spiele.
+Laden kannst du, was kostenlos ist oder dir gehört. Graue Spiele musst du erst bei itch.io kaufen, ein Doppelklick öffnet die Seite. Danach auf "Neu laden" klicken.
+Spiele ankreuzen und auf "Herunterladen" klicken. Das Tool zeigt dann alle Dateien, die es dazu gibt, und hakt die für die Festplatte an, meistens die LHA. Woran es das erkennt, ist nur der Name der Datei, sieh also kurz drüber. Jedes Spiel kommt in einen eigenen Ordner. Danach geht es im Tab ADD NEW Games weiter.
+Neues: Was in den letzten 14 Tagen in die Sammlung kam, ist grün. Hast du ein Spiel schon geladen und der Entwickler legt eine neue Datei dazu oder tauscht sie aus, steht dort "neue Fassung da". Die Zahl am Reiter zählt beides. Das Tool sieht beim Start nach, den Haken dafür kannst du wegnehmen.
 
 Neue Spiele am PC: ADD NEW Games
 

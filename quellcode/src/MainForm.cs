@@ -12,7 +12,7 @@ namespace EasyAmigaHdf
 {
     public class MainForm : Form
     {
-        public const string Version = "27/01/b10";
+        public const string Version = "27/01/b11";
         static readonly Color Grey = Look.Grey, Red = Look.Red, Gold = Color.FromArgb(212, 160, 23),
             Blue = Color.FromArgb(68, 105, 145), Dim = Look.Dim, Green = Look.Green;
 
@@ -43,7 +43,7 @@ namespace EasyAmigaHdf
         readonly HashSet<string> locked = new HashSet<string>();   // Enabled taugt dafür nicht, das ist auch bei gesperrter Gruppe false
         bool locking, applying, lite;   // lite: war ClassicWB LITE, bis der 68000 kam
         GroupBox gx, gp;
-        readonly TabControl tabs = new LookTabs(); readonly TabPage page = new TabPage(L.T("Amiga-Festplatte (HDF)")); EmuPage emu; NewPage news;
+        readonly TabControl tabs = new LookTabs(); readonly TabPage page = new TabPage(L.T("Amiga-Festplatte (HDF)")); EmuPage emu; NewPage news; ItchPage itch;
         int scanNo;
         CancellationTokenSource running;
         static string Settings { get { return Path.Combine(Ini.UserDir, "einstellungen.txt"); } }
@@ -77,11 +77,12 @@ namespace EasyAmigaHdf
             var help = Btn(this, new Button(), L.T("Hilfe"), 1085, 11, 47, 28); help.Click += (s, e) => ShowHelp();
 
             tabs.Font = new Font("Segoe UI", 10f, FontStyle.Bold); tabs.SetBounds(0, 44, 1136, 686); tabs.Padding = new Point(14, 4); Controls.Add(tabs);
-            page.BackColor = Grey; tabs.TabPages.Add(page); conf.BackColor = Grey; tabs.TabPages.Add(conf); games.BackColor = Grey; tabs.TabPages.Add(games); news = new NewPage(Font, tip); tabs.TabPages.Add(news); inputs.Add(news); emu = new EmuPage(Font, tip); tabs.TabPages.Add(emu);
+            page.BackColor = Grey; tabs.TabPages.Add(page); conf.BackColor = Grey; tabs.TabPages.Add(conf); games.BackColor = Grey; tabs.TabPages.Add(games); itch = new ItchPage(Font, tip); tabs.TabPages.Add(itch); inputs.Add(itch); news = new NewPage(Font, tip); tabs.TabPages.Add(news); inputs.Add(news);
+            itch.Back += () => tabs.SelectedTab = page; itch.Loaded += l => { news.Add(l); tabs.SelectedTab = news; }; Shown += async (s, e) => await itch.Start_(); emu = new EmuPage(Font, tip); tabs.TabPages.Add(emu);
             news.Games = () => tGames.Text.Trim(); news.Own = () => mine; news.Back += () => tabs.SelectedTab = page; news.Changed += () => { listed = false; sized.Clear(); var _ = Use(); };   // der Tab GAMES liest dann neu ein
             news.Db = async () => { if (cDb.Checked && gameDb == null) { var pl = Package.Places(tTools.Text.Trim()); gameDb = await Task.Run(() => SpieleDb.Load(pl, q => { })); } return cDb.Checked ? gameDb : null; };
             emu.Places = () => Package.Places(tTools.Text.Trim());
-            tabs.SelectedIndexChanged += async (s, e) => { if (tabs.SelectedTab == games && !listed && running == null && AnyGames) reading = GamesText(); if (tabs.SelectedTab == news) news.Refresh_(); if (tabs.SelectedTab == emu) await emu.Scan(); };
+            tabs.SelectedIndexChanged += async (s, e) => { if (tabs.SelectedTab == games && !listed && running == null && AnyGames) reading = GamesText(); if (tabs.SelectedTab == news) news.Refresh_(); if (tabs.SelectedTab == itch) await itch.Enter_(); if (tabs.SelectedTab == emu) await emu.Scan(); };
 
             // Sprache, oben rechts neben den Reitern
             cLang.DropDownStyle = ComboBoxStyle.DropDownList; cLang.Items.AddRange(L.Names); cLang.SelectedIndex = Array.IndexOf(L.Codes, L.Code); Place(this, cLang, 1008, 45, 120, 23); cLang.BringToFront(); inputs.Add(cLang);
@@ -372,7 +373,7 @@ namespace EasyAmigaHdf
             };
             FormClosing += (s, e) =>
             {
-                if (running == null) { Save(); Sicherung.Run(); return; }
+                if (running == null) { itch.Stop(); Save(); Sicherung.Run(); return; }
                 e.Cancel = true;
                 if (MessageBox.Show(this, L.T("Die HDF wird gerade erstellt. Abbrechen?"), Text, MessageBoxButtons.YesNo) == DialogResult.Yes && running != null) running.Cancel();
             };
