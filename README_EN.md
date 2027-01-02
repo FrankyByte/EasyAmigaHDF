@@ -1,6 +1,6 @@
 # EasyAmigaHDF by FrankyByte
 
-Version 27/01/b10 · Windows program for original Amigas, PiStorm and NanoMig on the Tang Nano 20K · [Download from Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
+Version 27/01/b11 · Windows program for original Amigas, PiStorm and NanoMig on the Tang Nano 20K · [Download from Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
 
 *[Deutsche Version](README.md)*
 
@@ -16,9 +16,17 @@ The program is in English, choose the language at the top right next to the tabs
 
 > I use it on an Amiga 600 with PiStorm600, Pi Zero 2 W and a CF card, on an Amiga 1200, and on the Tang Nano 20K with NanoMig. In the Amiga 1200 it worked on the internal IDE port with an SD adapter and with a CF card on the ACA1234. The rest was tested in an emulator. Use at your own risk. If you find a problem, tell me in the comments on my channel FrankyByte or open an issue here.
 
-**Contents:** [What's new](#whats-new) · [Requirements](#what-you-need) · [Windows warning](#windows-warns-on-first-start) · [How to](#how-to-use-it) · [Writing the card](#writing-the-card) · [NanoMig](#on-nanomig) · [PiStorm](#pistorm-the-sd-card-with-emu68) · [WLAN and network drive](#wlan-and-network-drive) · [Games](#games) · [Demos](#demos) · [Favourites](#favourites) · [New games: EasyAddGames](#adding-games-later-with-easyaddgames) · [CF card](#cf-card-in-the-pcmcia-slot) · [AGLaunch](#aglaunch) · [Programs](#the-programs) · [ClassicWB](#classicwb) · [Backup and profiles](#backup-and-profiles) · [Problems](#if-something-goes-wrong)
+**Contents:** [What's new](#whats-new) · [Requirements](#what-you-need) · [Windows warning](#windows-warns-on-first-start) · [How to](#how-to-use-it) · [Writing the card](#writing-the-card) · [NanoMig](#on-nanomig) · [PiStorm](#pistorm-the-sd-card-with-emu68) · [WLAN and network drive](#wlan-and-network-drive) · [Games](#games) · [Demos](#demos) · [Favourites](#favourites) · [itch.io](#downloading-games-from-itchio) · [New games: EasyAddGames](#adding-games-later-with-easyaddgames) · [CF card](#cf-card-in-the-pcmcia-slot) · [AGLaunch](#aglaunch) · [Programs](#the-programs) · [ClassicWB](#classicwb) · [Backup and profiles](#backup-and-profiles) · [Problems](#if-something-goes-wrong)
 
 ## What's new
+
+New in 27/01/b11:
+
+- Tab "itch.io": log in with your itch.io account, see your Amiga collection and download free and purchased games directly. They then appear in the tab "ADD NEW Games". When it starts, the tool shows new games in the collection and new versions. See [Downloading games from itch.io](#downloading-games-from-itchio).
+
+![The tab itch.io](bilder/ethdf_46_en_itch.png)
+
+*Your own collection in the tool. The games in the picture are made up.*
 
 New in 27/01/b10:
 
@@ -149,7 +157,7 @@ Only download the tool from the [Releases](https://github.com/FrankyByte/EasyAmi
 
 ## How to use it
 
-1. Download `EasyAmigaHDF_27-01-b10.zip` from the [Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) and unpack it into its own folder. The tool puts its files there.
+1. Download `EasyAmigaHDF_27-01-b11.zip` from the [Releases](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) and unpack it into its own folder. The tool puts its files there.
 2. Start `EasyAmigaHDF.exe` and confirm the Windows messages [as shown above](#windows-warns-on-first-start).
 3. Set model, processor and Kickstart at the top. If the Amiga has an accelerator, its processor counts. For a PiStorm choose "PiStorm with Emu68".
 4. At "ADF disks" choose the folder with your disks. Subfolders are searched too, file names don't matter. Missing disks are shown in red, "List ..." shows all of them.
@@ -389,6 +397,26 @@ EmuControl is for slowing down by hand, for games from floppy disk for example. 
 ![WHDLoad on the Amiga 600](bilder/foto_2_whdload.jpg)
 
 *WHDLoad on the Amiga 600.*
+
+## Downloading games from itch.io
+
+New Amiga games keep coming out on itch.io. The tab "itch.io" brings them into the tool:
+
+1. Click "Log in ...". Your browser opens, where you log in to itch.io and click "Authorize EasyAmigaHDF". The tool never sees your password.
+2. Choose the collection at the top. If one has "Amiga" in its name, the tool takes it by itself.
+3. Tick the games. You can download what is free or what you own. Grey ones have to be bought on itch.io first.
+4. Click "Download ...". The tool shows all files and suggests the ones for hard disk. It goes by the file name, so have a quick look.
+5. The games are then in the tab "ADD NEW Games".
+
+![Choosing the files](bilder/ethdf_48_en_itch_files.png)
+
+*Floppy image, CD version and manual are not ticked.*
+
+Green entries were added to the collection in the last 14 days. "New version available" means the developer has replaced or added a file since your download.
+
+The access key is stored encrypted on your PC. "Log out" also makes it invalid on itch.io. The tool cannot buy or change anything there.
+
+In detail with all pictures: [Getting Amiga games from itch.io](https://easyamigahdf.frankybyte.de/itch-io.html)
 
 ## Adding games later with EasyAddGames
 

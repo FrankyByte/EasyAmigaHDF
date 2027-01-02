@@ -1,6 +1,6 @@
 # EasyAmigaHDF by FrankyByte
 
-Version 27/01/b10 · Windows-Programm für original Amigas, PiStorm und den NanoMig auf dem Tang Nano 20K · [Download im Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
+Version 27/01/b11 · Windows-Programm für original Amigas, PiStorm und den NanoMig auf dem Tang Nano 20K · [Download im Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
 
 *[English version](README_EN.md)*
 
@@ -14,9 +14,17 @@ Das Tool schreibt die Festplatte auch gleich auf die CF-Karte und macht für ein
 
 > Bei mir läuft das auf einem Amiga 600 mit PiStorm600, Pi Zero 2 W und CF-Karte, auf einem Amiga 1200 und auf dem Tang Nano 20K mit NanoMig. Im Amiga 1200 ging es am internen IDE-Anschluss mit einem SD-Adapter und mit einer CF-Karte an der ACA1234. Den Rest habe ich im Emulator getestet. Benutzung auf eigene Gefahr. Fällt dir etwas auf, schreib es mir auf meinem Kanal FrankyByte in die Kommentare oder hier als Issue.
 
-**Inhalt:** [Was ist neu](#was-ist-neu) · [Voraussetzungen](#was-du-brauchst) · [Windows warnt beim Start](#windows-warnt-beim-ersten-start) · [Anleitung](#so-gehts) · [Karte schreiben](#auf-karte-schreiben) · [NanoMig](#auf-dem-nanomig) · [PiStorm](#pistorm-die-sd-karte-mit-emu68) · [WLAN und Netzlaufwerk](#wlan-und-netzlaufwerk) · [Spiele](#spiele) · [Demos](#demos) · [Favoriten](#favoriten) · [Neue Spiele: EasyAddGames](#neue-spiele-nachlegen-mit-easyaddgames) · [CF-Karte](#cf-karte-im-pcmcia-schacht) · [AGLaunch](#aglaunch) · [Programme](#die-programme) · [ClassicWB](#classicwb) · [Sicherung und Profile](#sicherung-und-profile) · [Probleme](#wenn-etwas-nicht-klappt)
+**Inhalt:** [Was ist neu](#was-ist-neu) · [Voraussetzungen](#was-du-brauchst) · [Windows warnt beim Start](#windows-warnt-beim-ersten-start) · [Anleitung](#so-gehts) · [Karte schreiben](#auf-karte-schreiben) · [NanoMig](#auf-dem-nanomig) · [PiStorm](#pistorm-die-sd-karte-mit-emu68) · [WLAN und Netzlaufwerk](#wlan-und-netzlaufwerk) · [Spiele](#spiele) · [Demos](#demos) · [Favoriten](#favoriten) · [itch.io](#spiele-von-itchio-laden) · [Neue Spiele: EasyAddGames](#neue-spiele-nachlegen-mit-easyaddgames) · [CF-Karte](#cf-karte-im-pcmcia-schacht) · [AGLaunch](#aglaunch) · [Programme](#die-programme) · [ClassicWB](#classicwb) · [Sicherung und Profile](#sicherung-und-profile) · [Probleme](#wenn-etwas-nicht-klappt)
 
 ## Was ist neu
+
+Neu in 27/01/b11:
+
+- Tab "itch.io": Du meldest dich mit deinem Konto von itch.io an, siehst deine Amiga-Sammlung und lädst kostenlose und gekaufte Spiele direkt herunter. Danach stehen sie im Tab "ADD NEW Games". Neue Spiele in der Sammlung und neue Fassungen zeigt das Tool beim Start an. Mehr dazu bei [Spiele von itch.io laden](#spiele-von-itchio-laden).
+
+![Der Tab itch.io](bilder/ethdf_45_itch.png)
+
+*Die eigene Sammlung im Tool. Die Spiele auf dem Bild sind erfunden.*
 
 Neu in 27/01/b10:
 
@@ -151,7 +159,7 @@ Lade das Tool nur hier aus dem [Release](https://github.com/FrankyByte/EasyAmiga
 
 ## So geht's
 
-1. Im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAmigaHDF_27-01-b10.zip` herunterladen und in einen eigenen Ordner entpacken. Das Tool legt dort seine Dateien an.
+1. Im [Release](https://github.com/FrankyByte/EasyAmigaHDF/releases/latest) die `EasyAmigaHDF_27-01-b11.zip` herunterladen und in einen eigenen Ordner entpacken. Das Tool legt dort seine Dateien an.
 2. `EasyAmigaHDF.exe` starten und die Windows-Meldungen [wie oben](#windows-warnt-beim-ersten-start) bestätigen.
 3. Oben Modell, Prozessor und Kickstart einstellen. Steckt eine Turbokarte im Amiga, zählt der Prozessor auf der Turbokarte. Für einen PiStorm nimmst du "PiStorm mit Emu68".
 4. Bei "ADF-Disketten" den Ordner mit deinen Disketten wählen. Unterordner werden mit durchsucht, die Dateinamen sind egal. Fehlt eine Diskette, steht es rot darunter, und "Liste ..." zeigt alle im Einzelnen.
@@ -391,6 +399,26 @@ EmuControl ist zum Bremsen von Hand, zum Beispiel für Spiele von Diskette. Es b
 ![WHDLoad auf dem Amiga 600](bilder/foto_2_whdload.jpg)
 
 *WHDLoad auf dem Amiga 600.*
+
+## Spiele von itch.io laden
+
+Auf itch.io erscheinen laufend neue Amiga-Spiele. Im Tab "itch.io" holst du sie dir ins Tool:
+
+1. Auf "Anmelden ..." klicken. Der Browser geht auf, dort meldest du dich bei itch.io an und klickst auf "Authorize EasyAmigaHDF". Dein Passwort sieht das Tool nicht.
+2. Oben die Sammlung wählen. Hat eine "Amiga" im Namen, nimmt das Tool sie von selbst.
+3. Spiele ankreuzen. Laden kannst du, was kostenlos ist oder dir gehört. Graue musst du erst bei itch.io kaufen.
+4. Auf "Herunterladen ..." klicken. Das Tool zeigt alle Dateien und schlägt die für die Festplatte vor. Es geht dabei nach dem Dateinamen, sieh also kurz drüber.
+5. Danach stehen die Spiele im Tab "ADD NEW Games".
+
+![Auswahl der Dateien](bilder/ethdf_47_itch_dateien.png)
+
+*Diskette, CD-Fassung und Anleitung bekommen keinen Haken.*
+
+Grün in der Liste ist, was in den letzten 14 Tagen in die Sammlung kam. "neue Fassung da" heißt, der Entwickler hat seit deinem Download eine Datei ausgetauscht oder dazugelegt.
+
+Der Zugang liegt verschlüsselt auf deinem PC. Mit "Abmelden" wird er auch bei itch.io ungültig. Kaufen oder ändern kann das Tool dort nichts.
+
+Ausführlich mit allen Bildern: [Amiga-Spiele von itch.io laden](https://easyamigahdf.frankybyte.de/itch-io.html)
 
 ## Neue Spiele nachlegen mit EasyAddGames
 
